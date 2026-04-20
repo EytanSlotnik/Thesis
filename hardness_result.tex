@@ -50,6 +50,7 @@ We'll start with a formal definition of a minimazation problem.
     \end{enumerate}
 \end{definition}
 
+
 We'll say that a problem is $\mathcal{APX}$-hard if there is a $\delta$ s.t. the existence of a $\delta$-approximation of the problem implies $\mathcal{P}=\mathcal{NP}$. For instance, \gls{vc} is proved to have no $1.36$ approxomation unless $\mathcal{P}=\mathcal{NP}$\cite{zbMATH05011499} and filling the gap between this lower bound to the current $2-o(1)$ approximation algorithms remains an open problem.
 
 Given that problem $A$ is hard to approximate, we can use a $\mathcal{L}$-reduction to transfer it's hardness to problem $B$.
@@ -528,6 +529,8 @@ The only way for a shorter cycle to exist is if there's a triangle $uvw$ where $
 The technique used in this proof, finding a vector has a non-triangle as the minimum weight non-orthogonal cycle, will be repeatedly employed throughout the subsequent proofs.
 We'll proceed to prove another quality that will be used in the reduction.
 
+Ideally, we want to extract a \gls{vc} from $K$ keeping $|g(K)|\leq |K|$. However, if a \gls{cc} of $K$ is a tree contained in the $G$ layer, then it contributes more vertices to $g(K)$ than edges to $K$, this is, if 
+$K$ has $\ell$ such \glspl{cc}, then $g(K)$ has at least $\ell$ excess vertices. The next lemma shows how to handle the case of such \gls{cc} when it has excaly one edge.
 
 \begin{lemma}\label{notwocc}
 Let $K \in \mathcal{S}_{f(G)}$, and let $A$ be a connected component of
@@ -589,37 +592,14 @@ solution, with the same cardinality as $K$.
 \end{proof}
 
 
-The function $g$ builds upon the key observation from the previous lemma that every solution $K \in \mathcal{S}_{f(G)}$ corresponds to a vertex cover in $G$. 
-
-\begin{algorithm}
-    \caption{$g$: Mapping Solutions of $f(G)$ to Vertex Covers of $G$}
-    \begin{algorithmic}[1]
-        \Statex \textbf{input} $K\in \Sc_{f(G)}$
-
-        \State Replace all $K$ \glspl{cc} consisting of one edge in the $G$ layer with $ww'$ where $w$ is the unique $G$ common neighbor of the endpoints of the edge.
-
-        \State \textbf{init} $g(K)= V \cap \bigcup_{uv \in K}\{u,v\}$
-
-        \State Find a set $L\subseteq g(K)$ such that $g(K)\setminus L$ is still a VC. Additionally, $|L|$ is at least the number of $K$ CCs that are a tree contained in the $G$ layer of $f(G)$.\\
-
-        \Return $g(K)\setminus L$
-    \end{algorithmic}
-\end{algorithm}
+The last lemmas demonstrate the fact the leafs in $K$-\glspl{cc} are locally redundent and seem
+to be good condidates for removal. However, we cannot just remove all candidates 
+without considering the case where both endpoints of a $G$-edge are leafs in a tree $K$-\gls{cc} contained in the $G$ layer of $f(G)$, since in this case the $G$-edge would be uncovered. The next 3 lemmas will lay 
+the groundwork for the removal by examining how the leaves interact their $G$-neighborhood and how to identify a set of leafs that can be removed simultaneously without leaving any $G$-edge uncovered.
 
 
 
-The correctness and polynomial runtime of our reduction hinge on the tractability of each stage in the algorithm $g$. The first and last stage are clearly computable in polynomial time, which leaves us with finding an efficient way to execute the third stage.
 
-
-
-\begin{restatable}
-{lemma}{excess}\label{lem:excess_vertices}
-Let $g(K)$ be the vertex cover obtained in the first step of $g$, and let $\ell$ be the number of connected components of $K$ which are trees contained in the $G$ layer. Then:
-\begin{enumerate}
-\item $g(K)$ contains $\ell$ excess vertices that can be removed simultaneously while maintaining its status as a vertex cover.
-\item Such a set of $\ell$ vertices can be identified in polynomial time.
-\end{enumerate}
-\end{restatable}
 
 
 
@@ -1007,10 +987,49 @@ The triangle muct contain $v\bar v$ since $uvz$ is orthogonal to $E_{uv}+E_{zv}$
 Concluding that if $v$ has 2 $G$-neibors which are also leaves in differnt $K$-\glspl{cc} contained in the $G$-layer then $N_G(v)$ is containd in the same $K$-\gls{cc}. 
 \end{proof}
 
+The last 3 lemmas give us the basis for 2 vertex removal subroutines that keep the \gls{vc} intact.
+Removing a candidate, i.e. a leaf of a tree $K$\gls{cc} conntained in the $G$ layer, can affect the candidacy of it's neibors. 
+
+Now we are ready to present the mapping procedure $g$:
+\begin{algorithm}
+    \caption{$g$: Mapping Solutions of $f(G)$ to Vertex Covers of $G$}
+    \begin{algorithmic}[1]
+        \Statex \textbf{input} $K\in \Sc_{f(G)}$
+
+        \State Replace all $K$ \glspl{cc} consisting of one edge in the $G$ layer with $ww'$ where $w$ is the unique $G$ common neighbor of the endpoints of the edge.
+
+        \State \textbf{init} $g(K)= V \cap \bigcup_{uv \in K}\{u,v\}$
+
+        \State Find a set $L\subseteq g(K)$ such that $g(K)\setminus L$ is still a VC. Additionally, $|L|$ is at least the number of $K$ CCs that are a tree contained in the $G$ layer of $f(G)$.\\
+
+        \Return $g(K)\setminus L$
+    \end{algorithmic}
+\end{algorithm}
 
 
 
+\begin{theorem}
+    The mapping procedure $g$ returns a \gls{vc} of $G$ of size at most $|K|$ for every solution $K\in \Sc_{f(G)}$.
+\end{theorem}
+\begin{proof}
+    We already establishd in lemma [put here the refernce] that the initial $g(K)=\bigcup_{uv\in K}\{u,v\}\cap V(G)$ is a \gls{vc} of $G$.
+    Let $\ell$ be the number of $K$-\gls{cc}s that are trees contained in the $G$ layer. The cardinality of 
+    $g(K)$ is at most $|K|+\ell$ since every $K$-\gls{cc} that is not a tree contained in the $G$ layer 
+    either has more edges than vertices or neglects at least one vertex outside the $G$ layer. Every tree $K$-\gls{cc} contained in the $G$ layer adds exactly one excess vertex to $g(K)$, which is the leaf of the tree.
 
+    The second stage of $g$ keeps the validty of $g(K)$ in induction while using lemma [put here a refernce to the lemma about K-CC with only one edge between G-vertices] while ensuring the setting where the 3 lemma about leafs are applicable.
+    Now we need to remove $\ell$ vertices while keeping the \gls{vc} valid. Let $L$ be our set
+    of candiates, i.e. leaves in the $\ell$ tree $K$-\gls{cc}s contained in the $G$ layer, $L_1$ 
+    be the set of candidates with 2 $G$-neighbors that are leaves in different $K$-\gls{cc}s and $L_2=L\setminus L_1$.
+    We established that a $\deg_G2$ vertex can have only one neighbor in $L$ all of $L_1$
+    have $\deg_G3$ and all of their $G$-neigbors are in the same $K$-\gls{cc}. To make the
+    setting concrete let $v$ be the $\deg_G3$ vertex and $u,w$ it's $G$-neigbors also in $L$. $u,v$ have $\deg_G2$ and since $v$ is already in 
+    a differnt $K$-\gls{cc} then their other $G$ neighbor is in the same $K$-\gls{cc} as $u,v$, this means that removing $u,w$ will only affect candidates in 
+    $u,v,w$'s $K$-\gls{cc}, and since all of $u,w$'s neigbhors are in $g(K)$ 
+    removing $u,w$ will keep $g(K)$ a \gls{vc}. Reaping this process will not comprimise 
+    the \gls{vc} property of $g(K)$ since we remove the neigbors of $u,w$ from $L$ as they are in the same \gls{cc}.
+    So we remove 
+\end{proof}
 
 \begin{corollary}\label{removingleaves}
     If $v$ is a leaf in $A\subseteq K$ with 2 neighbors in $G$ $u,w$ that are leaves in a different CC $A$. $u,w$ can be removed while affecting only leaves in $A,A'$.
