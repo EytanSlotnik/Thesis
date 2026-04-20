@@ -1,0 +1,96 @@
+% !TeX program = pdflatex
+
+\documentclass[12pt,a4paper,oneside,onecolumn]{book}
+
+\usepackage{libertine}
+\usepackage{courier}
+\usepackage[utf8x]{inputenc}
+\usepackage[english]{babel}
+\usepackage[longnamesfirst,square,numbers,comma,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{mathpazo}
+\usepackage{datetime}
+\usepackage{enumerate}
+%\usepackage{hyperref}
+%\usepackage{bookmark}
+
+% My stuff
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{quotes,positioning}
+\usepackage{tikz-3dplot}
+\usepackage{algorithm}
+\usepackage[amsthm, thmmarks, thref]{ntheorem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{xltabular}
+
+
+\newtheorem{theorem}{Theorem}[section]
+\usepackage{thm-restate}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+
+\makeatletter
+\newtheoremstyle{openproblemstyle}%
+  {\item[\hskip\labelsep \theorem@headerfont ##1\ ##2\theorem@separator]}%
+  {\item[\hskip\labelsep \theorem@headerfont ##1\ ##2\ (##3)\theorem@separator]}
+\makeatother
+
+\theoremstyle{openproblemstyle}
+\newtheorem{openproblem}{Open Problem}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\input{macros}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\titleformat{\chapter}[hang]{\bf\huge}{\thechapter}{2pc}{}
+\title{HUJI M.Sc.~Thesis Template}
+
+\begin{document}
+
+\input{cover}
+\input{cover_heb}
+%\input{cover_sig}
+
+\frontmatter
+
+\renewcommand{\baselinestretch}{1.5}
+
+\input{abstract_heb}
+\input{abstract}
+\input{acknowledgements}
+
+\tableofcontents
+\printglossary[type=\acronymtype,title=List of Abbreviations]
+
+\mainmatter
+
+\input{introduction}
+\input{motivation}
+\input{previous_work}
+\input{research_question}
+\input{hardness_result}
+\input{methods}
+\input{results}
+\input{conclusion}
+
+\bibliographystyle{apalike}
+\bibliography{thesis}
+
+\end{document}
