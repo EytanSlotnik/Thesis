@@ -1,3 +1,168 @@
 \chapter{Research Question}
 \label{chap:rq}
 
+\section{Overview}
+Having a short cycle basis is a highly restrictive property for bounded-degree graphs.
+Indeed, a typical bounded-degree graph on $n$ vertices has minimum cycle basis average length $\Omega(\log n)$, since the expected cycle length is $\Theta(\log n)$.
+
+\begin{openproblem}
+Is the number of bounded-degree graphs with $O(1)$ average cycle length in the \gls{mcb} only exponential in $n$?
+More concretely, let $\Sc_{d,\alpha,n}$ denote the set of $d$-regular graphs on $n$ vertices whose average \gls{mcb} length is at most $\alpha$.
+Does there exist a constant $c$ such that
+\[
+|\Sc_{d,\alpha,n}| \le e^{cn}
+\]
+for all sufficiently large $n$?
+\end{openproblem}
+
+In this thesis, we prove weaker variants of this problem, replacing \gls{mcb} with \gls{fcb} and \gls{wcb}.
+
+A notion closely related to having a short \gls{mcb} is that of being embeddable into a larger graph with a short \gls{mcb} without incurring a degree blowup.
+More concretely:
+
+\begin{definition}[Short \gls{mcb} embedding]
+A family of graphs $\Gc$ admits a short $(d,\alpha,\beta)$-embedding if for every $G \in \Gc$
+there exists a graph $H$ such that:
+\begin{enumerate}[i.]
+    \item $G \subseteq H$,
+    \item $|H| \le \beta |G|$,
+    \item $\max\deg H \le d$ and
+    \item the average length of a cycle in an \gls{mcb} of $H$ is at most $\alpha$.
+\end{enumerate}
+In other words, every graph in $\Gc$ is contained in a bounded-degree graph with a short minimum cycle basis.
+\end{definition}
+
+This leads to the following open problem:
+
+\begin{openproblem}
+Does $\Gc_d$ admit a short $(d',\alpha,\beta)$-embedding for some constants $d', \alpha, \beta$?
+\end{openproblem}
+
+\section{Feasibility}
+
+Before discussing embeddings for the entire class \(\Gc_d\), it is natural to ask the converse question: can a graph fail to admit a short \gls{mcb} and nevertheless admit a short embedding? The answer is yes.
+
+\begin{theorem}\label{the:feasiblity}
+There exists an infinite family of graphs \(\{G_m\}_{m\ge 0}\subseteq \Gc_d\) such that \(\girth(G_m)=\omega(1)\), and each \(G_m\) admits a short embedding.
+\end{theorem}
+
+For the proof, we use the notion of a graph lift.
+
+\begin{definition}[Graph lift]
+Let \(G\) be a graph, let \(k\ge 1\), and for each edge \(e=\{u,v\}\in E(G)\) choose a permutation \(\pi_e\in S_k\). The corresponding \(k\)-lift \(H\) is the graph with vertex set
+\[
+V(H)=\{(v,i): v\in V(G),\ i\in [k]\},
+\]
+and, for every edge \(e=\{u,v\}\in E(G)\) and every \(i\in [k]\), an edge
+\[
+(u,i)(v,\pi_e(i)).
+\]
+Equivalently, after orienting the edges of \(G\), each edge \(uv\) is replaced by a perfect matching between the fibers above \(u\) and \(v\). The graph \(H\) is called a \(k\)-lift of \(G\), and \(H\) is a \(k\)-cover of \(G\).
+\end{definition}
+
+A standard way to construct bounded-degree graphs of large girth is by repeated random lifts. The same construction can also be used to obtain graphs with short embeddings.
+
+\begin{proof}
+
+Fix a bounded-degree graph \(G\), and let \(g=\girth(G)\). Consider a random \(2\)-lift \(H=H(G,\pi)\), where the permutations \(\pi_e\in S_2\) are chosen independently and uniformly for all \(e\in E(G)\). Suppose that \(G\) contains \(x\) cycles of length \(g\).
+
+Every cycle of length \(g\) in \(H\) projects to a cycle of length \(g\) in \(G\). Conversely, each cycle \(C\) of length \(g\) in \(G\) lifts in one of two ways: either it splits into two cycles of length \(g\), or it becomes a single cycle of length \(2g\). These two possibilities occur with equal probability \(1/2\), according to whether the product of the permutations along \(C\) is the identity or the transposition.
+
+For each \(g\)-cycle \(C\subseteq G\), let \(X_C\in\{0,2\}\) denote the number of \(g\)-cycles in \(H\) arising from \(C\), and let
+\[
+X=\sum_C X_C
+\]
+be the total number of \(g\)-cycles in \(H\). Then
+\[
+\mathbb{E}[X_C]=\tfrac12\cdot 0+\tfrac12\cdot 2=1,
+\qquad\text{so}\qquad
+\mathbb{E}[X]=\sum_C \mathbb{E}[X_C]=x.
+\]
+Moreover, the event \(X=2x\) has positive probability, since every \(g\)-cycle may split into two \(g\)-cycles. Since \(X\) is not almost surely equal to \(x\) and \(\mathbb{E}[X]=x\), it follows that
+\[
+\mathbb{P}(X<x)>0.
+\]
+Hence there exists a \(2\)-lift of \(G\) with strictly fewer cycles of length \(g\).
+
+By repeating this argument finitely many times, we may eliminate all cycles of length \(g\), thereby producing a bounded-degree graph with girth at least \(g+1\). Iterating the same procedure for cycles of the new shortest length, and continuing inductively, yields an infinite family \(\{G_m\}_{m\ge 0}\subseteq \Gc_d\) with \(\girth(G_m)\to\infty\). Since each step is a \(2\)-lift, we also have \(|V(G_m)|=2^m|V(G_0)|\).
+
+Since lifts preserve degree, if we start from a \(d\)-regular graph \(G_0\), then every graph \(G_m\) in the construction is also \(d\)-regular. Choosing one realization from the positive-probability event above for each stage, we obtain an infinite family \(\{G_m\}_{m\ge 0}\subseteq \Gc_d\) with \(\girth(G_m)\to\infty\).
+
+It remains to show that each \(G_m\) admits a short embedding. For each \(m\ge 0\), define a graph \(H_m\) as follows. Its vertex set is the disjoint union of the layers
+\[
+V(H_m)=\bigcup_{i=0}^m V(G_i),
+\]
+and its edge set consists of all edges inside each layer \(G_i\), together with one \emph{vertical} edge from every vertex in \(G_i\) to its projection in \(G_{i-1}\) for every \(i\ge 1\). Thus \(G_m\) is naturally a subgraph of \(H_m\).
+
+Since \(|V(G_i)|=2^i|V(G_0)|\), we have
+\[
+\begin{aligned}
+    &|V(H_m)|=\sum_{i=0}^m |V(G_i)|
+=|V(G_0)|\sum_{i=0}^m 2^i=\\
+&|V(G_0)|(2^{m+1}-1)
+=2|V(G_m)|-|V(G_0)|
+\le 2|V(G_m)|.
+\end{aligned}
+\]
+Hence the embedding has linear size. Moreover, every vertex of an intermediate layer has \(d\) neighbors inside its own layer, one vertical edge to the layer below, and two vertical edges to the layer above, so
+\[
+\Delta(H_m)\le d+3.
+\]
+Therefore the family \(\{H_m\}\) has uniformly bounded degree.
+
+We now construct a cycle basis of \(H_m\) whose average length is bounded by a constant. Since a minimum cycle basis is no heavier than any cycle basis, this will imply that \(H_m\) has a short \gls{mcb}.
+
+For \(i\ge 0\), let \(H_{\le i}\) denote the subgraph induced by the first \(i+1\) layers, that is, by \(G_0,\dots,G_i\), together with the vertical edges between consecutive layers. We define cycle bases \(B_i\) of \(H_{\le i}\) inductively.
+
+For \(i=0\), let \(B_0\) be a minimum cycle basis of \(G_0\).
+
+Now assume that \(B_{i-1}\) has already been defined. Consider an edge \(e=u'v'\in E(G_i)\). Since \(G_i\) is a \(2\)-lift of \(G_{i-1}\), the vertices \(u'\) and \(v'\) project to vertices \(u,v\in V(G_{i-1})\) such that \(uv\in E(G_{i-1})\). Let \(C_e\) be the 4-cycle
+\[
+u'v'vu u'.
+\]
+That is, \(C_e\) consists of the edge \(u'v'\) in the \(i\)-th layer, the two vertical edges \(u'u\) and \(v'v\), and the edge \(uv\) in the \((i-1)\)-st layer.
+
+Define
+\[
+B_i = B_{i-1}\cup \{\,C_e : e\in E(G_i)\,\}.
+\]
+
+We claim that \(B_i\) is a cycle basis of \(H_{\le i}\). First, the cycles in \(B_i\setminus B_{i-1}\) are linearly independent modulo the cycle space of \(H_{\le i-1}\), because each such cycle contains a unique edge of \(E(G_i)\), and no other cycle in the family contains that edge. Thus \(B_i\) is linearly independent.
+
+Second, the number of newly added cycles is exactly the increase in the cycle-space dimension. Indeed, passing from \(H_{\le i-1}\) to \(H_{\le i}\), we add \(|V(G_i)|\) new vertices, \(|E(G_i)|\) new horizontal edges, and \(|V(G_i)|\) new vertical edges. Therefore
+\[
+\nu(H_{\le i})-\nu(H_{\le i-1})
+=
+\bigl(|E(G_i)|+|V(G_i)|\bigr)-|V(G_i)|
+=
+|E(G_i)|.
+\]
+Since we added exactly \(|E(G_i)|\) new independent cycles, \(B_i\) is a basis.
+
+Let \(W_i\) be the total length of the cycles in \(B_i\), and let \(\nu_i=\nu(H_{\le i})\). By construction,
+\[
+W_i = W_{i-1}+4|E(G_i)|,
+\qquad
+\nu_i = \nu_{i-1}+|E(G_i)|.
+\]
+Iterating,
+\[
+W_m = W_0 + 4\sum_{i=1}^m |E(G_i)|,
+\qquad
+\nu_m = \nu_0 + \sum_{i=1}^m |E(G_i)|.
+\]
+Since each \(G_i\) is a \(2\)-lift of \(G_{i-1}\), we have \(|E(G_i)|=2^i|E(G_0)|\). Hence
+\[
+\frac{W_m}{\nu_m}
+=
+\frac{W_0 + 4|E(G_0)|\sum_{i=1}^m 2^i}
+{\nu_0 + |E(G_0)|\sum_{i=1}^m 2^i}
+=
+4 + \frac{W_0-4\nu_0}{\nu_0+|E(G_0)|\sum_{i=1}^m 2^i}
+=
+4+o(1).
+\]
+Thus \(H_m\) has a cycle basis of average length \(4+o(1)\), and therefore its minimum cycle basis also has average length \(O(1)\).
+
+We have shown that \(G_m\subseteq H_m\), that \(|V(H_m)|\le 2|V(G_m)|\), that \(\Delta(H_m)\le d+3\), and that \(H_m\) has a short minimum cycle basis. Therefore \(\{H_m\}\) is a short embedding of \(\{G_m\}\), and so each \(G_m\) admits a short embedding. This completes the proof.
+\end{proof}

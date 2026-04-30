@@ -1,0 +1,104 @@
+\chapter{Connections to Low Average Strech Embeddings}
+
+\section{A More General Layering Scheme}
+Most graphs in $\Gc_{n,d}$ aren't a $k$-lift of a smaller $d$-regular graph since every graph has only exponentially many lifts while the number of $d$-regular graphs grows super-exponentially in $n$, so the feasibility proof does not suffice for the genral case. 
+
+It is tempting to try to generalize the covering proprety, where instead of using the excat covered grraph and getting $4$-length cycles when peeling the layers, just find a smaller graph that is maybe not an excat cover, but still gives $O(1)$-length cycles in the peeling stage. Concretley, we seek a low strech embdding to a smaller $d$-regular graph.
+
+\begin{definition}[Degree bounded Average Stretch]
+    Let $G$ and $H$ be 2 $d$-regular graphs. The average strech of a mapping $f:V(G)\to V(H)$ is $\frac{1}{|E(G)|}\sum_{uv\in E(G)}d_H(f(u),f(v))$
+    where $d_H$ is the shortest path metric of $H$.
+    
+    The $d$-bounded average stretch between $G$ and $H$ is the minimum avergae strecth between all mapping where $\max_{u\in H}|f^{-1}(u)|\leq d$.
+\end{definition}
+
+The \gls{mcb} construction in \thref{the:feasiblity} can be easily generalized to families of graph where the connection between the layers is $k$-bounded average stretch instead of a $k$ bound, but as we are going to see, most $d$-regular graphs don't admit to any degree bounded mapping to a smaller graph.
+
+\section{An Upper Bound for a Knapsack Problem}
+
+To count the number of graphs that possess a lower-degree subgraph with a low-stretch mapping to a specific graph family, a natural approach is to analyze the number of extensions each graph admits. To this end, we employ an entropy-maximization counting scheme introduced by Barvinok \cite{BARVINOK2010252}.
+
+Let $H$ be a $d$-regular graph. We define the polytope $P_H$ as a fractional relaxation of the set of sparse graphs $G$ that admit a low-stretch mapping to $H$:
+\[
+P_H = \left\{ x \in \mathbb{R}^{\binom{|V|}{2}} \;\middle|\; \sum_{uv} x_{uv} = \beta n, \quad \sum_{uv} d_H(u,v) x_{uv} \leq \alpha n,\quad 0\leq x_{uv}\leq 1 \right\}
+\]
+
+This polytope asks how many knapsack solutions exist with exactly $\beta n$ elements. We will leverage the fact that the weights are derived from a degree-bounded graph to establish an a priori exponential upper bound.
+
+We seek to maximize the element-wise binary entropy over the polytope $P_H$. By passing to the Lagrangian dual of this concave maximization problem, we can formulate an upper bound via the following equivalent minimization problem:
+\[
+\max_{x \in P_H} \sum_{uv} h_2(x_{uv}) = \min_{\substack{\lambda \in \mathbb{R} \\ \mu \in \mathbb{R}_+}} \left( \lambda \beta n + \mu \alpha n + \sum_{uv} \log\left(1 + e^{-(\lambda + \mu d_H(u,v))}\right) \right)
+\]
+
+Now, we are left with finding an assignment for $\lambda$ and $\mu$ that yields a value of $O(n)$. We fix $\lambda$ and $\mu$ to be sufficiently large constants. This implies that $\lambda \beta n + \mu \alpha n = O(\alpha n) + O(\beta n)$, leaving only the summation term to be bounded. Let $k_H$ denote the number of pairs $uv$ at distance $k$ in $H$. This allows us to rewrite the summation as:
+\[
+\sum_{uv} \log\left(1 + e^{-(\lambda + \mu d_H(u,v))}\right) = \sum_{k=1}^{\operatorname{diam}(H)} k_H \log\left(1 + e^{-(\lambda + \mu k)}\right)
+\]
+
+Observe that because $H$ has a bounded degree $d$, a single vertex can have at most $d(d-1)^{k-1}$ vertices at distance $k$. Summing over all $n$ vertices and dividing by $2$ (to avoid double-counting pairs), we obtain the upper bound:
+\[
+\sum_{k=1}^{\operatorname{diam}(H)} \frac{n}{2} d(d-1)^{k-1} \log\left(1 + e^{-(\lambda + \mu k)}\right) \leq \sum_{k=1}^{\infty} \frac{n}{2} d(d-1)^{k-1} \log\left(1 + e^{-(\lambda + \mu k)}\right)
+\]
+
+Applying the Taylor series approximation $\ln(1+x) \approx x$ for small $x$, and using the fact that we have already set $\lambda$ and $\mu$ as large positive constants, we establish the following upper bound (up to a constant factor):
+\[
+\frac{n d e^{-\lambda}}{2(d-1)} \sum_{k=1}^\infty \left( (d-1)e^{-\mu} \right)^k = O(n)
+\]
+
+This holds true because the geometric series converges for sufficiently large $\mu$.
+
+A slightly stronger statement can be achieved by considering a specific subset of edges $S \subseteq E(H)$. We define the $S$-distance, denoted as $d_{H,S}(u,v)$, as the length of the shortest path between $u$ and $v$ in $H$ that utilizes at least one edge in $S$. Consequently, we define the $S$-stretch as $\sum_{uv} d_{H,S}(u,v) x_{uv}$. Modifying our constraints to use this $S$-distance formulation provides a tighter upper bound of $O(|S|)$.
+
+We are now ready to apply the following theorem from Barvinok \cite{BARVINOK2010252}:
+
+\begin{theorem}
+Let $P \subseteq [0,1]^N$ be a polytope with a non-empty relative interior (i.e., it intersects with $(0,1)^N$), and let 
+\[
+h(z) = \max_{x \in P} \sum_{i=1}^N h_2(x_i)
+\]
+Then, the number of lattice points in $P$ satisfies:
+\[
+\left| P \cap \{0,1\}^N \right| \leq e^{h(z)}
+\]
+\end{theorem}
+
+This leads to our main corollary:
+
+\begin{corollary}\label{cor:counting=extensions}
+The number of graphs over $n$ vertices with an $S$-stretch of up to $\alpha n$ and $\beta n$ edges is $\exp\left(O(\alpha n + \beta n + |S|)\right)$.
+\end{corollary}
+
+\begin{proof}
+We have bounded $h(z)$ by $\exp\left(O(\alpha n + \beta n + |S|)\right)$ for feasible $\alpha$ and $\beta$. All that remains is to show that $P_H$ has a non-empty interior.
+
+Consider the $S$-stretch constraint $\sum_{uv} d_{H,S}(u,v) x_{uv} \leq \alpha n$. Let $x_{\min} \in P_H$ be the feasible point that strictly minimizes this stretch. If we remove the stretch constraint entirely, we can define a uniform vector $x_{\text{unif}}$ where every entry is $x_{uv} = \frac{\beta n}{\binom{n}{2}}$. Because $H$ has a bounded degree, the expected distance between two randomly chosen vertices is $\Omega(\log n)$. Thus, the stretch of the uniform vector is $\Omega(\beta n \log n)$.
+
+Assuming $\alpha n \ll \beta n \log n$, the required target value $\alpha n$ lies strictly between the stretch of $x_{\min}$ and the stretch of $x_{\text{unif}}$. By convexity, there exists a convex combination $x_{\lambda} = \lambda x_{\min} + (1-\lambda) x_{\text{unif}}$ for some $\lambda \in (0,1)$ that exactly achieves the stretch $\alpha n$. 
+
+Because $x_{\text{unif}}$ is strictly positive and bounded away from $1$ (specifically, $\frac{\beta n}{\binom{n}{2}} \in (0,1)$ for sparse graphs), any non-trivial convex combination involving $x_{\text{unif}}$ will also have all coordinates strictly in $(0,1)$. This guarantees that $x_{\lambda}$ lies strictly inside the relative interior of the bounding hypercube $(0,1)^{\binom{n}{2}}$, which proves that $P_H$ has a non-empty relative interior.
+\end{proof}
+
+This corollary has several interesting applications to our problems.
+
+\section{Applications}
+\subsection{A Necessary and Sufficient Condition}
+
+Using the De-Pina lower bound from \thref{boundcb}, we establish an equivalence between the existence of a low-stretch mapping and a short \gls{mcb} embedding.
+
+\begin{theorem}\label{the:embedding-is-low-stretch}
+    A graph family $\Gc$ admits a short $(d,\alpha,\beta)$-embedding if and only if there exists a low-stretch mapping from any $G \in \Gc$ to a graph $H \in \Hc$, where $\Hc$ is a degree-bounded family of graphs with short cycles, characterized by constants $d'$ and $\alpha'$.
+\end{theorem}
+
+\begin{proof}
+    First, suppose $G \in \Gc$ admits a low-stretch mapping $f$ to a graph $H \in \Hc$. We construct a composite graph $G+H$ with the vertex set $V(G) \cup V(H)$ and the edge set $E(G) \cup E(H) \cup \big\{ \{u, f(u)\} \;\big|\; u \in V(G) \big\}$. This construction yields a graph with a bounded maximum degree of $d + \overline{d} + d'$. The proof technique from \thref{the:feasiblity} can be adapted to this setting to obtain an \gls{mcb} for $G+H$, whose total weight is bounded by the length of the \gls{mcb} of $H$ plus an additional $O(\alpha n)$ from the mapping edges.
+    
+    Conversely, the reverse implication holds trivially by applying the identity mapping from $G$ into its short embedding $H$. Because $G$ is a subgraph of $H$, the distance satisfies $d_H(u,v) = 1$ for all $\{u,v\} \in E(G)$, which inherently satisfies the low-stretch condition.
+\end{proof}
+
+\begin{corollary}
+    If there are exactly $e^{O(n)}$ $d$-regular graphs on $n$ vertices that possess a short \gls{mcb} for any given constant, then there are at most $e^{O(n)}$ $d$-regular graphs on $n$ vertices that admit a short \gls{mcb} embedding.
+\end{corollary} 
+
+\begin{proof}
+    By combining \thref{the:embedding-is-low-stretch} and \thref{cor:counting=extensions}, we establish that for any given degree-bounded graph, there are at most exponentially many sparse graphs that admit a low-stretch mapping to it. Under our assumption, the target family of graphs with short \gls{mcb}s is at most exponentially large. Therefore, the total number of graphs that can be associated via such embeddings is bounded by a product of exponentials, which strictly remains $e^{O(n)}$.
+\end{proof}
