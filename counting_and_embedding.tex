@@ -1,4 +1,4 @@
-\chapter{Connections to Low Average Strech Embeddings}
+\chapter{Low Average Stretch Embeddings}
 
 \section{A More General Layering Scheme}
 Most graphs in $\Gc_{n,d}$ aren't a $k$-lift of a smaller $d$-regular graph since every graph has only exponentially many lifts while the number of $d$-regular graphs grows super-exponentially in $n$, so the feasibility proof does not suffice for the genral case. 
@@ -64,8 +64,8 @@ Then, the number of lattice points in $P$ satisfies:
 
 This leads to our main corollary:
 
-\begin{corollary}\label{cor:counting=extensions}
-The number of graphs over $n$ vertices with an $S$-stretch of up to $\alpha n$ and $\beta n$ edges is $\exp\left(O(\alpha n + \beta n + |S|)\right)$.
+\begin{corollary}\label{cor:counting=extensions} Let $G$ be a bounded degree graph.
+The number of graphs over $n$ vertices with an $S$-stretch in respect to $G$ of up to $\alpha n$ and $\beta n$ edges is $\exp\left(O(\alpha n + \beta n + |S|)\right)$.
 \end{corollary}
 
 \begin{proof}
@@ -81,6 +81,161 @@ Because $x_{\text{unif}}$ is strictly positive and bounded away from $1$ (specif
 This corollary has several interesting applications to our problems.
 
 \section{Applications}
+
+\subsection{Low Stretch is Uncommon Among Bounded-Degree Graphs}
+
+To apply the layering scheme, we would first need to find a $d$-regular graph $H$ on
+roughly half the number of vertices such that $G$ has low stretch with respect to $H$.
+Such a low-degree mapping naturally induces a bounded-degree graph on the same vertex
+set, which also has low stretch with respect to the base graph $H$. We will show that
+this is a rare phenomenon: most bounded-degree graphs do not admit such a mapping with
+respect to any bounded-degree base graph.
+
+We use the standard asymptotic estimate for the number of labelled $d$-regular graphs.
+For fixed $d$ with $dn$ even, the number $N(n,d)$ of labelled $d$-regular graphs on
+$n$ vertices satisfies
+\[
+    N(n,d)
+    \sim
+    \frac{(dn)!}{(dn/2)! \, 2^{dn/2} (d!)^n}
+    \exp\!\left(-\frac{d^2-1}{4}\right)
+    =
+    n^{dn/2}\exp(O(n)).
+\]
+This estimate follows from the configuration model, also called the pairing model, in
+which one takes $d$ half-edges, or fibers, above each vertex and pairs all $dn$ half-edges
+uniformly at random \cite{Bollobas1980RegularGraphs,Wormald1999RandomRegularGraphs}.
+
+The counting formula above allows us to compare the total number of graphs in
+$\Gc_{n,d}$ with the number of graphs that can arise as low-stretch extensions over
+graphs in $\Gc_{n,d'}$. We will show that, for $d>d'$, the latter family is
+$o(|\Gc_{n,d}|)$. Thus, almost every graph in $\Gc_{n,d}$ admits no low-stretch
+representation over any graph in $\Gc_{n,d'}$. In this sense, the classes
+$\Gc_{n,d}$ and $\Gc_{n,d'}$ are asymptotically incompatible.
+
+\begin{theorem}
+\label{thm:degree-incompatibility}
+Let $d>d'$ be fixed. Then all but $o(|\Gc_{n,d}|)$ graphs in $\Gc_{n,d}$ admit no
+low-stretch embedding into any graph $H\in \Gc_{n,d'}$.
+Equivalently, the number of graphs in $\Gc_{n,d}$ admitting such an embedding is
+$o(|\Gc_{n,d}|)$.
+\end{theorem}
+
+\begin{proof}
+By \thref{cor:counting=extensions}, for every fixed graph
+$H\in \Gc_{n,d'}$, the number of graphs in $\Gc_{n,d}$ admitting a low-stretch
+embedding into $H$ is at most $\exp(O(n))$. Therefore, the total number of graphs in
+$\Gc_{n,d}$ admitting a low-stretch embedding into some graph in $\Gc_{n,d'}$ is at most
+\[
+    |\Gc_{n,d'}|\exp(O(n)).
+\]
+Using the standard asymptotic estimate
+\[
+    |\Gc_{n,d}| = n^{dn/2}\exp(O(n))
+\]
+for fixed $d$, we get
+\[
+    |\Gc_{n,d'}|\exp(O(n))
+    =
+    n^{d'n/2}\exp(O(n)).
+\]
+Thus the fraction of graphs in $\Gc_{n,d}$ admitting such an embedding is at most
+\[
+    \frac{n^{d'n/2}\exp(O(n))}
+         {n^{dn/2}\exp(O(n))}
+    =
+    n^{-(d-d')n/2}\exp(O(n))
+    \xrightarrow[n\to\infty]{} 0 ,
+\]
+since $d>d'$. Hence almost every graph in $\Gc_{n,d}$ admits no low-stretch embedding
+into any graph in $\Gc_{n,d'}$.
+\end{proof}
+
+\subsection{Obstruction to the Layering Scheme}
+
+We now explain why the general layering scheme cannot apply to most bounded-degree
+graphs. The obstruction is that any scalable layering scheme would induce a low-stretch
+bounded-degree quotient, but the previous theorem shows that such quotients are
+asymptotically rare.
+
+Let $G\in \Gc_{n,d}$, and suppose that $G$ participates in a layering scheme over a
+base graph $H\in \Gc_{n/2,d}$. Such a scheme gives a bounded-degree map
+\[
+    f:V(G)\to V(H),
+\]
+where each fiber $f^{-1}(x)$ has bounded size. We define the folded graph associated
+with $f$ by
+\[
+    G_f
+    :=
+    \bigl(V(H),\{f(u)f(v):uv\in E(G)\}\bigr).
+\]
+Thus $G_f$ is obtained from $G$ by contracting each fiber of $f$ to a single vertex.
+Since $G$ has bounded degree and the fibers of $f$ have bounded size, the folded graph
+$G_f$ also has bounded degree. Moreover, if $f$ has low stretch with respect to $H$,
+then $G_f$ has low stretch with respect to $H$ as well.
+
+The construction is illustrated in Figure~\ref{fig:folding-unfolding}. Folding sends
+each fiber of $f$ to a single vertex of $H$; unfolding reverses this operation by
+replacing every vertex of the folded graph by a bounded-size fiber and choosing how the
+edges are lifted between the corresponding fibers.
+
+
+\begin{corollary}
+\label{cor:layering-obstruction}
+Most graphs in $\Gc_{n,d}$ cannot participate in the layering scheme.
+\end{corollary}
+
+\begin{proof}
+It is enough to consider the case in which an $n$-vertex graph
+$G\in \Gc_{n,d}$ is mapped to a base graph $H\in \Gc_{n/2,d}$ since the scheme must be scalable. Any such bounded-degree low-stretch map $f:V(G)\to V(H)$ produces a
+folded graph
+\[
+    G_f
+    =
+    \bigl(V(H),\{f(u)f(v):uv\in E(G)\}\bigr)
+\]
+of bounded degree, and $G_f$ has low stretch with respect to $H$.
+
+By the previous counting theorem, for all choices of
+$H\in \Gc_{n/2,d}$, the number of possible folded graphs $G_f$ is at most
+\[
+    |\Gc_{n/2,d}|\exp(O(n))
+    =
+    (n/2)^{dn/4}\exp(O(n)).
+\]
+It remains to count how many graphs $G$ can unfold to the same folded graph $G_f$.
+Since the fibers of $f$ have bounded size and all degrees are bounded, each vertex of
+$G_f$ can be replaced by only boundedly many possible fiber configurations, and each
+edge of $G_f$ can be lifted in only boundedly many ways. Therefore, each folded graph
+has only $\exp(O(n))$ possible unfoldings.
+
+Hence the number of graphs in $\Gc_{n,d}$ that can participate in the layering scheme is
+at most
+\[
+    |\Gc_{n/2,d}|\exp(O(n))
+    =
+    (n/2)^{dn/4}\exp(O(n)).
+\]
+On the other hand,
+\[
+    |\Gc_{n,d}| = n^{dn/2}\exp(O(n)).
+\]
+Therefore the fraction of graphs in $\Gc_{n,d}$ that can participate in the scheme is at most
+\[
+    \frac{(n/2)^{dn/4}\exp(O(n))}
+         {n^{dn/2}\exp(O(n))}
+    =
+    n^{-(2d-d)n/4}\exp(O(n)).
+\]
+In particular, when $d'$ is fixed and $d'>0$ with $d'<2d$, this tends to zero. Thus
+almost every graph in $\Gc_{n,d}$ is excluded from the layering scheme.
+\end{proof}
+
+
+
+
+
 \subsection{A Necessary and Sufficient Condition}
 
 Using the De-Pina lower bound from \thref{boundcb}, we establish an equivalence between the existence of a low-stretch mapping and a short \gls{mcb} embedding.
@@ -100,5 +255,272 @@ Using the De-Pina lower bound from \thref{boundcb}, we establish an equivalence 
 \end{corollary} 
 
 \begin{proof}
-    By combining \thref{the:embedding-is-low-stretch} and \thref{cor:counting=extensions}, we establish that for any given degree-bounded graph, there are at most exponentially many sparse graphs that admit a low-stretch mapping to it. Under our assumption, the target family of graphs with short \gls{mcb}s is at most exponentially large. Therefore, the total number of graphs that can be associated via such embeddings is bounded by a product of exponentials, which strictly remains $e^{O(n)}$.
+    By combining \thref{the:embedding-is-low-stretch} and \thref{cor:counting=extensions}, we establish that for any given degree-bounded graph, there are at most exponentially many sparse graphs that admit a low-stretch mapping to it. Under our assumption, the target family of graphs with short \glspl{mcb} is at most exponentially large. Therefore, the total number of graphs that can be associated via such embeddings is bounded by a product of exponentials, which strictly remains $e^{O(n)}$.
 \end{proof}
+
+
+\subsection{Exponential Bound on the Number of Graphs with a Short WCB}
+
+We use the following counting strategy. First, we fix the spanning tree that certifies the
+\gls{cb}. Then, for each fixed certifying tree, we count the number of bounded-degree
+graphs admitting a \gls{cb} of the required type certified by that tree.
+
+Every \gls{wcb} and \gls{fcb} is certified by a spanning tree of $G$. Moreover, if $G$
+has bounded degree, then any such certifying tree also has bounded degree. Since there
+are only exponentially many bounded-degree trees on $n$ vertices
+\cite{Grimmett1976SpanningTreesUpperBound}, the choice of the certifying tree contributes only an
+exponential factor.
+
+It therefore remains to prove that, for every fixed certifying tree, there are only
+exponentially many bounded-degree graphs admitting a \gls{cb} of the required type.
+This is precisely the content of Corollary~\thref{cor:counting=extensions}. Combining
+the exponential number of possible certifying trees with the exponential number of
+extensions over each tree gives the desired exponential bound.
+
+\begin{theorem}
+\label{thm:short-fcb-exponential}
+Fix a maximum degree bound. There are only exponentially many $n$-vertex bounded-degree
+graphs admitting a short \gls{fcb}.
+\end{theorem}
+
+\begin{proof}
+Let $G$ be an $n$-vertex bounded-degree graph admitting a short \gls{fcb}. Such a basis
+is certified by a spanning tree $T$ of $G$. Since $G$ has bounded degree, so does $T$.
+
+There are only exponentially many possible bounded-degree trees $T$ on $n$ vertices.
+For each fixed such tree, Corollary~\thref{cor:counting=extensions} implies that $T$
+can certify only exponentially many bounded-degree graphs admitting a \gls{cb} of the
+required type. Therefore, the total number of bounded-degree graphs admitting a short
+\gls{fcb} is bounded by
+\[
+    \exp(O(n))\cdot \exp(O(n))=\exp(O(n)).
+\]
+\end{proof}
+
+
+To prove the analogous statement for \glspl{wcb}, we need a more refined description of
+their certificates. Unlike an \gls{fcb}, where all cycles and edges are certified directly by the
+same spanning tree, a \gls{wcb} may use  non-tree edges in a cycle associated with an edge. The following
+lemma shows that a minimum \gls{wcb} can nevertheless be decomposed into layers: the first
+layer consists of fundamental cycles over a spanning tree, and each later layer is built
+from shortest paths in the graph exposed by the previous layers.
+
+\begin{lemma}
+\label{lem:wcb_decomposition}
+Let $G$ be a connected graph, and let $B$ be a minimum \gls{wcb} of $G$. Then $B$ admits
+a decomposition
+\[
+    \bigl(T,\{S_0,S_1,\ldots,S_k\}\bigr),
+\]
+where $T$ is a spanning tree of $G$, $S_0=E(T)$, and
+\[
+    S_1,\ldots,S_k
+\]
+form a partition of $N=E(G)\setminus E(T)$. Moreover, the cycles of $B$ can be indexed as
+$\{C_e:e\in N\}$ so that, for every $e\in S_i$ with $i\geq 1$,
+\begin{enumerate}
+    \item $e\notin C_{\tilde e}$ for every $\tilde e\in S_j$ with $j<i$;
+    \item $C_e$ contains an edge of $S_{i-1}$;
+    \item $C_e$ consists of $e$ together with a shortest path between the endpoints of
+    $e$ in the graph induced by
+    \[
+        S_0\cup S_1\cup\cdots\cup S_{i-1}.
+    \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $B=\{C_1,\ldots,C_m\}$, where
+\[
+    m=|E(G)|-|V(G)|+1
+\]
+is the dimension of the cycle space of $G$. Since $B$ is a \gls{wcb}, we may order its
+cycles and choose edges $e_1,\ldots,e_m$ such that
+\[
+    e_r\in C_r
+    \qquad\text{and}\qquad
+    e_r\notin C_s \quad \text{for all } s<r .
+\]
+We call $e_r$ the pivot edge of $C_r$, and set
+\[
+    N=\{e_1,\ldots,e_m\}
+\]
+And $T=E(G)\setminus N$ is a spanning tree of $G$.
+
+
+
+Now associate each pivot edge $e_r\in N$ with its cycle $C_r$. Since $e_s$ is not allowed
+to appear in any earlier cycle, the cycle $C_r$ cannot contain any pivot edge $e_s$ with
+$s>r$. Hence
+\[
+    C_r\setminus\{e_r\}
+    \subseteq
+    E(T)\cup\{e_s:s<r\}.
+\]
+Thus $C_r\setminus\{e_r\}$ is a path between the endpoints of $e_r$ using only the tree
+edges and previously exposed pivot edges.
+
+We now define the layers. Set $S_0=E(T)$. For each $e_r\in N$, define its height
+recursively by
+\[
+    h(e_r)
+    =
+    1+
+    \max\{h(e_s): e_s\in C_r\cap N,\ s<r\},
+\]
+where the maximum over the empty set is defined to be $0$. Finally, let
+\[
+    S_i=\{e\in N:h(e)=i\}.
+\]
+After discarding empty layers, the sets $S_1,\ldots,S_k$ form a partition of $N$.
+
+By construction, if $e\in S_i$, then
+\[
+    C_e\setminus\{e\}
+    \subseteq
+    S_0\cup S_1\cup\cdots\cup S_{i-1}.
+\]
+Moreover, the maximum in the definition of $h(e)$ ensures that $C_e$ contains an edge of
+$S_{i-1}$. For $i=1$, this simply means that $C_e$ contains an edge of the spanning tree
+$T$, which is true because $C_e\setminus\{e\}$ is the path in $T$ connecting the endpoints
+of $e$.
+
+It remains to justify the shortest-path property. Suppose that for some $e\in S_i$, the
+path $C_e\setminus\{e\}$ is not shortest in the graph induced by
+\[
+    S_0\cup S_1\cup\cdots\cup S_{i-1}.
+\]
+Then there exists a strictly shorter path $P$ between the endpoints of $e$ using only
+edges from this union. Replacing $C_e$ by
+\[
+    C'_e=P\cup\{e\}
+\]
+preserves the weakly fundamental structure: the new cycle still contains the pivot edge
+$e$, and it uses no pivot edge from layer $i$ or higher. All other cycles are unchanged,
+and the same layered ordering remains weakly fundamental. Thus we obtain another
+\gls{wcb}, but with strictly smaller total length, contradicting the minimality of $B$.
+
+Therefore $C_e$ is exactly $e$ together with a shortest path between the endpoints of $e$
+in the graph induced by the previous layers. This proves the lemma.
+\end{proof}  
+
+
+We can now count the number of extensions of a fixed bounded-degree tree $T$ that admit
+a short \gls{wcb} certified by $T$. Let the decomposition of
+Lemma~\thref{lem:wcb_decomposition} be
+\[
+    \bigl(T,\{S_0,S_1,\ldots,S_k\}\bigr),
+\]
+where $S_0=E(T)$ and $S_1,\ldots,S_k$ partition the non-tree edges. For each layer, write
+\[
+    \beta_i = |S_i|,
+    \qquad
+    \alpha_i = \sum_{e\in S_i} |C_e|.
+\]
+If the \gls{wcb} has total weight at most $\alpha n$ and the graph has at most
+$\beta n$ non-tree edges, then
+\[
+    \sum_i \alpha_i \leq \alpha n,
+    \qquad
+    \sum_i \beta_i \leq \beta n .
+\]
+There are only exponentially many possible choices of the sequences
+$(\alpha_i)_i$ and $(\beta_i)_i$. Hence, it is enough to fix such sequences and count
+the number of extensions realizing them.
+
+\begin{theorem}
+\label{thm:short-wcb-exponential}
+Fix constants $\Delta$ and $\alpha$. There are only exponentially many $n$-vertex graphs
+of maximum degree at most $\Delta$ admitting a \gls{wcb} of total weight at most
+$\alpha n$.
+\end{theorem}
+
+\begin{proof}
+By the preceding discussion, it suffices to prove that, for every fixed bounded-degree
+tree $T$ and every fixed choice of sequences $(\alpha_i)_i$ and $(\beta_i)_i$ satisfying
+\[
+    \sum_i \alpha_i \leq \alpha n,
+    \qquad
+    \sum_i \beta_i \leq \beta n ,
+\]
+there are only $\exp(O(n))$ graphs extending $T$ with a \gls{wcb} decomposition of this
+type. Here $\beta$ depends only on the maximum degree bound $\Delta$.
+
+We expose the graph layer by layer. Suppose that the first $i-1$ layers have already
+been exposed, and write
+\[
+    G_{i-1}
+    =
+    \bigl(V(T), S_0\cup S_1\cup\cdots\cup S_{i-1}\bigr).
+\]
+The next layer $S_i$ consists of $\beta_i$ new edges. By
+Lemma~\thref{lem:wcb_decomposition}, each edge $e\in S_i$ is certified by a cycle
+consisting of $e$ together with a shortest path between its endpoints in $G_{i-1}$.
+Moreover, this path must use an edge of $S_{i-1}$. Thus the total relevant
+$S_{i-1}$-distance of the edges added in layer $i$ is bounded by $\alpha_i$.
+
+Applying Corollary~\thref{cor:counting=extensions}, in its $S$-distance form, the number
+of possible choices for the layer $S_i$ is at most
+\[
+    \exp\bigl(O(\alpha_i+\beta_i+|S_{i-1}|)\bigr)
+    =
+    \exp\bigl(O(\alpha_i+\beta_i+\beta_{i-1})\bigr),
+\]
+where we use the convention $\beta_0=|S_0|=|E(T)|=n-1$ for the first layer. Since the
+maximum degree is fixed, this initial contribution is still only exponential in $n$.
+
+Multiplying over all layers gives
+\[
+    \prod_i
+    \exp\bigl(O(\alpha_i+\beta_i+\beta_{i-1})\bigr)
+    =
+    \exp\left(
+        O\left(
+            \sum_i \alpha_i
+            +
+            \sum_i \beta_i
+            +
+            \sum_i \beta_{i-1}
+        \right)
+    \right).
+\]
+Using
+\[
+    \sum_i \alpha_i \leq \alpha n,
+    \qquad
+    \sum_i \beta_i \leq \beta n,
+    \qquad
+    \sum_i \beta_{i-1} \leq n+\beta n,
+\]
+we obtain
+\[
+    \exp(O(n)).
+\]
+Thus, for each fixed tree $T$ and each fixed choice of layer sizes and layer weights,
+there are only exponentially many valid extensions.
+
+Finally, there are only exponentially many bounded-degree trees on $n$ vertices, and
+there are only exponentially many choices of the sequences $(\alpha_i)_i$ and
+$(\beta_i)_i$. Multiplying these exponential factors still gives an exponential bound.
+Therefore the total number of bounded-degree graphs admitting a short \gls{wcb} is
+$\exp(O(n))$.
+\end{proof}
+
+\section{Conclusion}
+
+Low average stretch is a key obstruction in short cycle embeddings. It prevents the
+layering scheme from applying to most bounded-degree graphs, and yields the strong
+counting bound that only exponentially many bounded-degree graphs admit a short
+\gls{wcb}. This is a much stronger requirement than admitting a short \gls{cb}.
+
+\begin{openproblem}
+Does there exist a bounded-degree graph sequence $\{G_n\}_{n\in\mathbb{N}}$ such that
+\[
+    \frac{\wcb(G_n)}{\mcb(G_n)}
+    \xrightarrow[n\to\infty]{}
+    \omega(1)?
+\]
+\end{openproblem}
+
+A negative answer would imply \thref{op:counting_graphs_with_short_mcb}. The search for
+such a family motivates the study of the MST distribution of trees in a graph.

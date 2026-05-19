@@ -1,11 +1,11 @@
 \chapter{Research Question}
 \label{chap:rq}
 
-\section{Overview}
+\section{Graphs With Short Cycle Bases}
 Having a short cycle basis is a highly restrictive property for bounded-degree graphs.
 Indeed, a typical bounded-degree graph on $n$ vertices has minimum cycle basis average length $\Omega(\log n)$, since the expected cycle length is $\Theta(\log n)$.
 
-\begin{openproblem}
+\begin{openproblem}\label{op:counting_graphs_with_short_mcb}
 Is the number of bounded-degree graphs with $O(1)$ average cycle length in the \gls{mcb} only exponential in $n$?
 More concretely, let $\Sc_{d,\alpha,n}$ denote the set of $d$-regular graphs on $n$ vertices whose average \gls{mcb} length is at most $\alpha$.
 Does there exist a constant $c$ such that
@@ -166,3 +166,26 @@ Thus \(H_m\) has a cycle basis of average length \(4+o(1)\), and therefore its m
 
 We have shown that \(G_m\subseteq H_m\), that \(|V(H_m)|\le 2|V(G_m)|\), that \(\Delta(H_m)\le d+3\), and that \(H_m\) has a short minimum cycle basis. Therefore \(\{H_m\}\) is a short embedding of \(\{G_m\}\), and so each \(G_m\) admits a short embedding. This completes the proof.
 \end{proof}
+
+\section{Minimum Spanning Tree Distribution}
+This thesis will explore the connection between the ability to be embedded in a graph with a short cycle basis and the having low stretch in respect to a graph with weaker connectivity structure. Any discussion abut low stretch must include the \gls{mst} distribution over the spanning trees of a graph, defined by the minimum spanning tree using i.i.d. random weights on the edges.
+
+\begin{openproblem}
+Are average stretch and \gls{mst} probability order-reversing equivalent statistics
+on the spanning trees of \(G\)? That is, for all spanning trees \(T,T'\) of \(G\),
+does
+\[
+    \as(T;G)\leq \as(T';G)
+    \iff
+    p_{\mst(G)}(T)\geq p_{\mst(G)}(T')
+\]
+hold?
+\end{openproblem}
+
+For the complete graph \(K_n\), the star and the path are the extremal spanning
+trees for average stretch: the star attains the minimum, and the path attains
+the maximum. Recent work has shown that the same extremal phenomenon holds for
+the MST probability \(p_{\mst(K_n)}\) \cite{mst_distribuion}: among all spanning
+trees of \(K_n\), the star is the most likely to arise, whereas the path is the
+least likely. In this thesis, we prove an upper bound on
+\(p_{\mst(K_n)}(P_n)\) that is sharp up to a subexponential factor.
