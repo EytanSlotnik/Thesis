@@ -53,14 +53,26 @@
 \newcommand{\Yc}{\mathcal{Y}}
 \newcommand{\Zc}{\mathcal{Z}}
 
+\DeclareMathAlphabet{\matheuler}{U}{eur}{m}{n}
+% \makeatletter
+% \renewcommand{\operator@font}{\matheuler}
+% \makeatother
+\DeclareMathOperator{\girth}{\matheuler{girth}}
+\DeclareMathOperator{\opt}{\matheuler{OPT}}
+\DeclareMathOperator{\mcb}{\matheuler{mcb}}
+\DeclareMathOperator{\wcb}{\matheuler{wcb}}
+\DeclareMathOperator{\mst}{\matheuler{MST}}
+\DeclareMathOperator{\as}{\matheuler{as}}
+\DeclareMathOperator{\diam}{\matheuler{diam}}
+\DeclareMathOperator{\cut}{\matheuler{cut}}
+\DeclareMathOperator{\LE}{\matheuler{LE}}
+\DeclareMathOperator{\cc}{\matheuler{CC}}
 
-\DeclareMathOperator{\girth}{girth}
-\DeclareMathOperator{\opt}{OPT}
-\DeclareMathOperator{\mcb}{mcb}
-\DeclareMathOperator{\wcb}{wcb}
-\DeclareMathOperator{\mst}{MST}
-\DeclareMathOperator{\as}{as}
-\DeclareMathOperator{\diam}{diam}
+\let\deg\relax
+\DeclareMathOperator{\deg}{\matheuler{deg}}
+
+% \let\exp\relax
+% \DeclareMathOperator{\exp}{\textbf{exp}}
 
 
 \usepackage[acronym]{glossaries}
