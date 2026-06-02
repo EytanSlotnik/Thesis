@@ -58,7 +58,7 @@ Using the Lyons-Peres formula \cite{mst_distribuion}, we can compute the probabi
 \subsection{Universal Lower Bound}
 We can derive a universal lower bound, which is tight up to a subexponential factor.
 
-\begin{theorem}
+\begin{theorem}\label{the:naive_lower_bound_on_mst_prob}
     Every spanning tree in $K_n$ has a probability of at least
     \[
     \frac{(n-1)! \left( \binom{n-1}{2} \right)!}{\left( \binom{n}{2} \right)!} = \left( \frac{2+o(1)}{en} \right)^n
@@ -521,13 +521,13 @@ and when restricted to $T$ and $N$ are $\sigma_T$ and $\sigma_N$ respectivley. T
 A simpler describtion of the setting gives us the equvilence. When placing the $n-1$ tree edges according to $\sigma_T$ and the non-tree edges according to $\sigma_N$, any 
 permutation od $P(\sigma)$ is produced uniqluey by shifting backwards the non tree edges from $\sigma_N(1)$ to $\sigma_N\binom{n-1}{2}$ while preserving the $P_\sigma$ constraints.
 For a final $\tau\in P(\sigma)$ the statistic 
-\[(\#\{j:\tau_{\sigma_N(1)}< \tau_{\sigma_T(j)}\}\ldots \#\{j:\sigma_N\binom{n-1}{2}< \sigma_T(j)\}\]
+\[(\#\{j:\sigma_N(1)\leq_\tau \sigma_T(j)\}\ldots \#\{j:\sigma_N\binom{n-1}{2}\leq_\tau \sigma_T(j)\}\]
 is a subpartition of the young diagram $D_\sigma$ defined as 
 $\{(i,j):\sigma_T(i')\leq_{P(\sigma)}\sigma_N(j')\quad \forall 1\leq i'\leq i,\quad 1\leq j'\leq j\}$
 % we need to put here a tikz describing the young diagram
-and every subprtition from the top right to the bottom left have a bijective with $\tau\in P(\sigma)$. SO in a probabilsitic interpetation we get
+and every subpartition from the top right to the bottom left have a bijective with $\tau\in P(\sigma)$. SO in a probabilistic interpetation we get
 \[
-p_{\mst}(T)=\frac{1}{\binom{n}{2}!}\sum_{\sigma_T,\sigma_N}\LE(P_\sigma)=\frac{(n-1)!\binom{n-1}{2}!}{\binom{n}{2}\Eb[|D_\sigma|]}
+p_{\mst}(T)=\frac{1}{\binom{n}{2}!}\sum_{\sigma_T,\sigma_N}\LE(P_\sigma)=\frac{(n-1)!\binom{n-1}{2}!}{\binom{n}{2}}\Eb[|D_\sigma|]
 \]
 
-Which shows us that $\Eb[|D_\sigma|]$ is exacly the factor where $p_{\mst}(T)$ surpasses the lower bound.
+Which shows us that $\Eb[|D_\sigma|]$ is exacly the factor where $p_{\mst}(T)$ surpasses the lower bound derived in \thref{the:naive_lower_bound_on_mst_prob}.

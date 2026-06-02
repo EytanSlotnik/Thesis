@@ -6,7 +6,7 @@ Throughout this thesis, we consider simple, undirected, biconnected graphs. We d
 
 Whenever counting graphs is mentioned the meaning is counting the isomorphism types of the graphs.
 
-\subsection{Cycle Space}
+\subsection{Cycle Spaces and Bases}
 
 The main focus of this thesis are bases of the \gls{cs} of a graph and specifically undirected cycle bases.
 
@@ -25,9 +25,18 @@ which gives the charicazation of a vector space associated with each graph\cite{
     A matrix charicatrzation of the space is $\ker A_G$ where $A_G$ is the incidence matrix of $G$.
 \end{definition}
 
-We introduce a few important facts about cycle spaces\cite{CBsurvey}.
+A basis of the \gls{cs} is called a \gls{cb}
+
+We introduce a few important facts about \glspl{cs} and their bases\cite{CBsurvey}.
 \begin{theorem}
-    
+The following hold
+    \begin{itemize}
+        \item The dimension of the cycle space, denoted by $\nu(G)$ is $|E|-|V|+\cc(G)$ where $\cc(G)$ is the number of \glspl{cc} of $G$.
+        \item The set of cycles form a matroid using linear independence.
+        \item An exchange lemma, let $A$ be a set of indepdndet cycle and $C=\sum_{C'\in A'}$ for some $A'\subseteq A$. Then there is an $C'\in A'$ such that $A\cup \{C\}\setminus \{C'\}$ is independent.
+    \end{itemize}
 \end{theorem}
 
 
+\subsection{Types of Cycle Bases}
+We discuss in this thesis 3 kinds (out of a several) of cycle bases, most of them will be used closley with their certifiers, so we'll introduce the types in a certifier perspective. For a sapnning tree $T$ we'll denote $E(G)\$
