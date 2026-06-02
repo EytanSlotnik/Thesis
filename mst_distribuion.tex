@@ -504,6 +504,30 @@ as required.
 \end{proof}
 
 \subsection{Connection to Random Binary Search Trees}
-The Lyons-Peres edge removal formula relies heveley on the statistic $|\cut_P(\sigma_{\leq i})|$ which can be interpeted as the size of the union $\bigcup_{j\leq i}\cut_P(\sigma_j)$. The path doesn't offer a nice combinatorial interpretation for the increments $\cut_P(e_i)\setminus\cut_P(\sigma_{<i})$. Suprisinglly, the Peres-Lyons formula for the path in the cpmlete graph describes a statistic on random binary search trees, where the elemnts are the path edges ordered by their locationon the path. The $\cut_P(u(u+1))$ edges that weren't cut before are exacly edges $vz$ where $v(v+1)$ and $z(z+1)$ are in the left and right subtrees rooted by $u$'s sons i.e. $u$ is their lowest common ansestor (LCM). The 
+The Lyons-Peres edge removal formula relies heveley on the statistic $|\cut_P(\sigma_{\leq i})|$ which can be interpeted as the size of the union $\bigcup_{j\leq i}\cut_P(\sigma_j)$. The path doesn't offer a nice combinatorial interpretation for the increments $\cut_P(e_i)\setminus\cut_P(\sigma_{<i})$. Suprisinglly, the Peres-Lyons formula for the path in the cpmlete graph describes a statistic on random binary search trees, where the elemnts are the path edges ordered by their locationon the path. The $\cut_P(u(u+1))$ edges that weren't cut before are exacly edges $vz$ where $v(v+1)$ and $z(z+1)$ are in the left and right subtrees rooted by $u$'s sons i.e. $u$ is their lowest common ansestor (LCM). 
+Unsuprisinglly, the sum of the incremnts is $\binom{n}{2}$, but the our result demonstrates the fact the most of the 
+inceramtaion potencial is concentrated in the first $o(n)$ inceremnts and is effectivlly a $o(1)$ fraction  after a small $o(n)$ 
+number of insertions. The dual view of LCM can give us stronger concentration bound on aveage LCM height or insertion time.
 
 
+\subsection{Counting \#\gls{LE} of Bipartaite POSETs Using Young Diagrams}
+The Lyons-Peres formula can be interpedted as "sum over all permutations how many ways can we insert non-tree edges in the tree edges in ordered with the permutation".
+The dual perspective, of inserting tree edges into a permutation of the non tree edge, gives us a similiar counting formula using the associted fundamental cycles instead of fundumental cuts \cite{mst_distribuion}.
+
+A hybrid method uses all pairs  $(\sigma_T,\sigma_N)\in\Sc_{E(T)}\times \Sc_{E(N)}$ to ask the question, "how many $\Sc_{E(G)}$ permutations that yeild $T$
+and when restricted to $T$ and $N$ are $\sigma_T$ and $\sigma_N$ respectivley. This constrants can formultaed as the counting problem associaes with the POSET $P(\sigma)$
+\[p_{\mst}(T)=\frac{1}{\binom{n}{2}!}\sum_{\sigma_T,\sigma_N}\LE(P_\sigma)\]
+
+A simpler describtion of the setting gives us the equvilence. When placing the $n-1$ tree edges according to $\sigma_T$ and the non-tree edges according to $\sigma_N$, any 
+permutation od $P(\sigma)$ is produced uniqluey by shifting backwards the non tree edges from $\sigma_N(1)$ to $\sigma_N\binom{n-1}{2}$ while preserving the $P_\sigma$ constraints.
+For a final $\tau\in P(\sigma)$ the statistic 
+\[(\#\{j:\tau_{\sigma_N(1)}< \tau_{\sigma_T(j)}\}\ldots \#\{j:\sigma_N\binom{n-1}{2}< \sigma_T(j)\}\]
+is a subpartition of the young diagram $D_\sigma$ defined as 
+$\{(i,j):\sigma_T(i')\leq_{P(\sigma)}\sigma_N(j')\quad \forall 1\leq i'\leq i,\quad 1\leq j'\leq j\}$
+% we need to put here a tikz describing the young diagram
+and every subprtition from the top right to the bottom left have a bijective with $\tau\in P(\sigma)$. SO in a probabilsitic interpetation we get
+\[
+p_{\mst}(T)=\frac{1}{\binom{n}{2}!}\sum_{\sigma_T,\sigma_N}\LE(P_\sigma)=\frac{(n-1)!\binom{n-1}{2}!}{\binom{n}{2}\Eb[|D_\sigma|]}
+\]
+
+Which shows us that $\Eb[|D_\sigma|]$ is exacly the factor where $p_{\mst}(T)$ surpasses the lower bound.
