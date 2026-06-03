@@ -39,4 +39,34 @@ The following hold
 
 
 \subsection{Types of Cycle Bases}
-We discuss in this thesis 3 kinds (out of a several) of cycle bases, most of them will be used closley with their certifiers, so we'll introduce the types in a certifier perspective. For a sapnning tree $T$ we'll denote $E(G)\$
+We discuss in this thesis 3 kinds (out of a several) of cycle bases, most of them will be used closley with their certifiers, so we'll introduce the types in a certifier perspective. For a sapnning tree $T$ we'll denote $E(G)\setminus E(T)$
+as $N_$$ and omit the $T$ when the meaning is clear or when the sicussion is invariant in $T$.
+
+\begin{definition}[Undirected Cycle Basis]\label{def:cb}
+    A \gls{cb} is a set of cycles that form a basis of the cycle space.
+\end{definition}
+
+An undircted \gls{cb} is certified easly in linear algebriac terms\cite{depina}.
+
+\begin{theorem}\label{thm:undirected_cb}
+    A set $B$ of cycles is a \gls{cb} of $G$ if every $S\in \Fb_2^N$ is non orthogonal to at least one cycle of $B$ restricted to $N$.
+\end{theorem}
+
+\begin{definition}[Fundamental Cycle Basis]\label{def:fcb}
+    \gls{fcb} is a \gls{cb} associated with a unique tree $T$ where every $e\in N_T$ appears in exactly one cycle of the basis, which is the fundamental cycle of $e$ with respect to $T$.
+\end{definition}
+
+\begin{definition}[Weakly Fundamental Cycle Basis]\label{def:wfcb}
+    A \gls{wcb} is a \gls{cb} associated with a tree $T$ where exists an ordering of the edges and the cycles in $N_T$ such that $e_i$ doesn't appear in the cycles $C_1\ldots C_{i-1}$.
+    \end{definition}
+
+\begin{proposition}[\gls{cb} Types Hierarchy]
+    Every \gls{fcb} is a \gls{wcb} and every \gls{wcb} is a \gls{cb}, but the converses do not hold.
+\end{proposition}
+
+\subsection{Minimum Cycle Basis}
+A graph equiped with edge weights $w:E\to \Rb_+$ induces a weight on it's cycles $w(C)=\sum_{e\in C}w(e)$ and thus on its cycle bases $w(B)=\sum_{C\in B}w(C)$. A \gls{mcb} is a cycle basis of minimum weight.
+Over some resticted classes of \glspl{cbs}, such as \gls{fcb} and \gls{wcb}, the problem of finding a minimum \gls{cb} is known to be $\mathcal{APX}$-hard, 
+but for general \gls{cb} it is solvable in polynomial time\cite{CBsurvey}. We'll use a more equvileent formulation of the De-Pina criterion for \gls{mcb} which is more convenient for our purposes\cite{depina}.
+
+\begin{
