@@ -40,7 +40,7 @@ The following hold
 
 \subsection{Types of Cycle Bases}
 We discuss in this thesis 3 kinds (out of a several) of cycle bases, most of them will be used closley with their certifiers, so we'll introduce the types in a certifier perspective. For a sapnning tree $T$ we'll denote $E(G)\setminus E(T)$
-as $N_$$ and omit the $T$ when the meaning is clear or when the sicussion is invariant in $T$.
+as $N_$ and omit the $T$ when the meaning is clear or when the sicussion is invariant in $T$.
 
 \begin{definition}[Undirected Cycle Basis]\label{def:cb}
     A \gls{cb} is a set of cycles that form a basis of the cycle space.
@@ -69,4 +69,27 @@ A graph equiped with edge weights $w:E\to \Rb_+$ induces a weight on it's cycles
 Over some resticted classes of \glspl{cbs}, such as \gls{fcb} and \gls{wcb}, the problem of finding a minimum \gls{cb} is known to be $\mathcal{APX}$-hard, 
 but for general \gls{cb} it is solvable in polynomial time\cite{CBsurvey}. We'll use a more equvileent formulation of the De-Pina criterion for \gls{mcb} which is more convenient for our purposes\cite{depina}.
 
-\begin{
+\begin{theorem}[\gls{mcb} Optimality Criteria]\label{the:mcb_opt_cri}
+
+    A set $B$ is a \gls{mcb} if and only if for every $S\in\Fb_2^n$ $B$ contains a shortest cycle non-orthogonal to $S$ (when restricted to $N$).
+\end{theorem}
+
+A tight lower bound for the \gls{mcb}\cite{depina}.
+
+\begin{theorem}\label{boundcb}
+Let $R_1,\ldots,R_\nu$ be linearly independent cycles in $\Fb_2^N$, and let $A_1,\ldots,A_\nu$ be cycles such that $A_i$ is a shortest cycle satisfying $\left<R_i,A_i\right>=1$ (under the standard $\Fb_2^N$ inner product). Then $\sum_{i=1}^\nu w(A_i)$ is a lower bound for any \gls{cb} of $G$.
+\end{theorem}
+
+A simple yet powerful lower bound is just uses the unit verctors of $\Fb_2^N$.
+\begin{proposition}
+    Using all of the $S_e$ vectors, whcih are 0 in all entries exect $e$, we get the lower bound
+    \[
+    \sum_{e\in N}\scsc(e)\leq\mcb(G)
+    \]
+    Where $\scsc(e)$ is the length of the shortest cycle in $G$ containing $e$. 
+\end{proposition}
+
+
+
+
+
