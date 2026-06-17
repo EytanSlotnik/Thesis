@@ -2,94 +2,99 @@
 \label{chap:intro}
 
 \section{Preliminaries}
-Throughout this thesis, we consider simple, undirected, biconnected graphs. We denote by $V(G)$ and $E(G)$ the vertex and edge sets of a graph $G$, respectively. When the meaning is clear from the context, we write simply $V$ and $E$. We use $N_G(u)$ to denote the set of neighbors of a vertex $u$ in $G$, and $\deg_G(u)$ to denote its degree, that is, $\left|N_G(u)\right|$. Again, we omit the subscript $G$ when the meaning is clear. 
+Throughout this thesis, we consider simple, undirected, biconnected graphs. We denote by $V(G)$ and $E(G)$ the vertex and edge sets of a graph $G$, respectively. When the meaning is clear from the context, we write simply $V$ and $E$. We use $N_G(u)$ to denote the set of neighbors of a vertex $u$ in $G$, and $\deg_G(u)$ to denote its degree, that is, $\left|N_G(u)\right|$. Again, we omit the subscript $G$ when the meaning is clear. A graph in which every vertex has degree $d$ is called $d$-regular.
 
-Whenever counting graphs is mentioned the meaning is counting the isomorphism types of the graphs.
+Unless stated otherwise, graph counts are taken up to isomorphism.
 
 \subsection{Cycle Spaces and Bases}
 
-The main focus of this thesis are bases of the \gls{cs} of a graph and specifically undirected cycle bases.
 
 \begin{definition}[Cycle]
-    A cycle $G$ is a subgraph where all degrees are even.
+    A cycle of $G$ is a subgraph of $G$ in which every vertex has even degree.
 \end{definition}
 
 This notion of a cycle is a bit more general than the usual definition of a cycle as a $\deg 2$ subgraph which has only one \gls{cc}
-(or one non-isolated vertex \gls{cc}), which will be called circuits, but it will be shown that this distinction rarely needs to be addressed.
+(or one non-isolated vertex \gls{cc}). These will be called circuits, but the distinction will rarely need to be addressed.
 
-The symetric diffrence of 2 cyles $C_1\oplus C_2$, or equvintlly the $\Fb_2$ addition of their incidence vectors, keeps the even degree property, 
-which gives the charicazation of a vector space associated with each graph\cite{CBsurvey}.
+
+The symmetric difference of two cycles $C_1 \oplus C_2$, or equivalently the $\Fb_2$ addition of their incidence vectors, preserves the even-degree property. This gives rise to a vector space associated with each graph \cite{CBsurvey}.
+
 
 \begin{definition}[Cycle Space of a graph]
-    The set $\Cc(G)$ of all cyles of $G$ is a vector space under symetric diffence with the empty cycle serving as the 0 vector. 
-    A matrix charicatrzation of the space is $\ker A_G$ where $A_G$ is the incidence matrix of $G$.
+The set $\Cc(G)$ of all cycles of $G$ is a vector space over $\Fb_2$ under symmetric difference, with the empty cycle serving as the zero vector.
+Equivalently, $\Cc(G)=\ker A_G$, where $A_G$ is the incidence matrix of $G$ over $\Fb_2$.
+
+A basis of the \gls{cs} is called a \gls{cb}.
 \end{definition}
 
-A basis of the \gls{cs} is called a \gls{cb}
 
-We introduce a few important facts about \glspl{cs} and their bases\cite{CBsurvey}.
+We introduce a few important facts about \glspl{cs} and their bases \cite{CBsurvey}.
+
 \begin{theorem}
-The following hold
-    \begin{itemize}
-        \item The dimension of the cycle space, denoted by $\nu(G)$ is $|E|-|V|+\cc(G)$ where $\cc(G)$ is the number of \glspl{cc} of $G$.
-        \item The set of cycles form a matroid using linear independence.
-        \item An exchange lemma, let $A$ be a set of indepdndet cycle and $C=\sum_{C'\in A'}$ for some $A'\subseteq A$. Then there is an $C'\in A'$ such that $A\cup \{C\}\setminus \{C'\}$ is independent.
-    \end{itemize}
+The following hold:
+\begin{itemize}
+\item The dimension of the \gls{cs}, denoted by $\nu(G)$, is $|E|-|V|+\cc(G)$, where $\cc(G)$ is the number of \glspl{cc} of $G$.
+\item The cycles form a matroid with respect to linear independence.
+\item If $A$ is a set of independent cycles and $C=\sum_{C'\in A'} C'$ for some $A'\subseteq A$, then there exists $C'\in A'$ such that $A\cup {C}\setminus {C'}$ is independent.
+\end{itemize}
 \end{theorem}
+
 
 
 \subsection{Types of Cycle Bases}
-We discuss in this thesis 3 kinds (out of a several) of cycle bases, most of them will be used closley with their certifiers, so we'll introduce the types in a certifier perspective. For a sapnning tree $T$ we'll denote $E(G)\setminus E(T)$
-as $N_$ and omit the $T$ when the meaning is clear or when the sicussion is invariant in $T$.
 
-\begin{definition}[Undirected Cycle Basis]\label{def:cb}
-    A \gls{cb} is a set of cycles that form a basis of the cycle space.
-\end{definition}
+We discuss three kinds of \glspl{cb} in this thesis. Since these notions will mostly be used through their certifiers, we introduce them from a certifier perspective. For a \gls{sp} $T$, we denote $E(G)\setminus E(T)$ by $N_T$, and omit the subscript $T$ when the meaning is clear or when the discussion is invariant under the choice of $T$.
 
-An undircted \gls{cb} is certified easly in linear algebriac terms\cite{depina}.
+An undirected \gls{cb} can be certified in linear-algebraic terms \cite{depina}.
 
 \begin{theorem}\label{thm:undirected_cb}
-    A set $B$ of cycles is a \gls{cb} of $G$ if every $S\in \Fb_2^N$ is non orthogonal to at least one cycle of $B$ restricted to $N$.
+A set $B$ of cycles is a \gls{cb} of $G$ if every $S\in \Fb_2^{N}$ is non-orthogonal to at least one cycle of $B$ restricted to $N$.
 \end{theorem}
+
+
+We now introduce the two tree-based notions of \glspl{cb} used throughout the thesis. Both are certified by a \gls{sp}, but they differ in how strictly the tree edges determine the cycles.
 
 \begin{definition}[Fundamental Cycle Basis]\label{def:fcb}
-    \gls{fcb} is a \gls{cb} associated with a unique tree $T$ where every $e\in N_T$ appears in exactly one cycle of the basis, which is the fundamental cycle of $e$ with respect to $T$.
+A \gls{fcb} is a \gls{cb} associated with a \gls{sp} $T$, where every $e\in N_T$ appears in exactly one cycle of the basis. This cycle is the fundamental cycle of $e$ with respect to $T$.
 \end{definition}
 
+The next notion relaxes this requirement. Instead of requiring each non-tree edge to appear in only its own fundamental cycle, we only require an ordering in which each cycle introduces a new non-tree edge.
+
 \begin{definition}[Weakly Fundamental Cycle Basis]\label{def:wfcb}
-    A \gls{wcb} is a \gls{cb} associated with a tree $T$ where exists an ordering of the edges and the cycles in $N_T$ such that $e_i$ doesn't appear in the cycles $C_1\ldots C_{i-1}$.
-    \end{definition}
+A \gls{wcb} is a \gls{cb} associated with a \gls{sp} $T$ for which there exists an ordering of the non-tree edges $e_1,\ldots,e_{|N_T|}$ and of the cycles $C_1,\ldots,C_{|N_T|}$ such that $e_i$ does not appear in the cycles $C_1,\ldots,C_{i-1}$.
+\end{definition}
+
+These definitions form a natural hierarchy.
 
 \begin{proposition}[\gls{cb} Types Hierarchy]
-    Every \gls{fcb} is a \gls{wcb} and every \gls{wcb} is a \gls{cb}, but the converses do not hold.
+Every \gls{fcb} is a \gls{wcb}, and every \gls{wcb} is a \gls{cb}, but the converses do not hold.
 \end{proposition}
+
 
 \subsection{Minimum Cycle Basis}
-A graph equiped with edge weights $w:E\to \Rb_+$ induces a weight on it's cycles $w(C)=\sum_{e\in C}w(e)$ and thus on its cycle bases $w(B)=\sum_{C\in B}w(C)$. A \gls{mcb} is a cycle basis of minimum weight.
-Over some resticted classes of \glspl{cbs}, such as \gls{fcb} and \gls{wcb}, the problem of finding a minimum \gls{cb} is known to be $\mathcal{APX}$-hard, 
-but for general \gls{cb} it is solvable in polynomial time\cite{CBsurvey}. We'll use a more equvileent formulation of the De-Pina criterion for \gls{mcb} which is more convenient for our purposes\cite{depina}.
 
-\begin{theorem}[\gls{mcb} Optimality Criteria]\label{the:mcb_opt_cri}
+A graph equipped with edge weights $w:E\to \Rb_+$ induces a weight on its cycles, given by $w(C)=\sum_{e\in C}w(e)$, and thus also on its \glspl{cb}, given by $w(B)=\sum_{C\in B}w(C)$. A \gls{mcb} is a \gls{cb} of minimum weight.
 
-    A set $B$ is a \gls{mcb} if and only if for every $S\in\Fb_2^n$ $B$ contains a shortest cycle non-orthogonal to $S$ (when restricted to $N$).
+Over some restricted classes of \glspl{cb}, such as \glspl{fcb} and \glspl{wcb}, the problem of finding a minimum \gls{cb} is known to be $\mathcal{APX}$-hard. In contrast, for general \glspl{cb} it is solvable in polynomial time \cite{CBsurvey}. We will use the following equivalent formulation of the De Pina criterion for \glspl{mcb}, which is more convenient for our purposes \cite{depina}.
+
+\begin{theorem}[\gls{mcb} Optimality Criterion]\label{the:mcb_opt_cri}
+A set $B$ is a \gls{mcb} if and only if, for every $S\in\Fb_2^N$, the set $B$ contains a shortest cycle non-orthogonal to $S$.
 \end{theorem}
-
-A tight lower bound for the \gls{mcb}\cite{depina}.
+The following gives a tight lower bound for the weight of a \gls{mcb} \cite{depina}.
 
 \begin{theorem}\label{boundcb}
-Let $R_1,\ldots,R_\nu$ be linearly independent cycles in $\Fb_2^N$, and let $A_1,\ldots,A_\nu$ be cycles such that $A_i$ is a shortest cycle satisfying $\left<R_i,A_i\right>=1$ (under the standard $\Fb_2^N$ inner product). Then $\sum_{i=1}^\nu w(A_i)$ is a lower bound for any \gls{cb} of $G$.
+Let $R_1,\ldots,R_\nu$ be linearly independent vectors in $\Fb_2^N$, and let $A_1,\ldots,A_\nu$ be cycles such that $A_i$ is a shortest cycle satisfying $\left<R_i,A_i\right>=1$ under the standard $\Fb_2^N$ inner product. Then $\sum_{i=1}^\nu w(A_i)$ is a lower bound for the weight of any \gls{cb} of $G$. Moreover, there exists a choice of $R_1,\ldots,R_\nu$ for which this lower bound attains the weight of a \gls{mcb}.
 \end{theorem}
 
-A simple yet powerful lower bound is just uses the unit verctors of $\Fb_2^N$.
+A simple yet powerful lower bound is obtained by taking the unit vectors of $\Fb_2^N$.
+
 \begin{proposition}
-    Using all of the $S_e$ vectors, whcih are 0 in all entries exect $e$, we get the lower bound
-    \[
-    \sum_{e\in N}\scsc(e)\leq\mcb(G)
-    \]
-    Where $\scsc(e)$ is the length of the shortest cycle in $G$ containing $e$. 
+For each $e\in N$, let $S_e$ be the vector that is $1$ on $e$ and $0$ on all other entries. Then
+\[
+\sum_{e\in N}\scsc(e)\leq\mcb(G),
+\]
+where $\scsc(e)$ is the length of the shortest cycle in $G$ containing $e$.
 \end{proposition}
-
-
 
 
 

@@ -1,84 +1,145 @@
-\chapter{MST Distribution}
+\chapter{\gls{MST} Distribution}
 
 \section{The Model}
-The \gls{mst} distribution of a graph $G$ is a probability distribution over the spanning trees of $G$, which is generally non-uniform.
+The \gls{mst} distribution of a graph $G$ is a probability distribution over the \glspl{sp} of $G$. In general, this distribution is not uniform.
 
 \begin{definition}[\gls{mst} Distribution]
-    Let $G$ be a graph. A random tree $T \sim \mst(G)$ is defined by the following procedure: Let $\{U_e\}_{e \in E(G)}$ be i.i.d. continuous random variables. The spanning tree $T$ that minimizes the total weight $\sum_{e \in E(T)} U_e$ is distributed according to $\mst(G)$.
+    Let $G$ be a graph. A random tree $T \sim \mst(G)$ is sampled as follows. Assign to each edge $e \in E(G)$ an independent continuous random weight $U_e$. The \gls{sp} $T$ that minimizes
+    \[
+        \sum_{e \in E(T)} U_e
+    \]
+    is distributed according to $\mst(G)$.
 \end{definition}
 
-Note that the specific choice of the underlying continuous distribution is arbitrary, as the resulting \gls{mst} depends solely on the relative ordering of the edge weights (which are unique almost surely). Consequently, we can equivalently sample $T$ by drawing a uniform random permutation of the edges $E(G)$ to determine this ordering.
+The choice of the underlying continuous distribution is immaterial. Since the edge weights are almost surely distinct, the resulting \gls{mst} depends only on the relative ordering of the edge weights. Equivalently, one may sample $T$ by drawing a uniform random permutation of $E(G)$ and running the \gls{mst} algorithm with respect to this ordering.
 
 \section{Computational Complexity}
-Computing the probability of a specific spanning tree is not straightforward, and in the general case, it is known to be $\#P$-hard.
+Computing the probability of a fixed \gls{sp} under the \gls{mst} distribution is not straightforward. In general, this problem is $\#P$-hard.
 
 \begin{theorem}
     Exact computation of $p_{\mst(G)}\left(T\right)$ is $\#P$-hard.
 \end{theorem}
 
 \begin{proof}
-    A uniform random permutation of $E(G)$ yields a specific spanning tree $T$ if and only if, for every edge $e \in E(T)$, $e$ appears before any other edge in the fundamental cut $\cut_T\left(e\right)$ within the permutation. This requirement defines a partially ordered set (POSET), denoted by $P_T$. The probability of sampling $T$ is exactly the ratio of the number of linear extensions of $P_T$ to the total number of permutations of $E(G)$:
-    \[
-    p_{\mst(G)}\left(T\right) = \frac{\#\LE\left(P_T\right)}{\left|E(G)\right|!}
-    \]
-    where $\#\LE\left(P_T\right)$ denotes the number of linear extensions of $P_T$. Counting linear extensions is $\#P$-hard, even when restricted to incidence POSETS of graphs \cite{dittmer2018countinglinearextensionsrestricted}. 
+    Fix a graph $G$ and a \gls{sp} $T$ of $G$. A uniform random permutation of $E(G)$ yields the tree $T$ as the \gls{mst} if and only if, for every edge $e \in E(T)$, the edge $e$ appears before every other edge in its fundamental cut $\cut_T(e)$. These precedence constraints define a partially ordered set, denoted by $P_T$.
 
-    We can construct a graph $\tilde{G}$ and a star tree $T$ such that the number of permutations yielding $T$ is exactly $\#\LE\left(P_G\right)$. Let $\tilde{G}$ consist of the vertices of $G$, a new center vertex $c$, the original edges of $G$, and a new edge $uc$ for every $u \in V\left(G\right)$. Let $T$ be the star tree centered at $c$. If $T$ is the \gls{mst}, then for every edge $uv \in E\left(G\right)$, the edges $uc$ and $vc$ must appear before $uv$ since it's in both cuts. Replacing $uc$ with $u$ in the permutation maps these elements to $P_G$, demonstrating that $\#\LE\left(P_T\right) = \#\LE\left(P_G\right)$. 
+    Therefore, the probability of sampling $T$ is the ratio between the number of linear extensions of $P_T$ and the total number of permutations of $E(G)$:
+    \[
+        p_{\mst(G)}\left(T\right)
+        =
+        \frac{\#\LE\left(P_T\right)}{\left|E(G)\right|!},
+    \]
+    where $\#\LE(P_T)$ denotes the number of linear extensions of $P_T$. Counting linear extensions is $\#P$-hard, even for incidence posets of graphs \cite{dittmer2018countinglinearextensionsrestricted}.
+
+    We reduce this restricted linear-extension counting problem to the computation of an \gls{mst} probability. Given a graph $G$, construct a graph $\tilde{G}$ by adding a new center vertex $c$, keeping all original edges of $G$, and adding an edge $uc$ for every $u \in V(G)$. Let $T$ be the star centered at $c$.
+
+    If $T$ is the \gls{mst} of $\tilde{G}$, then for every original edge $uv \in E(G)$, both star edges $uc$ and $vc$ must appear before $uv$ in the edge ordering, since $uv$ belongs to the fundamental cuts of both $uc$ and $vc$. Thus the precedence constraints for $T$ are exactly the incidence constraints of $G$, after identifying the star edge $uc$ with the vertex $u$. Hence
+    \[
+        \#\LE(P_T) = \#\LE(P_G).
+    \]
+    Therefore, exact computation of $p_{\mst(G)}(T)$ is $\#P$-hard.
 \end{proof}
 
-This reduction establishes hardness for a restricted class of star-shaped trees, providing limited insight into the general problem. The computational complexity of determining $p_{\mst(K_n)}(T)$ for arbitrary spanning trees in the complete graph remains a significant open question, as $K_n$ exhibits far richer structural properties than this restricted class.
+This reduction establishes hardness for a restricted class of star-shaped trees, providing limited insight into the general problem. The computational complexity of determining $p_{\mst(K_n)}(T)$ for arbitrary \glspl{sp} in the complete graph remains a significant open question, as $K_n$ exhibits far richer structural properties than this restricted class.
 \begin{openproblem}
-    Is there an efficient algorithm to compute $p_{\mst(K_n)}(T)$ for a given spanning tree $T$?
+    Is there an efficient algorithm to compute $p_{\mst(K_n)}(T)$ for a given \gls{sp} $T$?
 \end{openproblem}
 
 \section{\gls{mst} in the Complete Graph}
-Although the general case is hard, we can derive explicit bounds for the complete graph $K_n$. While the \gls{mst} distribution is non-uniform over the $n^{n-2}$ spanning trees, the probabilities differ by at most an exponential factor. 
+\subsection{Universal Bounds}
+Although the general case is hard, we can derive explicit bounds for the complete graph $K_n$. While the \gls{mst} distribution is non-uniform over the $n^{n-2}$ \glspl{sp}, the probabilities differ by at most an exponential factor. 
 
-This distribution appears to yield spanning trees with a lower average stretch than those drawn from the uniform measure. Although no concrete results directly address the average stretch, a well-known discrepancy between the two models concerns their diameter on $K_n$; specifically, a uniform spanning tree has an expected diameter of $\Theta(n^{1/2})$, whereas the \gls{mst} yields $\Theta(n^{1/3})$ \cite{mst_disceprncy}.
+This distribution appears to yield \glspl{sp} with a lower average stretch than those drawn from the uniform measure. Although no concrete results directly address the average stretch, a well-known discrepancy between the two models concerns their diameter on $K_n$; specifically, a uniform \gls{sp} has an expected diameter of $\Theta(n^{1/2})$, whereas the \gls{mst} yields $\Theta(n^{1/3})$ \cite{mst_disceprncy}.
 
-\subsection{Probability of the Star Graph}
-Using the Lyons-Peres formula \cite{mst_distribuion}, we can compute the probability of the star graph exactly. Let $T$ be a spanning tree, and $\sigma \in \Sc\left(E(T)\right)$ be a permutation of its edges. 
+\subsubsection{Upper Bound: Star Graph}
+Using the Lyons-Peres formula \cite{mst_distribuion}, we can compute the probability of the star graph exactly. Let $T$ be a \gls{sp} of $G$, and let $\sigma \in \Sc(E(T))$ be a permutation of its edges. For $i \in [n-1]$, write
+\[
+    \sigma_{\leq i}=\{\sigma(1),\ldots,\sigma(i)\}.
+\]
+We denote by $\cut_T(\sigma_{\leq i})$ the set of edges of $G$ whose endpoints lie in different \glspl{cc} of the forest $T \setminus \sigma_{\leq i}$.
+
 
 \begin{theorem}[Lyons-Peres Formula]
-    For a uniformly distributed permutation $\sigma$, the probability of a specific spanning tree $T$ is:
+    For a uniformly distributed permutation $\sigma \in \Sc(E(T))$, the probability of a specific \gls{sp} $T$ is
     \[
-    p_{\mst}\left(T\right)
-    = (n-1)! \, \Eb\left[ \prod_{i=1}^{n-1} \frac{1}{\left| \cut_T\left(\sigma_{\leq i}\right) \right|} \right]
+        p_{\mst(G)}(T)
+        =
+        (n-1)! \, \Eb\left[
+            \prod_{i=1}^{n-1}
+            \frac{1}{\left|\cut_T(\sigma_{\leq i})\right|}
+        \right].
     \]
 \end{theorem}
 
+
+Since the star is the most probable tree under $p_{\mst(K_n)}$, it's probability can be used as an upper bound.\cite{mst_distribuion}.
 \begin{corollary}
-    In $K_n$, the probability of the star graph $S$ is $\frac{1}{\left(2n-3\right)!!} = \left( \frac{e+o(1)}{2n} \right)^n$.
+    In $K_n$, the probability of the star graph $S$ is
+    \[
+        \frac{1}{(2n-3)!!}
+        =
+        \left(\frac{e+o(1)}{2n}\right)^n .
+    \]
 \end{corollary}
 
-\begin{proof}
-    All permutations over $E(S)$ induce identical removal processes. After removing $i$ edges, the graph consists of $i$ isolated vertices and a single connected component of size $n-1-i$. The edges not in $\cut\left(\sigma_{\leq i}\right)$ are exactly the $\binom{n-1-i}{2}$ edges within that component. Substituting this into the Lyons-Peres formula and applying Stirling's approximation yields the desired result.
-\end{proof}
 
-\subsection{Universal Lower Bound}
-We can derive a universal lower bound, which is tight up to a subexponential factor.
 
-\begin{theorem}\label{the:naive_lower_bound_on_mst_prob}
-    Every spanning tree in $K_n$ has a probability of at least
+
+\subsubsection{Lower Bound}
+We now give a universal lower bound for the \gls{mst} probability of any \gls{sp} of $K_n$. The bound is obtained by counting only a simple subset of edge orderings that are guaranteed to produce the prescribed tree.
+
+\begin{theorem}
+    Every \gls{sp} $T$ of $K_n$ satisfies
     \[
-    \frac{(n-1)! \left( \binom{n-1}{2} \right)!}{\left( \binom{n}{2} \right)!} = \left( \frac{2+o(1)}{en} \right)^n
+        p_{\mst(K_n)}(T)
+        \geq
+        \frac{(n-1)! \binom{n-1}{2}!}{\binom{n}{2}!}
+        =
+        \left(\frac{2+o(1)}{en}\right)^n .
     \]
-    to be the \gls{mst}.
 \end{theorem}
 
 \begin{proof}
-    If a permutation orders all edges of $E(T)$ before $E(K_n) \setminus E(T)$, the resulting \gls{mst} is $T$. There are $(n-1)!$ ways to arrange the edges of $T$ in the first $n-1$ positions, and $\left( \binom{n-1}{2} \right)!$ ways to order the remaining edges. Dividing by the total number of permutations of $E(K_n)$ and applying Stirling's approximation completes the proof.
+    Let $T$ be a fixed \gls{sp} of $K_n$. Consider all permutations of $E(K_n)$ in which every edge of $T$ appears before every edge of $E(K_n)\setminus E(T)$.
+
+    For any such permutation, Kruskal's algorithm first encounters only edges of $T$. Since $T$ is acyclic, all these $n-1$ edges are accepted. Once they have all been accepted, the algorithm has already constructed the \gls{sp} $T$, so the resulting \gls{mst} is exactly $T$.
+
+    There are $(n-1)!$ ways to order the edges of $T$, and
+    \[
+        \left|E(K_n)\setminus E(T)\right|!
+        =
+        \left(\binom{n}{2}-(n-1)\right)!
+        =
+        \binom{n-1}{2}!
+    \]
+    ways to order the remaining edges. Since all $\binom{n}{2}!$ edge orderings are equally likely, we obtain
+    \[
+        p_{\mst(K_n)}(T)
+        \geq
+        \frac{(n-1)! \binom{n-1}{2}!}{\binom{n}{2}!}.
+    \]
+    Applying Stirling's approximation gives
+    \[
+        \frac{(n-1)! \binom{n-1}{2}!}{\binom{n}{2}!}
+        =
+        \left(\frac{2+o(1)}{en}\right)^n .
+    \]
 \end{proof}
 
-Combining these results, for any spanning tree $T$ of $K_n$:
+Combining this lower bound with the star-graph probability gives, for every \gls{sp} $T$ of $K_n$,
 \[
-\left( \frac{2}{en} \right)^n \leq p_{\mst}\left(T\right) \leq \left( \frac{e+o(1)}{2n} \right)^n
+    \left(\frac{2+o(1)}{en}\right)^n
+    \leq
+    p_{\mst(K_n)}(T)
+    \leq
+    \left(\frac{e+o(1)}{2n}\right)^n .
 \]
+
 
 \subsection{Path Probability}
 
 In this section we show that the path essentially attains the worst possible
-probability among spanning trees of $K_n$. More precisely, if $P=P_n$ is the
+probability among \glspl{sp} of $K_n$. More precisely, if $P=P_n$ is the
 path on $n$ vertices, then
 \[
 p_{\operatorname{MST}}(P)
@@ -98,7 +159,16 @@ p_{\operatorname{MST}}(P)
 \end{theorem}
 
 \begin{proof}
-By the Lyons--Peres formula,
+In $K_n$, the cut size is determined only by the connected-component sizes of $P \setminus \sigma_{\leq i}$:
+\[
+    \left|\cut_P(\sigma_{\leq i})\right|
+    =
+    \binom{n}{2}
+    -
+    \sum_{C \in \mathcal{C}(P \setminus \sigma_{\leq i})}
+    \binom{|C|}{2}.
+\]
+Substituting in the Lyons--Peres formula gives us
 \[
 p_{\operatorname{MST}}(P)
 =
@@ -112,8 +182,10 @@ p_{\operatorname{MST}}(P)
 \sum_{C\in \mathcal C(P\setminus \sigma_{\leq i})}
 \binom{|C|}{2}
 }
-\right],
+\right]
 \]
+As the object we want to bound.
+
 
 For each $i$, define
 \[
@@ -503,31 +575,5 @@ p_{\operatorname{MST}}(P)
 as required.
 \end{proof}
 
-\subsection{Connection to Random Binary Search Trees}
-The Lyons-Peres edge removal formula relies heveley on the statistic $|\cut_P(\sigma_{\leq i})|$ which can be interpeted as the size of the union $\bigcup_{j\leq i}\cut_P(\sigma_j)$. The path doesn't offer a nice combinatorial interpretation for the increments $\cut_P(e_i)\setminus\cut_P(\sigma_{<i})$. Suprisinglly, the Peres-Lyons formula for the path in the cpmlete graph describes a statistic on random binary search trees, where the elemnts are the path edges ordered by their locationon the path. The $\cut_P(u(u+1))$ edges that weren't cut before are exacly edges $vz$ where $v(v+1)$ and $z(z+1)$ are in the left and right subtrees rooted by $u$'s sons i.e. $u$ is their lowest common ansestor (LCM). 
-Unsuprisinglly, the sum of the incremnts is $\binom{n}{2}$, but the our result demonstrates the fact the most of the 
-inceramtaion potencial is concentrated in the first $o(n)$ inceremnts and is effectivlly a $o(1)$ fraction  after a small $o(n)$ 
-number of insertions. The dual view of LCM can give us stronger concentration bound on aveage LCM height or insertion time.
 
-
-\subsection{Counting \#\gls{LE} of Bipartaite POSETs Using Young Diagrams}
-The Lyons-Peres formula can be interpedted as "sum over all permutations how many ways can we insert non-tree edges in the tree edges in ordered with the permutation".
-The dual perspective, of inserting tree edges into a permutation of the non tree edge, gives us a similiar counting formula using the associted fundamental cycles instead of fundumental cuts \cite{mst_distribuion}.
-
-A hybrid method uses all pairs  $(\sigma_T,\sigma_N)\in\Sc_{E(T)}\times \Sc_{E(N)}$ to ask the question, "how many $\Sc_{E(G)}$ permutations that yeild $T$
-and when restricted to $T$ and $N$ are $\sigma_T$ and $\sigma_N$ respectivley. This constrants can formultaed as the counting problem associaes with the POSET $P(\sigma)$
-\[p_{\mst}(T)=\frac{1}{\binom{n}{2}!}\sum_{\sigma_T,\sigma_N}\LE(P_\sigma)\]
-
-A simpler describtion of the setting gives us the equvilence. When placing the $n-1$ tree edges according to $\sigma_T$ and the non-tree edges according to $\sigma_N$, any 
-permutation od $P(\sigma)$ is produced uniqluey by shifting backwards the non tree edges from $\sigma_N(1)$ to $\sigma_N\binom{n-1}{2}$ while preserving the $P_\sigma$ constraints.
-For a final $\tau\in P(\sigma)$ the statistic 
-\[(\#\{j:\sigma_N(1)\leq_\tau \sigma_T(j)\}\ldots \#\{j:\sigma_N\binom{n-1}{2}\leq_\tau \sigma_T(j)\}\]
-is a subpartition of the young diagram $D_\sigma$ defined as 
-$\{(i,j):\sigma_T(i')\leq_{P(\sigma)}\sigma_N(j')\quad \forall 1\leq i'\leq i,\quad 1\leq j'\leq j\}$
-% we need to put here a tikz describing the young diagram
-and every subpartition from the top right to the bottom left have a bijective with $\tau\in P(\sigma)$. SO in a probabilistic interpetation we get
-\[
-p_{\mst}(T)=\frac{1}{\binom{n}{2}!}\sum_{\sigma_T,\sigma_N}\LE(P_\sigma)=\frac{(n-1)!\binom{n-1}{2}!}{\binom{n}{2}}\Eb[|D_\sigma|]
-\]
-
-Which shows us that $\Eb[|D_\sigma|]$ is exacly the factor where $p_{\mst}(T)$ surpasses the lower bound derived in \thref{the:naive_lower_bound_on_mst_prob}.
+\subsubsection{Connection to Random Binary Search Trees} The study of the distribution induced by deleting the edges of a path in a uniformly random order is precisely the study of the random fragmentation process underlying randomized quicksort, or equivalently the study of balance statistics in random binary search trees. In this sense, the preceding estimate may also be interpreted as a statement about these classical random recursive structures.
