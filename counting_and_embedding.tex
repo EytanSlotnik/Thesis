@@ -1,5 +1,364 @@
 \chapter{Low Average Stretch Embeddings}
 
+\section{Feasibility}
+
+Before discussing embeddings for the entire class $\Gc_d$, it is natural to ask whether the embedding notion is genuinely weaker than having a short \gls{mcb}. In other words, can a graph fail to have a short \gls{mcb} itself and nevertheless admit a short embedding? The answer is yes.
+
+\begin{theorem}\label{the:feasiblity}
+There exists an infinite family of graphs $\left\{G_m\right\}_{m\ge 0}\subseteq \Gc_d$ such that $\girth\left(G_m
+\right)=\omega\left(1
+\right)$, and each $G_m$ admits a short embedding.
+\end{theorem}
+
+The proof uses graph lifts, which allow us to increase the girth while preserving bounded degree and keeping enough structure to later build a short embedding.
+
+\begin{definition}[Graph lift]
+Let $G$ be a graph, let $k\ge 1$, and for each edge $e={u,v}\in E\left(G
+\right)$ choose a permutation $\pi_e\in S_k$. The corresponding $k$-lift $H$ is the graph with vertex set
+\[
+V\left(H
+\right)={\left(v,i
+\right): v\in V\left(G
+\right),\ i\in [k]},
+\]
+and, for every edge $e={u,v}\in E\left(G
+\right)$ and every $i\in [k]$, an edge
+\[
+\left(u,i
+\right)\left(v,\pi_e\left(i
+\right)
+\right).
+\]
+Equivalently, after orienting the edges of $G$, each edge $uv$ is replaced by a perfect matching between the fibers above $u$ and $v$. The graph $H$ is called a $k$-lift of $G$, and $H$ is a $k$-cover of $G$.
+\end{definition}
+\begin{figure}[!htbp]
+\centering
+
+\begin{subfigure}[t]{0.98\textwidth}
+\centering
+\begin{tikzpicture}[
+    >=Latex,
+    every node/.style={font=\small},
+    arr/.style={-{Latex[length=2.4mm]},line width=0.8pt},
+    conn/.style={line width=0.9pt},
+    layer/.style={draw,line width=0.9pt},
+    brace/.style={decorate,decoration={brace,amplitude=6pt}},
+    vertex/.style={circle,draw,fill=white,inner sep=1.5pt},
+    noisyconn/.style={
+    dashed,
+    line width=0.75pt,
+    decorate,
+    decoration={random steps,segment length=4pt,amplitude=0.35pt}
+},
+]
+
+%---------------------------------
+% G0
+%---------------------------------
+\node (g0) at (0.48,5.0) {$G_0$};
+
+\node[vertex,label=above right:$a$] (a) at (0.825,2.665) {};
+\node[vertex,label=left:$b$] (b) at (0.125,2.37) {};
+\node[vertex,label=below right:$c$] (c) at (0.825,2.09) {};
+\draw[layer] (a)--(b)--(c)--(a);
+
+%---------------------------------
+% Arrow and permutations
+%---------------------------------
+\node[align=center,font=\scriptsize] at (1.64,4.2)
+{$2$-lift with\\
+$\pi_{ab}=\mathrm{id}$,\\
+$\pi_{bc}=\mathrm{id}$,\\
+$\pi_{ca}=\left(12
+\right)$};
+
+\node[align=center,font=\scriptsize] at (2.4 ,0.5)
+{Projection edges\\
+between consecutive layers};
+
+%---------------------------------
+% G1
+%---------------------------------
+\node (g1) at (2.8,5.0) {$G_1$};
+\draw[arr] (g0) -- (g1);
+
+
+\node[vertex,label=above:$a_1$] (a1) at (2.30,2.85) {};
+\node[vertex,label=above:$b_1$] (b1) at (2.8,3.25) {};
+\node[vertex,label=above:$c_1$] (c1) at (3.3,2.85) {};
+\node[vertex,label=below:$a_2$] (a2) at (3.3,2.05) {};
+\node[vertex,label=below:$b_2$] (b2) at (2.8,1.65) {};
+\node[vertex,label=below:$c_2$] (c2) at (2.30,2.05) {};
+
+% resulting 6-cycle
+\draw[layer] (a1)--(b1)--(c1)--(a2)--(b2)--(c2)--(a1);
+\draw[dashed] (a1) -- (a)
+              (a2) -- (a)
+              (c1) -- (c)
+              (c2) -- (c);
+\draw[dashed] (b1) to[bend right] (b);
+\draw[dashed] (b2) to[bend left] (b);
+
+
+%---------------------------------
+% G2
+%---------------------------------
+
+
+\node (g2) at (5.0,5.0) {$G_2$};
+\draw[arr, blue] (g1) to["repeat", font=\scriptsize, swap] (g2);
+\draw[layer] (5.0,2.45) ellipse (0.45 and 1.40);
+
+\draw[dashed, blue] (b1) -- (5.0, 3.75);
+\draw[dashed, blue] (b1) -- (5.0, 2.45);
+\draw[dashed, blue] (c1) -- (5.0, 3.40);
+\draw[dashed, blue] (c1) -- (5.0, 3.55);
+\draw[dashed, blue] (a1) -- (5.0, 1.80);
+\draw[dashed, blue] (a1) -- (5.0, 3.30);
+
+\draw[dashed, blue] (b2) -- (5.0, 1.15);
+\draw[dashed, blue] (b2) -- (5.0, 2.4);
+\draw[dashed, blue] (c2) -- (5.0, 3.55);
+\draw[dashed, blue] (c2) -- (5.0, 2.5);
+\draw[dashed, blue] (a2) -- (5.0, 1.50);
+\draw[dashed, blue] (a2) -- (5.0, 3.05);
+              % (b1) -- (5.0, 2.65)
+              % (c1) -- (5.0, 3.45)
+              % (c
+
+\node (ldots) at (6.3285, 5.0) {$\cdots$};
+\draw[arr, red] (g2) -- (ldots);
+
+\node (gmm1) at (7.9, 5.0) {$G_{m-1}$};
+\draw[arr, green] (ldots) -- (gmm1);
+
+\node at (6.3285, 3.55) {$\cdots$};
+\node at (6.3285, 2.55) {$\cdots$};
+\node at (6.3285, 1.55) {$\cdots$};
+
+
+\draw[layer] (7.9,2.45) ellipse (0.45 and 1.80);
+
+%---------------------------------
+% G_m
+%---------------------------------
+\node  (gm) at (10.1,5.0) {$G_m$};
+\draw[layer] (10.1,2.45) ellipse (0.45  and 2.20);
+\draw[arr, orange] (gmm1) -- (gm);
+
+%---------------------------------
+% Corresponding edges between the schematic layers
+%---------------------------------
+
+
+
+% From G_2 to the ellipsis layer, matching the red arrow
+\draw[noisyconn, red] (5.0,3.55) -- (6.05,3.75);
+\draw[noisyconn, red] (5.0,3.05) -- (6.05,3.15);
+\node at (5.65,2.9) {$\vdots$};
+\draw[noisyconn, red] (5.0,2.45) -- (6.05,2.45);
+\node at (5.65,2.2) {$\vdots$};
+\draw[noisyconn, red] (5.0,1.85) -- (6.05,1.75);
+\draw[noisyconn, red] (5.0,1.35) -- (6.05,1.15);
+
+% From the ellipsis layer to G_{m-1}, matching the green arrow
+\draw[noisyconn, green!55!black] (6.55,3.85) -- (7.95,4.05);
+\draw[noisyconn, green!55!black] (6.55,3.15) -- (7.95,3.25);
+\node at (7.0,2.95) {$\vdots$};
+\draw[noisyconn, green!55!black] (6.55,2.45) -- (7.95,2.45);
+\node at (7.0,2.15) {$\vdots$};
+\draw[noisyconn, green!55!black] (6.55,1.75) -- (7.95,1.65);
+\draw[noisyconn, green!55!black] (6.55,1.15) -- (7.95,0.95);
+
+% From G_{m-1} to G_m, matching the orange arrow
+\draw[noisyconn, orange!85!black] (7.9,4.00) -- (10.1,4.35);
+\draw[noisyconn, orange!85!black] (7.9,3.25) -- (10.1,3.55);
+\node at (9.0,3.05) {$\vdots$};
+\draw[noisyconn, orange!85!black] (7.9,2.45) -- (10.1,2.45);
+\node at (9.0,2.0) {$\vdots$};
+\draw[noisyconn, orange!85!black] (7.9,1.65) -- (10.1,1.35);
+\draw[noisyconn, orange!85!black] (7.9,0.95) -- (10.1,0.55);
+
+
+
+%---------------------------------
+% brace for H_m
+%---------------------------------
+\draw[brace] (10.6,-0.1) -- (-0.2,-0.1)
+node[midway,yshift=-0.65cm] {$H_m$};
+
+% \node[font=\footnotesize,align=center] at (9.15,-1.10)
+% {The graph $H_m$ is obtained by arranging $G_0,G_1,\dots,G_m$ as layers\\
+% and connecting consecutive layers by projection edges.};
+
+\end{tikzpicture}
+\caption{The layered graph $H_m$ associated with the lift sequence
+$G_0,G_1,\ldots,G_m$. Each layer is one graph $G_i$, and dashed edges
+connect vertices to their projections in the preceding layer. These projection
+edges are the edges used, together with the lifted horizontal edges, to form
+the constant-length cycles in the cycle-basis construction.}
+\label{fig:hm-overview}
+\end{subfigure}
+ 
+\vspace{1.2em}
+
+\begin{subfigure}[t]{0.98\textwidth}
+\centering
+\begin{tikzpicture}[
+    >=Latex,
+    every node/.style={font=\small},
+    edge/.style={line width=0.9pt},
+    lifted/.style={line width=0.9pt},
+    newproj/.style={dashed, blue, line width=0.95pt},
+    vertex/.style={circle,draw,fill=white,inner sep=1.5pt}
+]
+
+% layer labels
+\node at (4.3,2.0) {$G_i$};
+\node at (0,2.0) {$G_{i-1}$};
+
+% bottom edge
+\node[vertex,label=below:$u$] (u) at (0. 8,1.5) {};
+\node[vertex,label=above:$v$] (v) at (0.8,2.5) {};
+\draw[edge] (u)-- (v);
+
+% top fibers
+\node[vertex,label=right:$v_2$] (v2) at (3.5,3.0) {};
+\node[vertex,label=right:$u_2$] (u2) at (3.5,1.0) {};
+\node[vertex,label=right:$v_1$] (v1) at (2.6,2.5) {};
+\node[vertex,label=right:$u_1$] (u1) at (2.6,1.5) {};
+
+% lifted edges
+\draw[lifted] (u1)--(v1);
+\draw[lifted] (u2)--(v2);
+
+% projection edges
+\draw[newproj, blue] (u1)--(u);
+\draw[newproj, red] (u2)--(u);
+\draw[newproj, blue] (v1)--(v);
+\draw[newproj, red] (v2)--(v);
+
+\end{tikzpicture}
+\caption{A lifted edge $u'v'\in E\left(G_i\right)$ and its projection $uv\in E\left(G_{i-1}\right)$
+form the $4$-cycle $u'v'vu$ together with the two projection edges.}
+\label{fig:lifted-edge-4cycle}
+
+
+\end{subfigure}
+
+\caption{Layered embedding used in the feasibility proof. Projection edges
+between consecutive lift layers turn each lifted horizontal edge into a
+$4$-cycle, giving a \gls{cb} of bounded average length.}
+\label{fig:hm-full}
+\end{figure}
+
+A standard way to construct bounded-degree graphs of large girth is by repeated random lifts. The same construction can also be used to obtain graphs with short embeddings.
+
+\begin{proof}
+
+Fix a bounded-degree graph $G$, and let $g=\girth\left(G\right)$. Consider a random $2$-lift $H=H\left(G,\pi\right)$, where the permutations $\pi_e\in S_2$ are chosen independently and uniformly for all $e\in E\left(G\right)$. Suppose that $G$ contains $x$ cycles of length $g$.
+
+Every cycle of length $g$ in $H$ projects to a cycle of length $g$ in $G$. Conversely, each cycle $C$ of length $g$ in $G$ lifts in one of two ways: either it splits into two cycles of length $g$, or it becomes a single cycle of length $2g$. These two possibilities occur with equal probability $1/2$, according to whether the product of the permutations along $C$ is the identity or the transposition.
+
+For each $g$-cycle $C\subseteq G$, let $X_C\in\left\{0,2\right\}$ denote the number of $g$-cycles in $H$ arising from $C$, and let
+\[
+X=\sum_C X_C
+\]
+be the total number of $g$-cycles in $H$. Then
+\[
+\mathbb{E}[X_C]=\tfrac12\cdot 0+\tfrac12\cdot 2=1,
+\qquad\text{so}\qquad
+\mathbb{E}[X]=\sum_C \mathbb{E}[X_C]=x.
+\]
+Moreover, the event $X=2x$ has positive probability, since every $g$-cycle may split into two $g$-cycles. Since $X$ is not almost surely equal to $x$ and $\mathbb{E}[X]=x$, it follows that
+\[
+\mathbb{P}\left(X<x\right)>0.
+\]
+Hence there exists a $2$-lift of $G$ with strictly fewer cycles of length $g$.
+
+By repeating this argument finitely many times, we may eliminate all cycles of length $g$, thereby producing a bounded-degree graph with girth at least $g+1$. Iterating the same procedure for cycles of the new shortest length, and continuing inductively, yields an infinite family $\left\{G_m\right\}_{m\ge 0}\subseteq \Gc_d$ with $\girth\left(G_m\right)\to\infty$. Since each step is a $2$-lift, we also have $\left|V\left(G_m\right)\right|=2^m\left|V\left(G_0\right)\right|$.
+
+Since lifts preserve degree, if we start from a $d$-regular graph $G_0$, then every graph $G_m$ in the construction is also $d$-regular. Choosing one realization from the positive-probability event above for each stage, we obtain an infinite family $\left\{G_m\right\}_{m\ge 0}\subseteq \Gc_d$ with $\girth\left(G_m\right)\to\infty$.
+
+It remains to show that each $G_m$ admits a short embedding. For each $m\ge 0$, define a graph $H_m$ as follows. Its vertex set is the disjoint union of the layers
+\[
+V\left(H_m\right)=\bigcup_{i=0}^m V\left(G_i\right),
+\]
+and its edge set consists of all edges inside each layer $G_i$, together with one \emph{vertical} edge from every vertex in $G_i$ to its projection in $G_{i-1}$ for every $i\ge 1$. Thus $G_m$ is naturally a subgraph of $H_m$.
+
+Since $\left|V\left(G_i\right)\right|=2^i\left|V\left(G_0\right)\right|$, we have
+\[
+\begin{aligned}
+    &\left|V\left(H_m\right)\right|=\sum_{i=0}^m \left|V\left(G_i\right)\right|
+=\left|V\left(G_0\right)\right|\sum_{i=0}^m 2^i=\\
+&\left|V\left(G_0\right)\right|\left(2^{m+1}-1\right)
+=2\left|V\left(G_m\right)\right|-\left|V\left(G_0\right)\right|
+\le 2\left|V\left(G_m\right)\right|.
+\end{aligned}
+\]
+Hence the embedding has linear size. Moreover, every vertex of an intermediate layer has $d$ neighbors inside its own layer, one vertical edge to the layer below, and two vertical edges to the layer above, so
+\[
+\Delta\left(H_m\right)\le d+3.
+\]
+Therefore the family $\left\{H_m\right\}$ has uniformly bounded degree.
+
+We now construct a \gls{cb} of $H_m$ whose average length is bounded by a constant. Since a \gls{mcb} is no heavier than any \gls{cb}, this will imply that $H_m$ has a short \gls{mcb}.
+
+For $i\ge 0$, let $H_{\le i}$ denote the subgraph induced by the first $i+1$ layers, that is, by $G_0,\dots,G_i$, together with the vertical edges between consecutive layers. We define \glspl{cb} $B_i$ of $H_{\le i}$ inductively.
+
+For $i=0$, let $B_0$ be a \gls{mcb} of $G_0$.
+
+Now assume that $B_{i-1}$ has already been defined. Consider an edge $e=u'v'\in E\left(G_i\right)$. Since $G_i$ is a $2$-lift of $G_{i-1}$, the vertices $u'$ and $v'$ project to vertices $u,v\in V\left(G_{i-1}\right)$ such that $uv\in E\left(G_{i-1}\right)$. Let $C_e$ be the 4-cycle
+\[
+u'v'vu u'.
+\]
+That is, $C_e$ consists of the edge $u'v'$ in the $i$-th layer, the two vertical edges $u'u$ and $v'v$, and the edge $uv$ in the $\left(i-1\right)$-st layer.
+
+Define
+\[
+B_i = B_{i-1}\cup \left\{\,C_e : e\in E\left(G_i\right)\,\right\}.
+\]
+
+We claim that $B_i$ is a \gls{cb} of $H_{\le i}$. First, the cycles in $B_i\setminus B_{i-1}$ are linearly independent modulo the \gls{cs} of $H_{\le i-1}$, because each such cycle contains a unique edge of $E\left(G_i\right)$, and no other cycle in the family contains that edge. Thus $B_i$ is linearly independent.
+
+Second, the number of newly added cycles is exactly the increase in the cycle-space dimension. Indeed, passing from $H_{\le i-1}$ to $H_{\le i}$, we add $\left|V\left(G_i\right)\right|$ new vertices, $\left|E\left(G_i\right)\right|$ new horizontal edges, and $\left|V\left(G_i\right)\right|$ new vertical edges. Therefore
+\[
+\nu\left(H_{\le i}\right)-\nu\left(H_{\le i-1}\right)
+=
+\left(\left|E\left(G_i\right)\right|+\left|V\left(G_i\right)\right|\right)-\left|V\left(G_i\right)\right|
+=
+\left|E\left(G_i\right)\right|.
+\]
+Since we added exactly $\left|E\left(G_i\right)\right|$ new independent cycles, $B_i$ is a basis.
+
+Let $W_i$ be the total length of the cycles in $B_i$, and let $\nu_i=\nu\left(H_{\le i}\right)$. By construction,
+\[
+W_i = W_{i-1}+4\left|E\left(G_i\right)\right|,
+\qquad
+\nu_i = \nu_{i-1}+\left|E\left(G_i\right)\right|.
+\]
+Iterating,
+\[
+W_m = W_0 + 4\sum_{i=1}^m \left|E\left(G_i\right)\right|,
+\qquad
+\nu_m = \nu_0 + \sum_{i=1}^m \left|E\left(G_i\right)\right|.
+\]
+Since each $G_i$ is a $2$-lift of $G_{i-1}$, we have $\left|E\left(G_i\right)\right|=2^i\left|E\left(G_0\right)\right|$. Hence
+\[
+\frac{W_m}{\nu_m}
+=
+\frac{W_0 + 4\left|E\left(G_0\right)\right|\sum_{i=1}^m 2^i}
+{\nu_0 + \left|E\left(G_0\right)\right|\sum_{i=1}^m 2^i}
+=
+4 + \frac{W_0-4\nu_0}{\nu_0+\left|E\left(G_0\right)\right|\sum_{i=1}^m 2^i}
+=
+4+o\left(1\right).
+\]
+Thus $H_m$ has a \gls{cb} of average length $4+o\left(1\right)$, and therefore its \gls{mcb} also has average length $O\left(1\right)$.
+
+We have shown that $G_m\subseteq H_m$, that $\left|V\left(H_m\right)\right|\le 2\left|V\left(G_m\right)\right|$, that $\Delta\left(H_m\right)\le d+3$, and that $H_m$ has a short \gls{mcb}. Therefore $\left\{H_m\right\}$ is a short embedding of $\left\{G_m\right\}$, and so each $G_m$ admits a short embedding. This completes the proof.
+\end{proof}
+
 \section{A More General Layering Scheme}
 
 Most graphs in $\Gc_{n,d}$ are not $k$-lifts of smaller $d$-regular graphs.
@@ -9,29 +368,29 @@ $n$. Thus, the feasibility proof does not suffice for the general case.
 
 
 
-One natural approach is to generalize the covering property used in the feasibility proof. Instead of requiring an exact cover, which yields cycles of length $4$ when the layers are peeled, we seek a smaller graph that need not be an exact cover but still yields cycles of length $O(1)$ in the peeling process illustrated in figure ~\ref{fig:hm-full}. Concretely, we seek a low-stretch embedding into a smaller $d$-regular graph.
+One natural approach is to generalize the covering property used in the feasibility proof. Instead of requiring an exact cover, which yields cycles of length $4$ when the layers are peeled, we seek a smaller graph that need not be an exact cover but still yields cycles of length $O\left(1\right)$ in the peeling process illustrated in figure ~\ref{fig:hm-full}. Concretely, we seek a low-stretch embedding into a smaller $d$-regular graph.
 
 
 \begin{definition}[Degree-bounded average stretch]
-Let $G$ and $H$ be graphs, and let $f:V(G)\to V(H)$ be a mapping. The
+Let $G$ and $H$ be graphs, and let $f:V\left(G\right)\to V\left(H\right)$ be a mapping. The
 average stretch of $f$ is
 \[
-\as(f;G,H)
+\as\left(f;G,H\right)
 =
-\frac{1}{|E(G)|}
-\sum_{uv\in E(G)} d_H(f(u),f(v)),
+\frac{1}{\left|E\left(G\right)\right|}
+\sum_{uv\in E\left(G\right)} d_H\left(f\left(u\right),f\left(v\right)\right),
 \]
 where $d_H$ denotes the shortest-path metric of $H$.
 
 The $d$-bounded average stretch between $G$ and $H$ is
 \[
-\as_d(G,H)
+\as_d\left(G,H\right)
 =
 \min_{\substack{
-f\colon V(G)\to V(H):\\
-|f^{-1}(x)|\le d \quad \forall x\in V(H)
+f\colon V\left(G\right)\to V\left(H\right):\\
+\left|f^{-1}\left(x\right)\right|\le d \quad \forall x\in V\left(H\right)
 }}
-\as(f;G,H).
+\as\left(f;G,H\right).
 \]
 
 \end{definition}
@@ -48,99 +407,99 @@ For this purpose, we use an entropy-maximization counting scheme introduced
 by Barvinok \cite{BARVINOK2010252}.
 
 \begin{theorem}\label{the:ent_barnivok}
-Let $P \subseteq [0,1]^N$ be a polytope with a non-empty relative interior (i.e., it intersects with $(0,1)^N$), and let 
+Let $P \subseteq [0,1]^N$ be a polytope with a non-empty relative interior (i.e., it intersects with $\left(0,1\right)^N$, and let 
 \[
-h(z) = \max_{x \in P} \sum_{i=1}^N h_2(x_i)
+h\left(z\right) = \max_{x \in P} \sum_{i=1}^N h_2\left(x_i\right)
 \]
 Then, the number of lattice points in $P$ satisfies:
 \[
-\left| P \cap \left\{0,1\right\}^N \right| \leq e^{h(z)}
+\left| P \cap \left\{0,1\right\}^N \right| \leq e^{h\left(z\right)}
 \]
 \end{theorem}
 
 \subsection{Fractional Relaxation}
-Let $H$ be a $d$-regular graph on $n$ vertices. We define the polytope $P_H$ as a fractional relaxation of the sparse graphs on $V(H)$ with bounded average stretch with respect to $H$:
+Let $H$ be a $d$-regular graph on $n$ vertices. We define the polytope $P_H$ as a fractional relaxation of the sparse graphs on $V\left(H\right)$ with bounded average stretch with respect to $H$:
 \[
-P_H = \left\{ x \in \mathbb{R}^{\binom{V}{2}} : \sum_{uv} x_{uv} = \beta n, \quad \sum_{uv} d_H(u,v) x_{uv} \leq \alpha n,\quad 0\leq x_{uv}\leq 1 \right\}
+P_H = \left\{ x \in \mathbb{R}^{\binom{V}{2}} : \sum_{uv} x_{uv} = \beta n, \quad \sum_{uv} d_H\left(u,v\right) x_{uv} \leq \alpha n,\quad 0\leq x_{uv}\leq 1 \right\}
 \]
 
-Here the sums range over unordered pairs $uv \in \binom{V(H)}{2}$.
+Here the sums range over unordered pairs $uv \in \binom{V\left(H\right)}{2}$.
 
 Thus, $P_H$ is a knapsack-type relaxation: it counts sparse edge sets of
 size $\beta n$ whose total distance in $H$ is at most $\alpha n$. We will use
 the fact that these weights arise from a bounded-degree graph to obtain an
 a priori exponential upper bound.
 
-To apply the Barvinok bound in \thref{the:ent_barvinok}, we maximize the
+To apply the Barvinok bound in \thref{the:ent_barnivok}, we maximize the
 coordinate-wise binary entropy over the polytope $P_H$. Passing to the
 Lagrangian dual of this concave maximization problem yields the following
 dual upper bound:
 
 \[
-\max_{x \in P_H} \sum_{uv} h_2(x_{uv}) = \min_{\substack{\lambda \in \mathbb{R} \\ \mu \in \mathbb{R}_+}} \left( \lambda \beta n + \mu \alpha n + \sum_{uv} \log\left(1 + e^{-(\lambda + \mu d_H(u,v))}\right) \right)
+\max_{x \in P_H} \sum_{uv} h_2\left(x_{uv}\right) = \min_{\substack{\lambda \in \mathbb{R} \\ \mu \in \mathbb{R}_+}} \left( \lambda \beta n + \mu \alpha n + \sum_{uv} \log\left(1 + e^{-\left(\lambda + \mu d_H\left(u,v\right)\right)}\right) \right)
 \]
 
 It remains to choose $\lambda$ and $\mu$ so that the dual objective is
-$O(n)$. We take $\lambda$ and $\mu$ to be sufficiently large constants.
+$O\left(n\right)$. We take $\lambda$ and $\mu$ to be sufficiently large constants.
 Then
 \[
-\lambda\beta n+\mu\alpha n = O(\beta n+\alpha n),
+\lambda\beta n+\mu\alpha n = O\left(\beta n+\alpha n\right),
 \]
-so it remains only to bound the summation term. Let $N_k(H)$ denote the
-number of unordered pairs $uv$ with $d_H(u,v)=k$. Then the summation can
+so it remains only to bound the summation term. Let $N_k\left(H\right)$ denote the
+number of unordered pairs $uv$ with $d_H\left(u,v\right)=k$. Then the summation can
 be rewritten as
 
 \[
-\sum_{uv} \log\left(1 + e^{-(\lambda + \mu d_H(u,v))}\right) = \sum_{k=1}^{\operatorname{diam}(H)} N_k(H) \log\left(1 + e^{-(\lambda + \mu k)}\right)
+\sum_{uv} \log\left(1 + e^{-\left(\lambda + \mu d_H\left(u,v\right)\right)}\right) = \sum_{k=1}^{\operatorname{diam}\left(H\right)} N_k\left(H\right) \log\left(1 + e^{-\left(\lambda + \mu k\right)}\right)
 \]
 
 Since $H$ has maximum degree at most $d$, each vertex has at most
-$d(d-1)^{k-1}$ vertices at distance $k$. Summing over all vertices and
+$d\left(d-1\right)^{k-1}$ vertices at distance $k$. Summing over all vertices and
 dividing by $2$ to avoid double-counting unordered pairs, we obtain
 
 \[
-\sum_{k=1}^{\operatorname{diam}(H)} \frac{n}{2} d(d-1)^{k-1} \log\left(1 + e^{-(\lambda + \mu k)}\right) \leq \sum_{k=1}^{\infty} \frac{n}{2} d(d-1)^{k-1} \log\left(1 + e^{-(\lambda + \mu k)}\right)
+\sum_{k=1}^{\operatorname{diam}\left(H\right)} \frac{n}{2} d\left(d-1\right)^{k-1} \log\left(1 + e^{-\left(\lambda + \mu k\right)}\right) \leq \sum_{k=1}^{\infty} \frac{n}{2} d\left(d-1\right)^{k-1} \log\left(1 + e^{-\left(\lambda + \mu k\right)}\right)
 \]
 
-Using the inequality $\log(1+x)\le x$, together with the fact that
+Using the inequality $\log\left(1+x\right)\le x$, together with the fact that
 $\lambda$ and $\mu$ were chosen to be sufficiently large positive constants,
 we obtain the following upper bound:
 
 \[
-\frac{n d e^{-\lambda}}{2(d-1)} \sum_{k=1}^\infty \left( (d-1)e^{-\mu} \right)^k = O(n)
+\frac{n d e^{-\lambda}}{2\left(d-1\right)} \sum_{k=1}^\infty \left( \left(d-1\right)e^{-\mu} \right)^k = O\left(n\right)
 \]
 
-Indeed, the geometric series converges once $\mu>\log(d-1)$, and hence
+Indeed, the geometric series converges once $\mu>\log\left(d-1\right)$, and hence
 the entire expression is linear in $n$.
 
-A slightly stronger statement can be obtained by restricting attention to a specified set of edges $S\subseteq E(H)$. Define the $S$-distance, denoted by $d_{H,S}(u,v)$, to be the length of the shortest path between $u$ and $v$ in $H$ that traverses at least one edge of $S$. Correspondingly, define the $S$-stretch by
+A slightly stronger statement can be obtained by restricting attention to a specified set of edges $S\subseteq E\left(H\right)$. Define the $S$-distance, denoted by $d_{H,S}\left(u,v\right)$, to be the length of the shortest path between $u$ and $v$ in $H$ that traverses at least one edge of $S$. Correspondingly, define the $S$-stretch by
 \[
-\sum_{uv} d_{H,S}(u,v)x_{uv}.
+\sum_{uv} d_{H,S}\left(u,v\right)x_{uv}.
 \]
-Replacing the stretch constraint in the definition of $P_H$ with this $S$-stretch constraint yields a sharper counting bound. Repeating the preceding argument shows that the resulting entropy bound is $O(|S|)$ rather than $O(n)$.
+Replacing the stretch constraint in the definition of $P_H$ with this $S$-stretch constraint yields a sharper counting bound. Repeating the preceding argument shows that the resulting entropy bound is $O\left(\left|S\right|\right)$ rather than $O\left(n\right)$.
 
 We are now ready to apply Barvinok's entropy bound.
 
 \begin{corollary}\label{cor:counting-extensions}
-Let $G$ be an $n$-vertex bounded-degree graph, and let $S\subseteq E(G)$.
-The number of graphs on $V(G)$ with exactly $\beta n$ edges and
+Let $G$ be an $n$-vertex bounded-degree graph, and let $S\subseteq E\left(G\right)$.
+The number of graphs on $V\left(G\right)$ with exactly $\beta n$ edges and
 $S$-stretch at most $\alpha n$ with respect to $G$ is
 \[
-\exp\left(O(\alpha n+\beta n+|S|)\right).
+\exp\left(O\left(\alpha n+\beta n+\left|S\right|\right)\right).
 \]
 \end{corollary}
 
 
 \begin{proof}
-We have bounded the entropy maximum $h(z)$ by
-$O(\alpha n+\beta n+|S|)$ for feasible $\alpha$ and $\beta$. By
+We have bounded the entropy maximum $h\left(z\right)$ by
+$O\left(\alpha n+\beta n+\left|S\right|\right)$ for feasible $\alpha$ and $\beta$. By
 \thref{the:ent_barnivok}, this yields the desired bound
-$\exp\left(O(\alpha n+\beta n+|S|)\right)$ once we verify that $P_H$ has a
+$\exp\left(O\left(\alpha n+\beta n+\left|S\right|\right)\right)$ once we verify that $P_H$ has a
 non-empty interior.
 
 Consider the $S$-stretch constraint
 \[
-\sum_{uv} d_{H,S}(u,v)x_{uv}\le \alpha n.
+\sum_{uv} d_{H,S}\left(u,v\right)x_{uv}\le \alpha n.
 \]
 Let $x_{\min}$ be a point satisfying
 \[
@@ -155,20 +514,20 @@ x_{\mathrm{unif},uv}
 \frac{\beta n}{\binom{n}{2}}
 \]
 for every unordered pair $uv$. Since $H$ has bounded degree, the expected
-distance between two uniformly chosen vertices is $\Omega(\log n)$. Thus,
-the $S$-stretch of the uniform vector is $\Omega(\beta n\log n)$.
+distance between two uniformly chosen vertices is $\Omega\left(\log n\right)$. Thus,
+the $S$-stretch of the uniform vector is $\Omega\left(\beta n\log n\right)$.
 
 Assume that $\alpha n$ lies strictly between the $S$-stretch of $x_{\min}$
 and the $S$-stretch of $x_{\mathrm{unif}}$. By convexity, there exists
-$\lambda\in(0,1)$ such that
+$\lambda\in\left(0,1\right)$ such that
 \[
 x_{\lambda}
 =
-\lambda x_{\min}+(1-\lambda)x_{\mathrm{unif}}
+\lambda x_{\min}+\left(1-\lambda\right)x_{\mathrm{unif}}
 \]
 satisfies
 \[
-\sum_{uv} d_{H,S}(u,v)x_{\lambda,uv}=\alpha n.
+\sum_{uv} d_{H,S}\left(u,v\right)x_{\lambda,uv}=\alpha n.
 \]
 Moreover, $x_{\mathrm{unif}}$ is strictly positive and strictly smaller than
 $1$, since
@@ -178,7 +537,7 @@ $1$, since
 <1
 \]
 for sparse graphs. Therefore every non-trivial convex combination with
-$x_{\mathrm{unif}}$ has all coordinates strictly in $(0,1)$. Hence
+$x_{\mathrm{unif}}$ has all coordinates strictly in $\left(0,1\right)$. Hence
 $x_{\lambda}$ lies in the relative interior of $P_H$, and so $P_H$ has
 non-empty relative interior.
 
@@ -186,7 +545,7 @@ Applying \thref{the:ent_barnivok} now gives
 \[
 \left|P_H\cap {0,1}^{\binom{n}{2}}\right|
 \le
-\exp\left(O(\alpha n+\beta n+|S|)\right),
+\exp\left(O\left(\alpha n+\beta n+\left|S\right|\right)\right),
 \]
 as required.
 \end{proof}
@@ -207,57 +566,57 @@ this is a rare phenomenon: most bounded-degree graphs do not admit such a mappin
 respect to any bounded-degree base graph.
 
 We use the standard asymptotic estimate for the number of labeled $d$-regular graphs\cite{Bollobas1980RegularGraphs,Wormald1999RandomRegularGraphs}.
-For fixed $d$ with $dn$ even, the number $N(n,d)$ of labeled $d$-regular graphs on
+For fixed $d$ with $dn$ even, the number $N\left(n,d\right)$ of labeled $d$-regular graphs on
 $n$ vertices satisfies
 \[
-    N(n,d)
+    N\left(n,d\right)
     \sim
-    \frac{(dn)!}{(dn/2)! \, 2^{dn/2} (d!)^n}
+    \frac{\left(dn\right)!}{\left(dn/2\right)! \, 2^{dn/2} \left(d!\right)^n}
     \exp\!\left(-\frac{d^2-1}{4}\right)
     =
-    n^{dn/2}\exp(O(n)).
+    n^{dn/2}\exp\left(O\left(n\right)\right).
 \]
 
 
 The counting formula above allows us to compare the total number of graphs in
 $\Gc_{n,d}$ with the number of graphs that can arise as low-stretch extensions over
 graphs in $\Gc_{n,d'}$. We will show that, for $d>d'$, the latter family is
-$o(|\Gc_{n,d}|)$. Thus, almost every graph in $\Gc_{n,d}$ admits no low-stretch
+$o\left(\left|\Gc_{n,d}\right|\right)$. Thus, almost every graph in $\Gc_{n,d}$ admits no low-stretch
 representation over any graph in $\Gc_{n,d'}$. In this sense, the classes
 $\Gc_{n,d}$ and $\Gc_{n,d'}$ are asymptotically incompatible.
 
 \begin{theorem}
 \label{thm:degree-incompatibility}
-Let $d>d'$ be fixed. Then all but $o(|\Gc_{n,d}|)$ graphs in $\Gc_{n,d}$ admit no
+Let $d>d'$ be fixed. Then all but $o\left(\left|\Gc_{n,d}\right|\right)$ graphs in $\Gc_{n,d}$ admit no
 low-stretch embedding into any graph $H\in \Gc_{n,d'}$.
 Equivalently, the number of graphs in $\Gc_{n,d}$ admitting such an embedding is
-$o(|\Gc_{n,d}|)$.
+$o\left(\left|\Gc_{n,d}\right|\right)$.
 \end{theorem}
 
 \begin{proof}
 By \thref{cor:counting-extensions}, for every fixed graph
 $H\in \Gc_{n,d'}$, the number of graphs in $\Gc_{n,d}$ admitting a low-stretch
-embedding into $H$ is at most $\exp(O(n))$. Therefore, the total number of graphs in
+embedding into $H$ is at most $\exp\left(O\left(n\right)\right)$. Therefore, the total number of graphs in
 $\Gc_{n,d}$ admitting a low-stretch embedding into some graph in $\Gc_{n,d'}$ is at most
 \[
-    |\Gc_{n,d'}|\exp(O(n)).
+    \left|\Gc_{n,d'}\right|\exp\left(O\left(n\right)\right).
 \]
 Using the standard asymptotic estimate
 \[
-    |\Gc_{n,d}| = n^{dn/2}\exp(O(n))
+    \left|\Gc_{n,d}\right| = n^{dn/2}\exp\left(O\left(n\right)\right)
 \]
 for fixed $d$, we get
 \[
-    |\Gc_{n,d'}|\exp(O(n))
+    \left|\Gc_{n,d'}\right|\exp\left(O\left(n\right)\right)
     =
-    n^{d'n/2}\exp(O(n)).
+    n^{d'n/2}\exp\left(O\left(n\right)\right).
 \]
 Thus the fraction of graphs in $\Gc_{n,d}$ admitting such an embedding is at most
 \[
-    \frac{n^{d'n/2}\exp(O(n))}
-         {n^{dn/2}\exp(O(n))}
+    \frac{n^{d'n/2}\exp\left(O\left(n\right)\right)}
+         {n^{dn/2}\exp\left(O\left(n\right)\right)}
     =
-    n^{-(d-d')n/2}\exp(O(n))
+    n^{-\left(d-d'\right)n/2}\exp\left(O\left(n\right)\right)
     \xrightarrow[n\to\infty]{} 0 ,
 \]
 since $d>d'$. Hence almost every graph in $\Gc_{n,d}$ admits no low-stretch embedding
@@ -274,14 +633,14 @@ asymptotically rare.
 Let $G\in \Gc_{n,d}$, and suppose that $G$ participates in a layering scheme over a
 base graph $H\in \Gc_{n/2,d}$. Such a scheme gives a bounded-degree map
 \[
-    f:V(G)\to V(H),
+    f:V\left(G\right)\to V\left(H\right),
 \]
-where each fiber $f^{-1}(x)$ has bounded size. We define the folded graph associated
+where each fiber $f^{-1}\left(x\right)$ has bounded size. We define the folded graph associated
 with $f$ by
 \[
     G_f
     :=
-    \bigl(V(H),\left\{f(u)f(v):uv\in E(G)\right\}\bigr).
+    \left(V\left(H\right),\left\{f\left(u\right)f\left(v\right):uv\in E\left(G\right)\right\}\right).
 \]
 Thus $G_f$ is obtained from $G$ by contracting each fiber of $f$ to a single vertex.
 Since $G$ has bounded degree and the fibers of $f$ have bounded size, the folded graph
@@ -514,45 +873,45 @@ Most graphs in $\Gc_{n,d}$ cannot participate in the layering scheme.
 
 \begin{proof}
 It is enough to consider the case in which an $n$-vertex graph
-$G\in \Gc_{n,d}$ is mapped to a base graph $H\in \Gc_{n/2,d}$ since the scheme must be scalable. Any such bounded-degree low-stretch map $f:V(G)\to V(H)$ produces a
+$G\in \Gc_{n,d}$ is mapped to a base graph $H\in \Gc_{n/2,d}$ since the scheme must be scalable. Any such bounded-degree low-stretch map $f:V\left(G\right)\to V\left(H\right)$ produces a
 folded graph
 \[
     G_f
     =
-    \bigl(V(H),\left\{f(u)f(v):uv\in E(G)\right\}\bigr)
+    \left(V\left(H\right),\left\{f\left(u\right)f\left(v\right):uv\in E\left(G\right)\right\}\right)
 \]
 of bounded degree, and $G_f$ has low stretch with respect to $H$.
 
 By the previous counting theorem, for all choices of
 $H\in \Gc_{n/2,d}$, the number of possible folded graphs $G_f$ is at most
 \[
-    |\Gc_{n/2,d}|\exp(O(n))
+    \left|\Gc_{n/2,d}\right|\exp\left(O\left(n\right)\right)
     =
-    (n/2)^{dn/4}\exp(O(n)).
+    \left(n/2\right)^{dn/4}\exp\left(O\left(n\right)\right).
 \]
 It remains to count how many graphs $G$ can unfold to the same folded graph $G_f$.
 Since the fibers of $f$ have bounded size and all degrees are bounded, each vertex of
 $G_f$ can be replaced by only boundedly many possible fiber configurations, and each
 edge of $G_f$ can be lifted in only boundedly many ways. Therefore, each folded graph
-has only $\exp(O(n))$ possible unfoldings.
+has only $\exp\left(O\left(n\right)\right)$ possible unfoldings.
 
 Hence the number of graphs in $\Gc_{n,d}$ that can participate in the layering scheme is
 at most
 \[
-    |\Gc_{n/2,d}|\exp(O(n))
+    \left|\Gc_{n/2,d}\right|\exp\left(O\left(n\right)\right)
     =
-    (n/2)^{dn/4}\exp(O(n)).
+    \left(n/2\right)^{dn/4}\exp\left(O\left(n\right)\right).
 \]
 On the other hand,
 \[
-    |\Gc_{n,d}| = n^{dn/2}\exp(O(n)).
+    \left|\Gc_{n,d}\right| = n^{dn/2}\exp\left(O\left(n\right)\right).
 \]
 Therefore the fraction of graphs in $\Gc_{n,d}$ that can participate in the scheme is at most
 \[
-    \frac{(n/2)^{dn/4}\exp(O(n))}
-         {n^{dn/2}\exp(O(n))}
+    \frac{\left(n/2\right)^{dn/4}\exp\left(O\left(n\right)\right)}
+         {n^{dn/2}\exp\left(O\left(n\right)\right)}
     =
-    n^{-(2d-d)n/4}\exp(O(n)).
+    n^{-\left(2d-d\right)n/4}\exp\left(O\left(n\right)\right).
 \]
 In particular, when $d'$ is fixed and $d'>0$ with $d'<2d$, this tends to zero. Thus
 almost every graph in $\Gc_{n,d}$ is excluded from the layering scheme.
@@ -567,21 +926,21 @@ almost every graph in $\Gc_{n,d}$ is excluded from the layering scheme.
 We establish an equivalence between the existence of a low-stretch mapping and a short \gls{mcb} embedding.
 
 \begin{theorem}\label{the:embedding-is-low-stretch}
-    A graph family $\Gc$ admits a short $(d,\alpha,\beta)$-embedding if and only if there exists a low-stretch mapping from any $G \in \Gc$ to a graph $H \in \Hc$, where $\Hc$ is a degree-bounded family of graphs with short cycles, characterized by constants $d'$ and $\alpha'$.
+    A graph family $\Gc$ admits a short $\left(d,\alpha,\beta\right)$-embedding if and only if there exists a low-stretch mapping from any $G \in \Gc$ to a graph $H \in \Hc$, where $\Hc$ is a degree-bounded family of graphs with short cycles, characterized by constants $d'$ and $\alpha'$.
 \end{theorem}
 
 \begin{proof}
-    First, suppose $G \in \Gc$ admits a low-stretch mapping $f$ to a graph $H \in \Hc$. We construct a composite graph $G+H$ with the vertex set $V(G) \cup V(H)$ and the edge set $E(G) \cup E(H) \cup \big\left\{u, f(u)\right\} \;\big|\; u \in V(G) \big\right\}$. This construction yields a graph with a bounded maximum degree of $d + \overline{d} + d'$. The proof technique from \thref{the:feasiblity} can be adapted to this setting to obtain an \gls{mcb} for $G+H$, whose total weight is bounded by the length of the \gls{mcb} of $H$ plus an additional $O(\alpha n)$ from the mapping edges.
+    First, suppose $G \in \Gc$ admits a low-stretch mapping $f$ to a graph $H \in \Hc$. We construct a composite graph $G+H$ with the vertex set $V\left(G\right) \cup V\left(H\right)$ and the edge set $E\left(G\right) \cup E\left(H\right) \cup \left\{\left\{u, f\left(u\right)\right\} \;\big|\; u \in V\left(G\right) \right\}$. This construction yields a graph with a bounded maximum degree of $d + \overline{d} + d'$. The proof technique from \thref{the:feasiblity} can be adapted to this setting to obtain an \gls{mcb} for $G+H$, whose total weight is bounded by the length of the \gls{mcb} of $H$ plus an additional $O\left(\alpha n\right)$ from the mapping edges.
     
-    Conversely, the reverse implication holds trivially by applying the identity mapping from $G$ into its short embedding $H$. Because $G$ is a subgraph of $H$, the distance satisfies $d_H(u,v) = 1$ for all $\left\{u,v\right\} \in E(G)$, which inherently satisfies the low-stretch condition.
+    Conversely, the reverse implication holds trivially by applying the identity mapping from $G$ into its short embedding $H$. Because $G$ is a subgraph of $H$, the distance satisfies $d_H\left(u,v\right) = 1$ for all $\left\{u,v\right\} \in E\left(G\right)$, which inherently satisfies the low-stretch condition.
 \end{proof}
 
 \begin{corollary}
-    If there are exactly $e^{O(n)}$ $d$-regular graphs on $n$ vertices that possess a short \gls{mcb} for any given constant, then there are at most $e^{O(n)}$ $d$-regular graphs on $n$ vertices that admit a short \gls{mcb} embedding.
+    If there are exactly $e^{O\left(n\right)}$ $d$-regular graphs on $n$ vertices that possess a short \gls{mcb} for any given constant, then there are at most $e^{O\left(n\right)}$ $d$-regular graphs on $n$ vertices that admit a short \gls{mcb} embedding.
 \end{corollary} 
 
 \begin{proof}
-    By combining \thref{the:embedding-is-low-stretch} and \thref{cor:counting=extensions}, we establish that for any given degree-bounded graph, there are at most exponentially many sparse graphs that admit a low-stretch mapping to it. Under our assumption, the target family of graphs with short \glspl{mcb} is at most exponentially large. Therefore, the total number of graphs that can be associated via such embeddings is bounded by a product of exponentials, which strictly remains $e^{O(n)}$.
+    By combining \thref{the:embedding-is-low-stretch} and \thref{cor:counting-extensions}, we establish that for any given degree-bounded graph, there are at most exponentially many sparse graphs that admit a low-stretch mapping to it. Under our assumption, the target family of graphs with short \glspl{mcb} is at most exponentially large. Therefore, the total number of graphs that can be associated via such embeddings is bounded by a product of exponentials, which strictly remains $e^{O\left(n\right)}$.
 \end{proof}
 
 
@@ -614,12 +973,12 @@ Let $G$ be an $n$-vertex bounded-degree graph admitting a short \gls{fcb}. Such 
 is certified by a \gls{sp} $T$ of $G$. Since $G$ has bounded degree, so does $T$.
 
 There are only exponentially many possible bounded-degree trees $T$ on $n$ vertices.
-For each fixed such tree, Corollary~\thref{cor:counting=extensions} implies that $T$
+For each fixed such tree, Corollary~\thref{cor:counting-extensions} implies that $T$
 can certify only exponentially many bounded-degree graphs admitting a \gls{cb} of the
 required type. Therefore, the total number of bounded-degree graphs admitting a short
 \gls{fcb} is bounded by
 \[
-    \exp(O(n))\cdot \exp(O(n))=\exp(O(n)).
+    \exp\left(O\left(n\right)\right)\cdot \exp\left(O\left(n\right)\right)=\exp\left(O\left(n\right)\right).
 \]
 \end{proof}
 
@@ -636,13 +995,13 @@ from shortest paths in the graph exposed by the previous layers.
 Let $G$ be a connected graph, and let $B$ be a minimum \gls{wcb} of $G$. Then $B$ admits
 a decomposition
 \[
-    \bigl(T,\left\{S_0,S_1,\ldots,S_k\right\}\bigr),
+    \left(T,\left\{S_0,S_1,\ldots,S_k\right\}\right),
 \]
-where $T$ is a \gls{sp} of $G$, $S_0=E(T)$, and
+where $T$ is a \gls{sp} of $G$, $S_0=E\left(T\right)$, and
 \[
     S_1,\ldots,S_k
 \]
-form a partition of $N=E(G)\setminus E(T)$. Moreover, the cycles of $B$ can be indexed as
+form a partition of $N=E\left(G\right)\setminus E\left(T\right)$. Moreover, the cycles of $B$ can be indexed as
 $\left\{C_e:e\in N\right\}$ so that, for every $e\in S_i$ with $i\geq 1$,
 \begin{enumerate}
     \item $e\notin C_{\tilde e}$ for every $\tilde e\in S_j$ with $j<i$;
@@ -658,7 +1017,7 @@ $\left\{C_e:e\in N\right\}$ so that, for every $e\in S_i$ with $i\geq 1$,
 \begin{proof}
 Let $B=\left\{C_1,\ldots,C_m\right\}$, where
 \[
-    m=|E(G)|-|V(G)|+1
+    m=\left|E\left(G\right)\right|-\left|V\left(G\right)\right|+1
 \]
 is the dimension of the \gls{cs} of $G$. Since $B$ is a \gls{wcb}, we may order its
 cycles and choose edges $e_1,\ldots,e_m$ such that
@@ -671,7 +1030,7 @@ We call $e_r$ the pivot edge of $C_r$, and set
 \[
     N=\left\{e_1,\ldots,e_m\right\}
 \]
-And $T=E(G)\setminus N$ is a \gls{sp} of $G$.
+And $T=E\left(G\right)\setminus N$ is a \gls{sp} of $G$.
 
 
 
@@ -681,22 +1040,22 @@ $s>r$. Hence
 \[
     C_r\setminus\left\{e_r\right\}
     \subseteq
-    E(T)\cup\left\{e_s:s<r\right\}.
+    E\left(T\right)\cup\left\{e_s:s<r\right\}.
 \]
 Thus $C_r\setminus\left\{e_r\right\}$ is a path between the endpoints of $e_r$ using only the tree
 edges and previously exposed pivot edges.
 
-We now define the layers. Set $S_0=E(T)$. For each $e_r\in N$, define its height
+We now define the layers. Set $S_0=E\left(T\right)$. For each $e_r\in N$, define its height
 recursively by
 \[
-    h(e_r)
+    h\left(e_r\right)
     =
     1+
-    \max\left\{h(e_s): e_s\in C_r\cap N,\ s<r\right\},
+    \max\left\{h\left(e_s\right): e_s\in C_r\cap N,\ s<r\right\},
 \]
 where the maximum over the empty set is defined to be $0$. Finally, let
 \[
-    S_i=\left\{e\in N:h(e)=i\right\}.
+    S_i=\left\{e\in N:h\left(e\right)=i\right\}.
 \]
 After discarding empty layers, the sets $S_1,\ldots,S_k$ form a partition of $N$.
 
@@ -706,7 +1065,7 @@ By construction, if $e\in S_i$, then
     \subseteq
     S_0\cup S_1\cup\cdots\cup S_{i-1}.
 \]
-Moreover, the maximum in the definition of $h(e)$ ensures that $C_e$ contains an edge of
+Moreover, the maximum in the definition of $h\left(e\right)$ ensures that $C_e$ contains an edge of
 $S_{i-1}$. For $i=1$, this simply means that $C_e$ contains an edge of the \gls{sp}
 $T$, which is true because $C_e\setminus\left\{e\right\}$ is the path in $T$ connecting the endpoints
 of $e$.
@@ -735,13 +1094,13 @@ We can now count the number of extensions of a fixed bounded-degree tree $T$ tha
 a short \gls{wcb} certified by $T$. Let the decomposition of
 Lemma~\thref{lem:wcb_decomposition} be
 \[
-    \bigl(T,\left\{S_0,S_1,\ldots,S_k\right\}\bigr),
+    \left(T,\left\{S_0,S_1,\ldots,S_k\right\}\right),
 \]
-where $S_0=E(T)$ and $S_1,\ldots,S_k$ partition the non-tree edges. For each layer, write
+where $S_0=E\left(T\right)$ and $S_1,\ldots,S_k$ partition the non-tree edges. For each layer, write
 \[
-    \beta_i = |S_i|,
+    \beta_i = \left|S_i\right|,
     \qquad
-    \alpha_i = \sum_{e\in S_i} |C_e|.
+    \alpha_i = \sum_{e\in S_i} \left|C_e\right|.
 \]
 If the \gls{wcb} has total weight at most $\alpha n$ and the graph has at most
 $\beta n$ non-tree edges, then
@@ -751,25 +1110,26 @@ $\beta n$ non-tree edges, then
     \sum_i \beta_i \leq \beta n .
 \]
 There are only exponentially many possible choices of the sequences
-$(\alpha_i)_i$ and $(\beta_i)_i$. Hence, it is enough to fix such sequences and count
+$\left(\alpha_i\right)_i$ and $\left(\beta_i\right)_i$. Hence, it is enough to fix such sequences and count
 the number of extensions realizing them.
 
-\begin{theorem}
-\label{thm:short-wcb-exponential}
-Fix constants $\Delta$ and $\alpha$. There are only exponentially many $n$-vertex graphs
-of maximum degree at most $\Delta$ admitting a \gls{wcb} of total weight at most
-$\alpha n$.
-\end{theorem}
+% \begin{theorem}
+% \label{thm:short-wcb-exponential}
+% Fix constants $\Delta$ and $\alpha$. There are only exponentially many $n$-vertex graphs
+% of maximum degree at most $\Delta$ admitting a \gls{wcb} of total weight at most
+% $\alpha n$.
+% \end{theorem}
+\shortwcbexponential
 
 \begin{proof}
 By the preceding discussion, it suffices to prove that, for every fixed bounded-degree
-tree $T$ and every fixed choice of sequences $(\alpha_i)_i$ and $(\beta_i)_i$ satisfying
+tree $T$ and every fixed choice of sequences $\left(\alpha_i\right)_i$ and $\left(\beta_i\right)_i$ satisfying
 \[
     \sum_i \alpha_i \leq \alpha n,
     \qquad
     \sum_i \beta_i \leq \beta n ,
 \]
-there are only $\exp(O(n))$ graphs extending $T$ with a \gls{wcb} decomposition of this
+there are only $\exp\left(O\left(n\right)\right)$ graphs extending $T$ with a \gls{wcb} decomposition of this
 type. Here $\beta$ depends only on the maximum degree bound $\Delta$.
 
 We expose the graph layer by layer. Suppose that the first $i-1$ layers have already
@@ -777,7 +1137,7 @@ been exposed, and write
 \[
     G_{i-1}
     =
-    \bigl(V(T), S_0\cup S_1\cup\cdots\cup S_{i-1}\bigr).
+    \left(V\left(T\right), S_0\cup S_1\cup\cdots\cup S_{i-1}\right).
 \]
 The next layer $S_i$ consists of $\beta_i$ new edges. By
 Lemma~\thref{lem:wcb_decomposition}, each edge $e\in S_i$ is certified by a cycle
@@ -788,17 +1148,17 @@ $S_{i-1}$-distance of the edges added in layer $i$ is bounded by $\alpha_i$.
 Applying Corollary~\thref{cor:counting-extensions}, in its $S$-distance form, the number
 of possible choices for the layer $S_i$ is at most
 \[
-    \exp\bigl(O(\alpha_i+\beta_i+|S_{i-1}|)\bigr)
+    \exp\left(O\left(\alpha_i+\beta_i+\left|S_{i-1}\right|\right)\right)
     =
-    \exp\bigl(O(\alpha_i+\beta_i+\beta_{i-1})\bigr),
+    \exp\left(O\left(\alpha_i+\beta_i+\beta_{i-1}\right)\right),
 \]
-where we use the convention $\beta_0=|S_0|=|E(T)|=n-1$ for the first layer. Since the
+where we use the convention $\beta_0=\left|S_0\right|=\left|E\left(T\right)\right|=n-1$ for the first layer. Since the
 maximum degree is fixed, this initial contribution is still only exponential in $n$.
 
 Multiplying over all layers gives
 \[
     \prod_i
-    \exp\bigl(O(\alpha_i+\beta_i+\beta_{i-1})\bigr)
+    \exp\left(O\left(\alpha_i+\beta_i+\beta_{i-1}\right)\right)
     =
     \exp\left(
         O\left(
@@ -820,16 +1180,16 @@ Using
 \]
 we obtain
 \[
-    \exp(O(n)).
+    \exp\left(O\left(n\right)\right).
 \]
 Thus, for each fixed tree $T$ and each fixed choice of layer sizes and layer weights,
 there are only exponentially many valid extensions.
 
 Finally, there are only exponentially many bounded-degree trees on $n$ vertices, and
-there are only exponentially many choices of the sequences $(\alpha_i)_i$ and
-$(\beta_i)_i$. Multiplying these exponential factors still gives an exponential bound.
+there are only exponentially many choices of the sequences $\left(\alpha_i\right)_i$ and
+$\left(\beta_i\right)_i$. Multiplying these exponential factors still gives an exponential bound.
 Therefore the total number of bounded-degree graphs admitting a short \gls{wcb} is
-$\exp(O(n))$.
+$\exp\left(O\left(n\right)\right)$.
 \end{proof}
 
 \section{Conclusion}
@@ -839,14 +1199,14 @@ layering scheme from applying to most bounded-degree graphs, and yields the stro
 counting bound that only exponentially many bounded-degree graphs admit a short
 \gls{wcb}. This is a much stronger requirement than admitting a short \gls{cb}.
 
-\begin{openproblem}
+\begin{openproblem}\label{op:wcb_mcb_gap}
 Does there exist a bounded-degree graph sequence $\left\{G_n\right\}_{n\in\mathbb{N}}$ such that
 \[
-    \frac{\wcb(G_n)}{\mcb(G_n)}
+    \frac{\wcb\left(G_n\right)}{\mcb\left(G_n\right)}
     \xrightarrow[n\to\infty]{}
-    \omega(1)?
+    \omega\left(\right)?
 \]
 \end{openproblem}
 
 A negative answer would imply \thref{op:counting_graphs_with_short_mcb}. The search for
-such a family motivates the study of the \gls{MST} distribution of trees in a graph.
+such a family motivates the study of the \gls{mst} distribution of trees in a graph.

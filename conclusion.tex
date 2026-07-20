@@ -1,3 +1,14 @@
 \chapter{Conclusion}
 \label{chap:conclusion}
 
+This thesis studied structural and probabilistic aspects of graphs with short cycle bases. The main question was whether bounded-degree graphs with minimum cycle bases of bounded average length form only an exponential-size family. Although the general problem remains open, the results support the principle that short cycle bases impose strong global structure.
+
+Showed that short embeddings are genuinely more general than short cycle bases in the original graph. Using iterated graph lifts, we constructed an infinite bounded-degree family with girth tending to infinity that nevertheless admits bounded-size, bounded-degree embeddings with short MCBs. We also studied the algorithmic problem of creating such structure by edge addition. A reduction from vertex cover to triangle-basis completion shows that even this restricted completion problem requires global combinatorial choices.
+
+The main counting tool was the connection between short cycle bases and low average stretch. Barvinok's entropy bound implies that, for a fixed bounded-degree target graph, only exponentially many sparse graphs have bounded average stretch with respect to it. This rules out general low-stretch layering schemes for most bounded-degree graphs. Applied to spanning trees and to a layered decomposition of minimum WCBs, the same argument proves that only exponentially many bounded-degree graphs admit a short FCB or WCB.
+
+The remaining difficulty is the gap between WCBs and general MCBs. The arguments for FCBs and WCBs use a spanning tree and a controlled exposure of non-tree edges, while a general MCB need not admit such an organization. If every bounded-degree graph with a short MCB also had a comparably short WCB, the exponential counting bound would extend to MCBs and resolve the original problem.
+
+Motivated by this gap, we studied the MST distribution as another measure of compatibility between a spanning tree and its ambient graph. In the complete graph, we proved that the path attains the universal lower bound on MST probability up to a subexponential factor. In the grid, the double-spiral Hamiltonian path satisfies the analogous estimate. In both cases, trees with essentially maximal average stretch also have essentially minimal MST probability.
+
+These results connect short cycle bases, low average stretch, and MST probability. The full counting problem now reduces to a central structural question: whether MCBs can be asymptotically shorter than all weakly fundamental cycle bases in bounded-degree graphs.

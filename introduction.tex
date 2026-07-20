@@ -1,8 +1,89 @@
 \chapter{Introduction}
 \label{chap:intro}
 
+\section{Overview and Motivation}
+
+Cycles record the redundant connectivity of a graph. A \gls{cb} compresses
+this cyclic structure into a linear family, while the weight of the basis
+measures how locally that structure can be represented. In bounded-degree
+graphs, this becomes a restrictive structural condition: typical graphs have
+cycles on logarithmic scales, so a basis of bounded average length can occur
+only in graphs with substantial global organization.
+
+This thesis studies that organization from three complementary perspectives.
+The first is structural and enumerative. We ask how many bounded-degree graphs
+admit a short \gls{mcb}, and whether allowing a bounded-degree extension with a
+short basis changes the picture. Tree-based bases, particularly \glspl{fcb} and
+\glspl{wcb}, relate cycle length to distances in an underlying spanning tree.
+This leads naturally to average stretch and to entropy bounds for counting
+low-stretch extensions.
+
+The second perspective is algorithmic. If short cyclic structure is absent,
+one may try to create it by adding edges. Although each added edge is local,
+its effect on the \gls{mcb} depends on the full cycle space. The corresponding
+completion problems therefore encode global combinatorial choices and lead to
+hardness results.
+
+The third perspective is probabilistic. A spanning tree can also be evaluated
+by its likelihood of appearing as the \gls{mst} under random edge weights.
+Trees that fit the ambient graph poorly tend to create long fundamental cycles
+and large stretch, suggesting an inverse relation between stretch and
+\gls{mst} probability. We investigate this relation in the complete graph and
+the grid, where paths and the double spiral provide extremal examples.
+
+Across these directions, the same principle recurs: short descriptions of the
+cycle space require compatibility between a graph and a simpler underlying
+structure. The main results below make this principle precise in counting,
+optimization, and random spanning-tree models.
+
+\section{Main Results}
+
+The thesis establishes three main results concerning the structure, computation,
+and probability of short cycle bases.
+
+First, we prove the exponential counting bound for weakly fundamental cycle
+bases that motivates the original counting problem.
+
+\begin{restatable*}{theorem}{shortwcbexponential}
+\label{thm:short-wcb-exponential}
+Fix constants $\Delta$ and $\alpha$. There are only exponentially many
+$n$-vertex graphs of maximum degree at most $\Delta$ admitting a \gls{wcb} of
+total weight at most $\alpha n$.
+\end{restatable*}
+
+Second, we show that even a restricted edge-addition problem already contains
+hard global optimization choices.
+
+\begin{restatable*}{theorem}{edgeadditionhardness}
+\label{thm:edge-addition-hardness}
+The \gls{tbc} problem is $\mathcal{APX}$-hard. Consequently,
+MCB-Minimizing Edge Addition is $\mathcal{NP}$-hard.
+\end{restatable*}
+
+Finally, we study the probability of a prescribed spanning tree under the
+\gls{mst} distribution of the complete graph. The following upper bound,
+together with the universal lower bound for every spanning tree of $K_n$,
+shows that the path is asymptotically least likely up to a subexponential
+factor.
+
+\begin{restatable*}{theorem}{pathmstprobability}
+\label{thm:path-mst-probability}
+Let $P=P_n$ be the path on $n$ vertices. Then
+\[
+p_{\operatorname{MST}(K_n)}\left(P\right)
+    \leq
+    \left(\frac{2}{en}\right)^n
+    \exp\left(O\left(\sqrt n \log n\right)\right).
+\]
+\end{restatable*}
+
+
 \section{Preliminaries}
-Throughout this thesis, we consider simple, undirected, biconnected graphs. We denote by $V(G)$ and $E(G)$ the vertex and edge sets of a graph $G$, respectively. When the meaning is clear from the context, we write simply $V$ and $E$. We use $N_G(u)$ to denote the set of neighbors of a vertex $u$ in $G$, and $\deg_G(u)$ to denote its degree, that is, $\left|N_G(u)\right|$. Again, we omit the subscript $G$ when the meaning is clear. A graph in which every vertex has degree $d$ is called $d$-regular.
+Throughout this thesis, we consider simple, undirected, biconnected graphs. 
+We denote by $V(G)$ and $E(G)$ the vertex and edge sets of a graph $G$, respectively. When the meaning is clear from the context, we write simply $V$ and $E$. 
+We use $N_G(u)$ to denote the set of neighbors of a vertex $u$ in $G$, and $\deg_G(u)$ to denote its degree, that is, $\left|N_G(u)\right|$. 
+Again, we omit the subscript $G$ when the meaning is clear. 
+A graph in which every vertex has degree $d$ is called $d$-regular.
 
 Unless stated otherwise, graph counts are taken up to isomorphism.
 
@@ -33,7 +114,7 @@ We introduce a few important facts about \glspl{cs} and their bases \cite{CBsurv
 \begin{theorem}
 The following hold:
 \begin{itemize}
-\item The dimension of the \gls{cs}, denoted by $\nu(G)$, is $|E|-|V|+\cc(G)$, where $\cc(G)$ is the number of \glspl{cc} of $G$.
+\item The dimension of the \gls{cs}, denoted by $\nu(G)$, is $\left|E\right|-\left|V\right|+\cc(G)$, where $\cc(G)$ is the number of \glspl{cc} of $G$.
 \item The cycles form a matroid with respect to linear independence.
 \item If $A$ is a set of independent cycles and $C=\sum_{C'\in A'} C'$ for some $A'\subseteq A$, then there exists $C'\in A'$ such that $A\cup {C}\setminus {C'}$ is independent.
 \end{itemize}
@@ -61,7 +142,7 @@ A \gls{fcb} is a \gls{cb} associated with a \gls{sp} $T$, where every $e\in N_T$
 The next notion relaxes this requirement. Instead of requiring each non-tree edge to appear in only its own fundamental cycle, we only require an ordering in which each cycle introduces a new non-tree edge.
 
 \begin{definition}[Weakly Fundamental Cycle Basis]\label{def:wfcb}
-A \gls{wcb} is a \gls{cb} associated with a \gls{sp} $T$ for which there exists an ordering of the non-tree edges $e_1,\ldots,e_{|N_T|}$ and of the cycles $C_1,\ldots,C_{|N_T|}$ such that $e_i$ does not appear in the cycles $C_1,\ldots,C_{i-1}$.
+A \gls{wcb} is a \gls{cb} associated with a \gls{sp} $T$ for which there exists an ordering of the non-tree edges $e_1,\ldots,e_{\left|N_T\right|}$ and of the cycles $C_1,\ldots,C_{\left|N_T\right|}$ such that $e_i$ does not appear in the cycles $C_1,\ldots,C_{i-1}$.
 \end{definition}
 
 These definitions form a natural hierarchy.

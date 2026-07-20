@@ -3,16 +3,19 @@
 
 \section{Graphs With Short Cycle Bases}
 
-Having a short \gls{cb} is a highly restrictive property for bounded-degree graphs. Indeed, a typical bounded-degree graph on $n$ vertices has \gls{mcb} average length $\Omega(\log n)$, since its typical cycle lengths are of order $\Theta(\log n)$\cite{Bollobas1980RegularGraphs}. Thus, requiring the average length in a \gls{mcb} to remain bounded imposes strong structural constraints.
+Having a short \gls{cb} is a highly restrictive property for bounded-degree graphs. Indeed, a typical bounded-degree graph on $n$ vertices has \gls{mcb} average length $\Omega\left(\log n
+\right)$, since its typical cycle lengths are of order $\Theta\left(\log n
+\right)$\cite{Bollobas1980RegularGraphs}. Thus, requiring the average length in a \gls{mcb} to remain bounded imposes strong structural constraints.
 
 This motivates the following counting question.
 
 \begin{openproblem}\label{op:counting_graphs_with_short_mcb}
-Is the number of bounded-degree graphs with $O(1)$ average cycle length in the \gls{mcb} only exponential in $n$?
+Is the number of bounded-degree graphs with $O\left(1
+\right)$ average cycle length in the \gls{mcb} only exponential in $n$?
 More concretely, let $\Sc_{d,\alpha,n}$ denote the set of $d$-regular graphs on $n$ vertices whose average \gls{mcb} length is at most $\alpha$.
 Does there exist a constant $c$ such that
 \[
-|\Sc_{d,\alpha,n}| \le e^{cn}
+\left|\Sc_{d,\alpha,n}\right| \le e^{cn}
 \]
 for all sufficiently large $n$?
 \end{openproblem}
@@ -22,10 +25,11 @@ In this thesis, we prove weaker variants of Open Problem~\ref{op:counting_graphs
 A second way to relax the problem is to allow the graph to be embedded into a larger graph whose cycle structure is simpler. In this formulation, the original graph need not have a short \gls{mcb} itself; instead, it should sit inside a graph of comparable size and bounded degree that does have one.
 
 \begin{definition}[Short \gls{mcb} embedding]
-A family of graphs $\Gc$ admits a short $(d,\alpha,\beta)$-embedding if, for every $G \in \Gc$, there exists a graph $H$ such that:
+A family of graphs $\Gc$ admits a short $\left(d,\alpha,\beta
+\right)$-embedding if, for every $G \in \Gc$, there exists a graph $H$ such that:
 \begin{enumerate}[i.]
 \item $G \subseteq H$,
-\item $|H| \le \beta |G|$,
+\item $\left|H\right| \le \beta \left|G\right|$,
 \item $\max\deg H \le d$, and
 \item the average length of a cycle in an \gls{mcb} of $H$ is at most $\alpha$.
 \end{enumerate}
@@ -35,378 +39,42 @@ In other words, every graph in $\Gc$ is contained in a bounded-degree graph of c
 This leads to the following structural open problem.
 
 \begin{openproblem}
-Does $\Gc_d$ admit a short $(d',\alpha,\beta)$-embedding for some constants $d', \alpha, \beta$?
+Does $\Gc_d$ admit a short $\left(d',\alpha,\beta
+\right)$-embedding for some constants $d', \alpha, \beta$?
 \end{openproblem}
 
 
 
-\section{Feasibility}
 
-Before discussing embeddings for the entire class $\Gc_d$, it is natural to ask whether the embedding notion is genuinely weaker than having a short \gls{mcb}. In other words, can a graph fail to have a short \gls{mcb} itself and nevertheless admit a short embedding? The answer is yes.
-
-\begin{theorem}\label{the:feasiblity}
-There exists an infinite family of graphs $\{G_m\}_{m\ge 0}\subseteq \Gc_d$ such that $\girth(G_m)=\omega(1)$, and each $G_m$ admits a short embedding.
-\end{theorem}
-
-The proof uses graph lifts, which allow us to increase the girth while preserving bounded degree and keeping enough structure to later build a short embedding.
-
-\begin{definition}[Graph lift]
-Let $G$ be a graph, let $k\ge 1$, and for each edge $e={u,v}\in E(G)$ choose a permutation $\pi_e\in S_k$. The corresponding $k$-lift $H$ is the graph with vertex set
-\[
-V(H)={(v,i): v\in V(G),\ i\in [k]},
-\]
-and, for every edge $e={u,v}\in E(G)$ and every $i\in [k]$, an edge
-\[
-(u,i)(v,\pi_e(i)).
-\]
-Equivalently, after orienting the edges of $G$, each edge $uv$ is replaced by a perfect matching between the fibers above $u$ and $v$. The graph $H$ is called a $k$-lift of $G$, and $H$ is a $k$-cover of $G$.
-\end{definition}
-\begin{figure}[!htbp]
-\centering
-
-\begin{subfigure}[t]{0.98\textwidth}
-\centering
-\begin{tikzpicture}[
-    >=Latex,
-    every node/.style={font=\small},
-    arr/.style={-{Latex[length=2.4mm]},line width=0.8pt},
-    conn/.style={line width=0.9pt},
-    layer/.style={draw,line width=0.9pt},
-    brace/.style={decorate,decoration={brace,amplitude=6pt}},
-    vertex/.style={circle,draw,fill=white,inner sep=1.5pt},
-    noisyconn/.style={
-    dashed,
-    line width=0.75pt,
-    decorate,
-    decoration={random steps,segment length=4pt,amplitude=0.35pt}
-},
-]
-
-%---------------------------------
-% G0
-%---------------------------------
-\node (g0) at (0.48,5.0) {$G_0$};
-
-\node[vertex,label=above right:$a$] (a) at (0.825,2.665) {};
-\node[vertex,label=left:$b$] (b) at (0.125,2.37) {};
-\node[vertex,label=below right:$c$] (c) at (0.825,2.09) {};
-\draw[layer] (a)--(b)--(c)--(a);
-
-%---------------------------------
-% Arrow and permutations
-%---------------------------------
-\node[align=center,font=\scriptsize] at (1.64,4.2)
-{$2$-lift with\\
-$\pi_{ab}=\mathrm{id}$,\\
-$\pi_{bc}=\mathrm{id}$,\\
-$\pi_{ca}=(12)$};
-
-\node[align=center,font=\scriptsize] at (2.4 ,0.5)
-{Projection edges\\
-between consecutive layers};
-
-%---------------------------------
-% G1
-%---------------------------------
-\node (g1) at (2.8,5.0) {$G_1$};
-\draw[arr] (g0) -- (g1);
-
-
-\node[vertex,label=above:$a_1$] (a1) at (2.30,2.85) {};
-\node[vertex,label=above:$b_1$] (b1) at (2.8,3.25) {};
-\node[vertex,label=above:$c_1$] (c1) at (3.3,2.85) {};
-\node[vertex,label=below:$a_2$] (a2) at (3.3,2.05) {};
-\node[vertex,label=below:$b_2$] (b2) at (2.8,1.65) {};
-\node[vertex,label=below:$c_2$] (c2) at (2.30,2.05) {};
-
-% resulting 6-cycle
-\draw[layer] (a1)--(b1)--(c1)--(a2)--(b2)--(c2)--(a1);
-\draw[dashed] (a1) -- (a)
-              (a2) -- (a)
-              (c1) -- (c)
-              (c2) -- (c);
-\draw[dashed] (b1) to[bend right] (b);
-\draw[dashed] (b2) to[bend left] (b);
-
-
-%---------------------------------
-% G2
-%---------------------------------
-
-
-\node (g2) at (5.0,5.0) {$G_2$};
-\draw[arr, blue] (g1) to["repeat", font=\scriptsize, swap] (g2);
-\draw[layer] (5.0,2.45) ellipse (0.45 and 1.40);
-
-\draw[dashed, blue] (b1) -- (5.0, 3.75);
-\draw[dashed, blue] (b1) -- (5.0, 2.45);
-\draw[dashed, blue] (c1) -- (5.0, 3.40);
-\draw[dashed, blue] (c1) -- (5.0, 3.55);
-\draw[dashed, blue] (a1) -- (5.0, 1.80);
-\draw[dashed, blue] (a1) -- (5.0, 3.30);
-
-\draw[dashed, blue] (b2) -- (5.0, 1.15);
-\draw[dashed, blue] (b2) -- (5.0, 2.4);
-\draw[dashed, blue] (c2) -- (5.0, 3.55);
-\draw[dashed, blue] (c2) -- (5.0, 2.5);
-\draw[dashed, blue] (a2) -- (5.0, 1.50);
-\draw[dashed, blue] (a2) -- (5.0, 3.05);
-              % (b1) -- (5.0, 2.65)
-              % (c1) -- (5.0, 3.45)
-              % (c
-
-\node (ldots) at (6.3285, 5.0) {$\cdots$};
-\draw[arr, red] (g2) -- (ldots);
-
-\node (gmm1) at (7.9, 5.0) {$G_{m-1}$};
-\draw[arr, green] (ldots) -- (gmm1);
-
-\node at (6.3285, 3.55) {$\cdots$};
-\node at (6.3285, 2.55) {$\cdots$};
-\node at (6.3285, 1.55) {$\cdots$};
-
-
-\draw[layer] (7.9,2.45) ellipse (0.45 and 1.80);
-
-%---------------------------------
-% G_m
-%---------------------------------
-\node  (gm) at (10.1,5.0) {$G_m$};
-\draw[layer] (10.1,2.45) ellipse (0.45  and 2.20);
-\draw[arr, orange] (gmm1) -- (gm);
-
-%---------------------------------
-% Corresponding edges between the schematic layers
-%---------------------------------
-
-
-
-% From G_2 to the ellipsis layer, matching the red arrow
-\draw[noisyconn, red] (5.0,3.55) -- (6.05,3.75);
-\draw[noisyconn, red] (5.0,3.05) -- (6.05,3.15);
-\node at (5.65,2.9) {$\vdots$};
-\draw[noisyconn, red] (5.0,2.45) -- (6.05,2.45);
-\node at (5.65,2.2) {$\vdots$};
-\draw[noisyconn, red] (5.0,1.85) -- (6.05,1.75);
-\draw[noisyconn, red] (5.0,1.35) -- (6.05,1.15);
-
-% From the ellipsis layer to G_{m-1}, matching the green arrow
-\draw[noisyconn, green!55!black] (6.55,3.85) -- (7.95,4.05);
-\draw[noisyconn, green!55!black] (6.55,3.15) -- (7.95,3.25);
-\node at (7.0,2.95) {$\vdots$};
-\draw[noisyconn, green!55!black] (6.55,2.45) -- (7.95,2.45);
-\node at (7.0,2.15) {$\vdots$};
-\draw[noisyconn, green!55!black] (6.55,1.75) -- (7.95,1.65);
-\draw[noisyconn, green!55!black] (6.55,1.15) -- (7.95,0.95);
-
-% From G_{m-1} to G_m, matching the orange arrow
-\draw[noisyconn, orange!85!black] (7.9,4.00) -- (10.1,4.35);
-\draw[noisyconn, orange!85!black] (7.9,3.25) -- (10.1,3.55);
-\node at (9.0,3.05) {$\vdots$};
-\draw[noisyconn, orange!85!black] (7.9,2.45) -- (10.1,2.45);
-\node at (9.0,2.0) {$\vdots$};
-\draw[noisyconn, orange!85!black] (7.9,1.65) -- (10.1,1.35);
-\draw[noisyconn, orange!85!black] (7.9,0.95) -- (10.1,0.55);
-
-
-
-%---------------------------------
-% brace for H_m
-%---------------------------------
-\draw[brace] (10.6,-0.1) -- (-0.2,-0.1)
-node[midway,yshift=-0.65cm] {$H_m$};
-
-% \node[font=\footnotesize,align=center] at (9.15,-1.10)
-% {The graph $H_m$ is obtained by arranging $G_0,G_1,\dots,G_m$ as layers\\
-% and connecting consecutive layers by projection edges.};
-
-\end{tikzpicture}
-\caption{The layered graph $H_m$ associated with the lift sequence
-$G_0,G_1,\ldots,G_m$. Each layer is one graph $G_i$, and dashed edges
-connect vertices to their projections in the preceding layer. These projection
-edges are the edges used, together with the lifted horizontal edges, to form
-the constant-length cycles in the cycle-basis construction.}
-\label{fig:hm-overview}
-\end{subfigure}
-
-\vspace{1.2em}
-
-\begin{subfigure}[t]{0.98\textwidth}
-\centering
-\begin{tikzpicture}[
-    >=Latex,
-    every node/.style={font=\small},
-    edge/.style={line width=0.9pt},
-    lifted/.style={line width=0.9pt},
-    newproj/.style={dashed, blue, line width=0.95pt},
-    vertex/.style={circle,draw,fill=white,inner sep=1.5pt}
-]
-
-% layer labels
-\node at (4.3,2.0) {$G_i$};
-\node at (0,2.0) {$G_{i-1}$};
-
-% bottom edge
-\node[vertex,label=below:$u$] (u) at (0. 8,1.5) {};
-\node[vertex,label=above:$v$] (v) at (0.8,2.5) {};
-\draw[edge] (u)-- (v);
-
-% top fibers
-\node[vertex,label=right:$v_2$] (v2) at (3.5,3.0) {};
-\node[vertex,label=right:$u_2$] (u2) at (3.5,1.0) {};
-\node[vertex,label=right:$v_1$] (v1) at (2.6,2.5) {};
-\node[vertex,label=right:$u_1$] (u1) at (2.6,1.5) {};
-
-% lifted edges
-\draw[lifted] (u1)--(v1);
-\draw[lifted] (u2)--(v2);
-
-% projection edges
-\draw[newproj, blue] (u1)--(u);
-\draw[newproj, red] (u2)--(u);
-\draw[newproj, blue] (v1)--(v);
-\draw[newproj, red] (v2)--(v);
-
-\end{tikzpicture}
-\caption{A lifted edge $u'v'\in E(G_i)$ and its projection $uv\in E(G_{i-1})$
-form the $4$-cycle $u'v'vu$ together with the two projection edges.}
-\label{fig:lifted-edge-4cycle}
-
-
-\end{subfigure}
-
-\caption{Layered embedding used in the feasibility proof. Projection edges
-between consecutive lift layers turn each lifted horizontal edge into a
-$4$-cycle, giving a \gls{cb} of bounded average length.}
-\label{fig:hm-full}
-\end{figure}
-
-A standard way to construct bounded-degree graphs of large girth is by repeated random lifts. The same construction can also be used to obtain graphs with short embeddings.
-
-\begin{proof}
-
-Fix a bounded-degree graph \(G\), and let \(g=\girth(G)\). Consider a random \(2\)-lift \(H=H(G,\pi)\), where the permutations \(\pi_e\in S_2\) are chosen independently and uniformly for all \(e\in E(G)\). Suppose that \(G\) contains \(x\) cycles of length \(g\).
-
-Every cycle of length \(g\) in \(H\) projects to a cycle of length \(g\) in \(G\). Conversely, each cycle \(C\) of length \(g\) in \(G\) lifts in one of two ways: either it splits into two cycles of length \(g\), or it becomes a single cycle of length \(2g\). These two possibilities occur with equal probability \(1/2\), according to whether the product of the permutations along \(C\) is the identity or the transposition.
-
-For each \(g\)-cycle \(C\subseteq G\), let \(X_C\in\{0,2\}\) denote the number of \(g\)-cycles in \(H\) arising from \(C\), and let
-\[
-X=\sum_C X_C
-\]
-be the total number of \(g\)-cycles in \(H\). Then
-\[
-\mathbb{E}[X_C]=\tfrac12\cdot 0+\tfrac12\cdot 2=1,
-\qquad\text{so}\qquad
-\mathbb{E}[X]=\sum_C \mathbb{E}[X_C]=x.
-\]
-Moreover, the event \(X=2x\) has positive probability, since every \(g\)-cycle may split into two \(g\)-cycles. Since \(X\) is not almost surely equal to \(x\) and \(\mathbb{E}[X]=x\), it follows that
-\[
-\mathbb{P}(X<x)>0.
-\]
-Hence there exists a \(2\)-lift of \(G\) with strictly fewer cycles of length \(g\).
-
-By repeating this argument finitely many times, we may eliminate all cycles of length \(g\), thereby producing a bounded-degree graph with girth at least \(g+1\). Iterating the same procedure for cycles of the new shortest length, and continuing inductively, yields an infinite family \(\{G_m\}_{m\ge 0}\subseteq \Gc_d\) with \(\girth(G_m)\to\infty\). Since each step is a \(2\)-lift, we also have \(|V(G_m)|=2^m|V(G_0)|\).
-
-Since lifts preserve degree, if we start from a \(d\)-regular graph \(G_0\), then every graph \(G_m\) in the construction is also \(d\)-regular. Choosing one realization from the positive-probability event above for each stage, we obtain an infinite family \(\{G_m\}_{m\ge 0}\subseteq \Gc_d\) with \(\girth(G_m)\to\infty\).
-
-It remains to show that each \(G_m\) admits a short embedding. For each \(m\ge 0\), define a graph \(H_m\) as follows. Its vertex set is the disjoint union of the layers
-\[
-V(H_m)=\bigcup_{i=0}^m V(G_i),
-\]
-and its edge set consists of all edges inside each layer \(G_i\), together with one \emph{vertical} edge from every vertex in \(G_i\) to its projection in \(G_{i-1}\) for every \(i\ge 1\). Thus \(G_m\) is naturally a subgraph of \(H_m\).
-
-Since \(|V(G_i)|=2^i|V(G_0)|\), we have
-\[
-\begin{aligned}
-    &|V(H_m)|=\sum_{i=0}^m |V(G_i)|
-=|V(G_0)|\sum_{i=0}^m 2^i=\\
-&|V(G_0)|(2^{m+1}-1)
-=2|V(G_m)|-|V(G_0)|
-\le 2|V(G_m)|.
-\end{aligned}
-\]
-Hence the embedding has linear size. Moreover, every vertex of an intermediate layer has \(d\) neighbors inside its own layer, one vertical edge to the layer below, and two vertical edges to the layer above, so
-\[
-\Delta(H_m)\le d+3.
-\]
-Therefore the family \(\{H_m\}\) has uniformly bounded degree.
-
-We now construct a \gls{cb} of \(H_m\) whose average length is bounded by a constant. Since a \gls{mcb} is no heavier than any \gls{cb}, this will imply that \(H_m\) has a short \gls{mcb}.
-
-For \(i\ge 0\), let \(H_{\le i}\) denote the subgraph induced by the first \(i+1\) layers, that is, by \(G_0,\dots,G_i\), together with the vertical edges between consecutive layers. We define \glspl{cb} \(B_i\) of \(H_{\le i}\) inductively.
-
-For \(i=0\), let \(B_0\) be a \gls{mcb} of \(G_0\).
-
-Now assume that \(B_{i-1}\) has already been defined. Consider an edge \(e=u'v'\in E(G_i)\). Since \(G_i\) is a \(2\)-lift of \(G_{i-1}\), the vertices \(u'\) and \(v'\) project to vertices \(u,v\in V(G_{i-1})\) such that \(uv\in E(G_{i-1})\). Let \(C_e\) be the 4-cycle
-\[
-u'v'vu u'.
-\]
-That is, \(C_e\) consists of the edge \(u'v'\) in the \(i\)-th layer, the two vertical edges \(u'u\) and \(v'v\), and the edge \(uv\) in the \((i-1)\)-st layer.
-
-Define
-\[
-B_i = B_{i-1}\cup \{\,C_e : e\in E(G_i)\,\}.
-\]
-
-We claim that \(B_i\) is a \gls{cb} of \(H_{\le i}\). First, the cycles in \(B_i\setminus B_{i-1}\) are linearly independent modulo the \gls{cs} of \(H_{\le i-1}\), because each such cycle contains a unique edge of \(E(G_i)\), and no other cycle in the family contains that edge. Thus \(B_i\) is linearly independent.
-
-Second, the number of newly added cycles is exactly the increase in the cycle-space dimension. Indeed, passing from \(H_{\le i-1}\) to \(H_{\le i}\), we add \(|V(G_i)|\) new vertices, \(|E(G_i)|\) new horizontal edges, and \(|V(G_i)|\) new vertical edges. Therefore
-\[
-\nu(H_{\le i})-\nu(H_{\le i-1})
-=
-\bigl(|E(G_i)|+|V(G_i)|\bigr)-|V(G_i)|
-=
-|E(G_i)|.
-\]
-Since we added exactly \(|E(G_i)|\) new independent cycles, \(B_i\) is a basis.
-
-Let \(W_i\) be the total length of the cycles in \(B_i\), and let \(\nu_i=\nu(H_{\le i})\). By construction,
-\[
-W_i = W_{i-1}+4|E(G_i)|,
-\qquad
-\nu_i = \nu_{i-1}+|E(G_i)|.
-\]
-Iterating,
-\[
-W_m = W_0 + 4\sum_{i=1}^m |E(G_i)|,
-\qquad
-\nu_m = \nu_0 + \sum_{i=1}^m |E(G_i)|.
-\]
-Since each \(G_i\) is a \(2\)-lift of \(G_{i-1}\), we have \(|E(G_i)|=2^i|E(G_0)|\). Hence
-\[
-\frac{W_m}{\nu_m}
-=
-\frac{W_0 + 4|E(G_0)|\sum_{i=1}^m 2^i}
-{\nu_0 + |E(G_0)|\sum_{i=1}^m 2^i}
-=
-4 + \frac{W_0-4\nu_0}{\nu_0+|E(G_0)|\sum_{i=1}^m 2^i}
-=
-4+o(1).
-\]
-Thus \(H_m\) has a \gls{cb} of average length \(4+o(1)\), and therefore its \gls{mcb} also has average length \(O(1)\).
-
-We have shown that \(G_m\subseteq H_m\), that \(|V(H_m)|\le 2|V(G_m)|\), that \(\Delta(H_m)\le d+3\), and that \(H_m\) has a short \gls{mcb}. Therefore \(\{H_m\}\) is a short embedding of \(\{G_m\}\), and so each \(G_m\) admits a short embedding. This completes the proof.
-\end{proof}
 
 \section{Minimum Spanning Tree Distribution}
 This thesis will explore the connection between the ability to be embedded in a graph with a short \gls{cb} and the having low stretch in respect to a graph with weaker connectivity structure. Any discussion abut low stretch must include the \gls{mst} distribution over the \glspl{sp} of a graph, defined by the \gls{mcb} using i.i.d. random weights on the edges.
 
 \begin{openproblem}
 Are average stretch and \gls{mst} probability order-reversing equivalent statistics
-on the \glspl{sp} of \(G\)? That is, for all \glspl{sp} \(T,T'\) of \(G\),
+on the \glspl{sp} of $G$? That is, for all \glspl{sp} $T,T'$ of $G$,
 does
 \[
-    \as(T;G)\leq \as(T';G)
+    \as\left(T;G\right)\leq \as\left(T';G\right)
     \iff
-    p_{\mst(G)}(T)\geq p_{\mst(G)}(T')
+    p_{\mst\left(G\right)}\left(T\right)\geq p_{\mst\left(G\right)}\left(T'\right)
 \]
 hold?
 \end{openproblem}
 
-For the complete graph \(K_n\), the star and the path are the extremal spanning
+For the complete graph $K_n$, the star and the path are the extremal spanning
 trees for average stretch: the star attains the minimum, and the path attains
 the maximum. Recent work has shown that the same extremal phenomenon holds for
-the\gls{MST} probability \(p_{\mst(K_n)}\) \cite{mst_distribuion}: among all spanning
-trees of \(K_n\), the star is the most likely to arise, whereas the path is the
+the \gls{mst} probability $p_{\mst\left(K_n\right)}$ \cite{mst_distribuion}: among all spanning
+trees of $K_n$, the star is the most likely to arise, whereas the path is the
 least likely. In this thesis, we prove an upper bound on
-\(p_{\mst(K_n)}(P_n)\) that is sharp up to a subexponential factor.
+$p_{\mst\left(K_n\right)}\left(P_n\right)$ that is sharp up to a subexponential factor.
+
+
+
+
+
+
+
+
+
