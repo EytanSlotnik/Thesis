@@ -14,11 +14,9 @@ The \gls{mst} distribution of a graph $G$ is a probability distribution over the
 The choice of the underlying continuous distribution is immaterial. Since the edge weights are almost surely distinct, the resulting \gls{mst} depends only on the relative ordering of the edge weights. Equivalently, one may sample $T$ by drawing a uniform random permutation of $E\left(G\right)$ and running the \gls{mst} algorithm with respect to this ordering.
 
 \section{Computational Complexity}
-Computing the probability of a fixed \gls{sp} under the \gls{mst} distribution is not straightforward. In general, this problem is $\#P$-hard.
+Computing the probability of a fixed \gls{sp} under the \gls{mst} distribution is not straightforward. In general, this problem is $\#\Pc$-hard.
 
-\begin{theorem}
-    Exact computation of $p_{\mst(G)}\left(T\right)$ is $\#P$-hard.
-\end{theorem}
+\mstprobishard
 
 \begin{proof}
     Fix a graph $G$ and a \gls{sp} $T$ of $G$. A uniform random permutation of $E\left(G\right)$ yields the tree $T$ as the \gls{mst} if and only if, for every edge $e \in E\left(T\right)$, the edge $e$ appears before every other edge in its fundamental cut $\cut_T\left(e\right)$. These precedence constraints define a partially ordered set, denoted by $P_T$.
@@ -29,7 +27,7 @@ Computing the probability of a fixed \gls{sp} under the \gls{mst} distribution i
         =
         \frac{\#\LE\left(P_T\right)}{\left|E\left(G\right)\right|!},
     \]
-    where $\#\LE\left(P_T\right)$ denotes the number of linear extensions of $P_T$. Counting linear extensions is $\#P$-hard, even for incidence posets of graphs \cite{dittmer2018countinglinearextensionsrestricted}.
+    where $\#\LE\left(P_T\right)$ denotes the number of linear extensions of $P_T$. Counting linear extensions is $\#\Pc$-hard, even for incidence posets of graphs \cite{dittmer2018countinglinearextensionsrestricted}.
 
     We reduce this restricted linear-extension counting problem to the computation of an \gls{mst} probability. Given a graph $G$, construct a graph $\tilde{G}$ by adding a new center vertex $c$, keeping all original edges of $G$, and adding an edge $uc$ for every $u \in V\left(G\right)$. Let $T$ be the star centered at $c$.
 
@@ -37,7 +35,7 @@ Computing the probability of a fixed \gls{sp} under the \gls{mst} distribution i
     \[
         \#\LE\left(P_T\right) = \#\LE\left(P_G\right).
     \]
-    Therefore, exact computation of $p_{\mst\left(G\right)}\left(T\right)$ is $\#P$-hard.
+    Therefore, exact computation of $p_{\mst\left(\tilde{G}\right)}\left(T\right)$ is $\#\Pc$-hard.
 \end{proof}
 
 This reduction establishes hardness for a restricted class of star-shaped trees, providing limited insight into the general problem. The computational complexity of determining $p_{\mst\left(K_n\right)}\left(T\right)$ for arbitrary \glspl{sp} in the complete graph remains a significant open question, as $K_n$ exhibits far richer structural properties than this restricted class.
@@ -72,7 +70,7 @@ We denote by $\cut_T\left(\sigma_{\leq i}\right)$ the set of edges of $G$ whose 
 \end{theorem}
 
 
-Since the star is the most probable tree under $p_{\mst\left(K_n\right)}$, it's probability can be used as an upper bound.\cite{mst_distribuion}.
+Since the star is the most probable tree under $p_{\mst\left(K_n\right)}$, its probability can be used as an upper bound.\cite{mst_distribuion}.
 \begin{corollary}
     In $K_n$, the probability of the star graph $S$ is
     \[
@@ -577,19 +575,7 @@ The motivation for looking at the grid comes from \thref{op:wcb_mcb_gap}. Althou
 
 \subsection{Double Spiral}
 
-Let $G_n := G$ be the $N \times N$ grid graph, with vertex set $[1,N]^2$ and edges between vertices that differ by $\pm 1$ in exactly one coordinate, whenever both vertices remain in $[1,N]^2$. Thus
-\[
-\left|V\left(G\right)\right| = N^2 = n,
-\qquad
-\left|E\left(G\right)\right| = 2N\left(N-1\right),
-\]
-and
-\[
-m = \nu\left(G\right)
-= \left|E\left(G\right)\right| - \left|V\left(G\right)\right| + 1
-= 2N\left(N-1\right) - N^2 + 1
-= \left(N-1\right)^2 .
-\]
+Let $G_n := G$ be the $N \times N$ grid graph, with vertex set $[1,N]^2$ and edges between vertices that differ by $\pm 1$ in exactly one coordinate, whenever both vertices remain in $[1,N]^2$.
 
 The double spiral depicted in Figure~\ref{fig:16-by-16-double-spiral} is a Hamiltonian path of the grid obtained by recursively extending the two interlaced blue and red paths from the center.
 
@@ -646,136 +632,13 @@ This tree is a natural candidate for minimizing the \gls{mst} probability in the
 
         \end{tikzpicture}%
     }
-    \caption{The $16 \times 16$ grid graph with a double-spiral Hamiltonian path highlighted. The green edges denoted the pivot edges which split the tree to the red and blue \glspl{cc}.}
+    \caption{A grid spanning tree with the pivot edges highlighted in green. Removing these edges separates the tree into the red and blue components.
+}
     \label{fig:16-by-16-double-spiral}
 \end{figure}
 
 
 \subsection{Universal lower bound} Reapplying \thref{the:lower_bound_on_mst_probability} yields a universal lower bound on the probability that a given spanning path is realized as the \gls{mst}. \begin{proposition} For any \gls{sp} $T$ in the grid, \[ p_{\mst}\left(T\right) \geq \frac{\left(N^2-1\right)!\left(\left(N-1\right)^2\right)!}{\left(2N\left(N-1\right)\right)!} = \left(\frac{1}{4}\right)^n \exp\left(O\left(\log n\right)\right). \] \end{proposition}
-
-% \subsection{A structural lemma} 
-% The double spiral has a structural property that simplifies the Lyons--Peres formula. \begin{lemma} For any $S\subseteq E\left(G\right)$, every edge whose endpoints belong to the same \gls{cc} of $T\setminus S$ lies in the \gls{cc} containing the central vertex. \end{lemma} \begin{proof} The claim follows by induction along the construction of the double spiral. At each step, every edge added in the continuation is connected to the previously constructed part through a path in $T$ that passes through the central vertex. Hence, whenever the endpoints of an edge remain in the same connected component after removing $S$, that component must contain the central vertex. \end{proof} 
-
-% This yields the following simplification.
-
-% \begin{proposition}\label{prop:double_spiral_cc}
-%     Let $U_i$ be the random variable denoting the size of the \gls{cc} containing the central vertex in $T\setminus \sigma_{\leq i}$. Then
-%     \[
-%         \left|\cut\left(\sigma_{\leq i}\right)\right| \geq i + \left(N-1\right)^2 - U_i - O\left(1\right),
-%     \]
-%     where the $O\left(1\right)$ term accounts for the edges incident to the central vertex.
-% \end{proposition}
-
-% This estimate is crude, but it is sufficient for our purposes.
-
-% \subsection{Upper bound}
-
-% The proof follows the same strategy as in the path case for $K_n$. We first upper bound the Lyons--Peres formula by separating it into two factors: a deterministic product, whose asymptotics match the universal lower bound up to a subexponential factor, and an expectation term. We then control this expectation using the layer-cake technique, showing that it is subexponential. It follows that the \gls{mst} probability of the double spiral is, up to a subexponential factor, equal to the universal lower bound.
-
-% \begin{theorem}
-%     The \gls{mst} probability of the double spiral $D_n:=D$ is
-%     \[
-%         p_{\mst}\left(D\right)
-%         =
-%         \left(\frac{1}{4}\right)^n \exp\left(o\left(n\right)\right).
-%     \]
-% \end{theorem}
-% \begin{proof}
-%     Using the notation in \thref{prop:double_spiral_cc}
-%     we upper bound the probability using the Lypns-peres formula
-
-%     \[
-%     \begin{aligned}
-%         p_{\mst}(D)
-%         &=
-%         (n-1)!\Eb
-%         \left[
-%         \prod_{i=1}^{n-1}\frac{1}{\left|\cut\left(\sigma_{\leq i}\right)\right|}
-%         \right]
-%         \\
-%         &\leq
-%         (n-1)!\Eb
-%         \left[
-%         \prod_{i=1}^{n-1}\frac{1}{i +m-U_i-O(1)}
-%         \right]\\
-%         &=
-%         \frac{(n-1)!m!}{\left|E\left(G\right)\right|!}\Eb
-%         \left[
-%         \prod_{i=1}^{n-1}\frac{i+m}{i +m-U_i-O(1)}
-%         \right]\\
-%         &=
-%         \left(\frac{1}{4}\right)^n\exp\left(O\left(\log n\right)\right)
-%         \Eb
-%         \left[
-%         \prod_{i=1}^{n-1}\frac{1}{1-\frac{U_i}{m+i}-o(1)}
-%         \right]\\
-%         &\leq
-%         \left(\frac{1}{4}\right)^n\exp\left(O\left(\log n\right)\right)
-%         n^{2N}
-%         \Eb
-%         \left[
-%         \prod_{i=2N}^{n-1}\frac{1}{1-\frac{U_i}{m+i}-o(1)}
-%         \right]
-%     \end{aligned}
-%     \]
-
-%     This is slightly differnt derivation of the decomposition, notice that it applies to any graph and tree and is another proof to the naive lower bound. Because $m<n-1$ we'll need to use another upper bound, since $U_i\geq 1$ every term in the product is at most n, so taking the first $2N$ terms in the product out by their maximum value is at most $n^{2N}=\exp\left(O\left(\sqrt{n}\log n\right)\right)$ which is subexponencial.
-
-%     Which again boils down to show that the expectation term is subexponencial, we can ommit the $o(1)$ in the denominator since it has only a subexponencial affect.
-
-%     Again, we set $\delta(n):=\delta$, $J=\left\lceil\frac{\log \left|E\left(G\right)\right|}{\delta}\right\rceil$
-%     and
-%     \[
-%     N_j=\#\left\{i:X_i\geq \delta j\right\}
-%     \]
-%     where $X_i=-\log \left(1-\frac{U_i}{m+i}\right)$. We again notice
-%     \[
-%     N_j\geq t_j\iff X_{t_j}\geq \delta j\iff 
-%     \log \left(1-\frac{U_i}{m+i}\right) \leq -\delta j\iff
-%     \left(1-e^{-\delta j}\right)\left(m+i\right)\leq U_i
-%     \]
-%      We can again use the fact that 
-%      \[
-%      \sum_{i=1}^{n-1}X_i\leq (n-1)\delta +\delta\sum_{j=1}^JN_j
-%      \]
-%      and bound the expectaion of $\exp\left(\sum_{j=1}^JN_j\right)$.
-
-%      similiarly, since $U_i$ is non-increasing, we can handle only survival function for non-increasing $t_i$.
-%      \[
-%      \begin{aligned}
-%          \Pb
-%          \left[
-%          N_1\geq t_1,\ldots ,N_J\geq t_J
-%          \right]
-%          &=
-%          \Pb
-%          \left[
-%          U_{t_1}\geq \left(1-e^{-\delta }\right)\left(m+t_j\right),\ldots ,U_{t_J}\geq \left(1-e^{-\delta J}\right)\left(m+t_J\right)
-%          \right]
-%      \end{aligned}
-%      \]
-
-%      We again use  the certifiers union bound and chain ruke argument and get an upper bound of 
-%      \[         n^J\prod_{j=1}^{J}\prod_{i=t_{j+1}+1}^{t_j}
-%      \left(
-%      1-\frac{\left(1-e^{-\delta J}\right)\left(m+t_j\right)}{n-i}\right)\leq
-%      n^J\prod_{j=1}^{J}
-%      e^{-\delta j\left(t_{j} - t_{j + 1}\right)}=
-%      \exp\left(
-%      -\delta\sum_{j=1}^Jt_j
-%      \right)
-%      \]
-
-%      Considering $t_{J+1}$ to be $2N$, this is bcause then we can be sure that $n-i\leq m+t_j$.
-
-%      From here we can proceed in the same way we did in the path proof and get a $\exp\left(O\left(\sqrt{n}\log n\right)\right)$ bound on the expectation and combine it we the derivation the bggining of the proof to get
-%      \[
-%      p_{\mst}(D)\leq
-%      \left(\frac{1}{4}\right)^n\exp\left(O\left(\sqrt{n}\log n\right)\right)
-%      \]
-
-%      Asseritng the fact that the double spiral secays as fast a possible up to a subexponencial factor
-% \end{proof}
 
 
 \subsection{Upper bound}
@@ -835,21 +698,22 @@ near the pivot and the two endpoints of the interval. Therefore the number
     of non-tree grid edges internal to \(C^\star(S)\) is at most \(U(S)+O(1)\).
     \end{proof}
 The lemma shows that, for the double spiral, the only non-tree edges that can fail to cross the cut are controlled by the central component. This is the analogue of controlling the largest remaining interval in the path proof, and it allows us to run the same layer-cake argument.
-\begin{theorem}
-Let \(D:=D_n\) be the double-spiral Hamiltonian path in the \(N\times N\)
-grid \(G_n\), where \(n=N^2\). Then
-\[
-    p_{\mst(G_n)}(D)
-    =
-    4^{-n}\exp(o(n)).
-\]
-More precisely,
-\[
-    p_{\mst(G_n)}(D)
-    \le
-    4^{-n}\exp(O(\sqrt n\log n)).
-\]
-\end{theorem}
+\doublespiralprob
+% \begin{theorem}
+% Let \(D:=D_n\) be the double-spiral Hamiltonian path in the \(N\times N\)
+% grid \(G_n\), where \(n=N^2\). Then
+% \[
+%     p_{\mst(G_n)}(D)
+%     =
+%     4^{-n}\exp(o(n)).
+% \]
+% More precisely,
+% \[
+%     p_{\mst(G_n)}(D)
+%     \le
+%     4^{-n}\exp(O(\sqrt n\log n)).
+% \]
+% \end{theorem}
 
 \begin{proof}
 It follows from the structural lemma that

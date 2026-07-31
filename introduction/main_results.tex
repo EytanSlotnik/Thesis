@@ -1,0 +1,106 @@
+\section{Main Results}
+\subsection{Graphs with Short Cycle Bases}
+
+\subsubsection{Open Problems}
+
+Having a short \gls{cb} is a highly restrictive property for bounded-degree graphs. Indeed, a typical bounded-degree graph on $n$ vertices has \gls{mcb} average length $\Omega(\log n)$, since its typical cycle lengths are of order $\Theta(\log n)$\cite{Bollobas1980RegularGraphs}.
+
+This motivates the following counting question.
+
+\begin{openproblem}\label{op:counting_graphs_with_short_mcb}
+Is the number of bounded-degree graphs with $O\left(1
+\right)$ average cycle length in the \gls{mcb} only exponential in $n$?
+More concretely, let $\Sc_{d,\alpha,n}$ denote the set of $d$-regular graphs on $n$ vertices whose average \gls{mcb} length is at most $\alpha$.
+Does there exist a constant $c$ such that
+\[
+\left|\Sc_{d,\alpha,n}\right| \le e^{cn}
+\]
+for all sufficiently large $n$?
+\end{openproblem}
+
+One way to refute this would be to embed a super-exponential family of bounded-degree graphs into bounded-degree graphs with short cycle bases, while increasing the number of vertices by only a constant factor. Since each graph contains only exponentially many subgraphs, such an embedding would imply that the number of graphs with short cycle bases is also super-exponential.
+
+This motivates the following stronger embedding problem. Let $\Gc_d$ denote the family of graphs of maximum degree at most $d$. We say that $\Gc_d$ admits a short $(d',\alpha,\beta)$-embedding if every $n$-vertex graph $G\in\Gc_d$ is isomorphic to a subgraph of a graph $H$ satisfying
+\[
+\left|V(H)\right| \leq \beta n,
+\qquad
+\Delta(H)\leq d',
+\]
+and having a cycle basis of total length at most $\alpha n$.
+\begin{openproblem}
+Does $\Gc_d$ admit a short $\left(d',\alpha,\beta
+\right)$-embedding for some constants $d', \alpha, \beta$?
+\end{openproblem}
+
+\subsubsection{Hardness}
+The ability to determine whether an extension is optimal would be highly useful for our objective. However, even the restricted edge-addition variant, in which the host graph is required to have the same vertex set as the input graph, cannot be solved in polynomial time unless $\Pc=\Nc\Pc$.
+
+We prove this using a reduction from a variant of Vertex Cover to the \gls{tbc} problem. In \gls{tbc}, the objective is to add the minimum number of edges so that the resulting graph admits a cycle basis consisting entirely of triangles. An optimal solution to MCB-Minimizing Edge Addition can therefore be used to solve the \gls{tbc} problem.
+
+\begin{restatable*}{theorem}{edgeadditionhardness}
+\label{thm:edge-addition-hardness}
+The \gls{tbc} problem is $\mathcal{APX}$-hard. Consequently,
+MCB-Minimizing Edge Addition is $\mathcal{NP}$-hard.
+\end{restatable*}
+
+\subsubsection{Low Average Stretch}
+
+The hardness result suggests that the host graph should be made as explicit as possible.
+
+We use a layering scheme in which a graph is embedded into the union of a sequence of smaller graphs. Each layer is controlled by a low-average-stretch map to the previous one. Concretely, low average stretch means that the vertices of the larger graph can be mapped to the previous layer so that, on average, the endpoints of an edge are mapped to vertices at distance \(O(1)\).
+
+Low average stretch is the condition that allows the layered construction to keep the cycles short: an edge in one layer, together with a short path between its image vertices in the previous layer, gives a short cycle in the host graph. At the same time, the counting bounds for low-stretch extensions show that this condition is restrictive. Using this, we prove an exponential bound on the number of bounded-degree graphs admitting a short \gls{wcb}.
+
+Recall that a \gls{wcb} is a \gls{cb} whose cycles can be ordered so that each cycle introduces a new edge. Equivalently, for every \(i\),
+\[
+C_i\setminus \bigcup_{j<i} C_j \neq \emptyset .
+\]
+
+\begin{restatable*}{theorem}{shortwcbexponential}
+\label{thm:short-wcb-exponential}
+Fix constants $\Delta$ and $\alpha$. There are only exponentially many
+$n$-vertex graphs of maximum degree at most $\Delta$ admitting a \gls{wcb} of
+total weight at most $\alpha n$.
+\end{restatable*}
+
+If the minimum \gls{wcb} weight is always within a constant factor of the \gls{mcb} weight, even only for bounded-degree graphs, then the counting problem also follows for general \glspl{cb}.
+
+
+
+
+\subsection{Minimum Spanning Tree Distribution}
+
+Searching for ways to sample good \glspl{wcb}, and possibly find a family with a large gap between the minimum \gls{wcb} and the \gls{mcb}, led us to the \gls{mst} distribution over spanning trees of a graph. This distribution is obtained by assigning i.i.d. random weights to the edges and taking the resulting \gls{mst}.
+
+We first prove that this distribution is hard to compute, using a reduction from counting linear extensions of incidence posets of graphs.
+
+\begin{restatable*}{theorem}{mstprobishard}
+Exact computation of $p_{\mst(G)}\left(T\right)$ is $\#\Pc$-hard.
+\end{restatable*}
+
+We then prove sharp bounds for the probabilities of specific trees, showing that they have essentially the worst possible probability under the distribution.
+
+
+\begin{restatable*}{theorem}{pathmstprobability}
+\label{thm:path-mst-probability}
+Let $P=P_n$ be the path on $n$ vertices in the complete graph $K_n$. Then
+\[
+\left(\frac{2-o(1)}{en}\right)^n\leq
+p_{\operatorname{MST}(K_n)}\left(P\right)
+    \leq
+    \left(\frac{2+o(1)}{en}\right)^n
+    .
+\]
+\end{restatable*}
+
+
+\begin{restatable*}{theorem}{doublespiralprob}
+    Let $D=D_n$ be the double spiral in the $N\times N$ grid graph $G_n$, where $N^2=n$. Then
+\[
+\left(\frac{1-o(1)}{4}\right)^n\leq
+p_{\operatorname{MST}(G_n)}\left(D\right)
+    \leq
+    \left(\frac{1+o(1)}{4}\right)^n
+    .
+\]
+\end{restatable*}

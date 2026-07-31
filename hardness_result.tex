@@ -169,13 +169,13 @@ We begin by formalizing the edge-addition problem that is closest to our needs.
 Given a graph $G$ and an integer $k$, we wish to add exactly $k$ non-edges so
 as to minimize the weight of a \gls{mcb} in the resulting graph.
 
-\begin{definition}[(MCB-Minimizing Edge Addition (MMEA)]
+\begin{definition}[MCB-Minimizing Edge Addition (MMEA)]
 The problem takes as input a graph $G$ and a
 non-negative integer $k$, and asks for a set $K \subseteq E^c$ of cardinality
 $k$ such that the weight of a \gls{mcb} of $G+K$ is minimized.
 \begin{enumerate}[(a)]
     \item \textbf{Instance space.} Pairs $\left(G,k\right)$, where $G$ is a graph and a budget
-    $k$ smaller than $\left|E^c\right|$.
+    $k\leq\left|E^c\right|$.
 
     \item \textbf{Solution space.}
     $
@@ -774,7 +774,7 @@ This leaves us with $wv\bar{v}$ and the implication that $w\bar{v}\in E\left(G\r
 $E_{vw}$
 }
 {
-The same constraints from the $wv$ case imply that $u\bar{v}\in E\left(G\right)$, creating the cycle $\left(,u,\bar{v},w\right)$ and contradicting the assumption that $G$ contains no $4$-cycles.
+The same constraints from the $wv$ case imply that $u\bar{v}\in E\left(G\right)$, creating the cycle $\left(v,u,\bar{v},w\right)$ and contradicting the assumption that $G$ contains no $4$-cycles.
 }
 
 

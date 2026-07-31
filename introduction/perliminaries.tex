@@ -1,83 +1,3 @@
-\chapter{Introduction}
-\label{chap:intro}
-
-\section{Overview and Motivation}
-
-Cycles record the redundant connectivity of a graph. A \gls{cb} compresses
-this cyclic structure into a linear family, while the weight of the basis
-measures how locally that structure can be represented. In bounded-degree
-graphs, this becomes a restrictive structural condition: typical graphs have
-cycles on logarithmic scales, so a basis of bounded average length can occur
-only in graphs with substantial global organization.
-
-This thesis studies that organization from three complementary perspectives.
-The first is structural and enumerative. We ask how many bounded-degree graphs
-admit a short \gls{mcb}, and whether allowing a bounded-degree extension with a
-short basis changes the picture. Tree-based bases, particularly \glspl{fcb} and
-\glspl{wcb}, relate cycle length to distances in an underlying spanning tree.
-This leads naturally to average stretch and to entropy bounds for counting
-low-stretch extensions.
-
-The second perspective is algorithmic. If short cyclic structure is absent,
-one may try to create it by adding edges. Although each added edge is local,
-its effect on the \gls{mcb} depends on the full cycle space. The corresponding
-completion problems therefore encode global combinatorial choices and lead to
-hardness results.
-
-The third perspective is probabilistic. A spanning tree can also be evaluated
-by its likelihood of appearing as the \gls{mst} under random edge weights.
-Trees that fit the ambient graph poorly tend to create long fundamental cycles
-and large stretch, suggesting an inverse relation between stretch and
-\gls{mst} probability. We investigate this relation in the complete graph and
-the grid, where paths and the double spiral provide extremal examples.
-
-Across these directions, the same principle recurs: short descriptions of the
-cycle space require compatibility between a graph and a simpler underlying
-structure. The main results below make this principle precise in counting,
-optimization, and random spanning-tree models.
-
-\section{Main Results}
-
-The thesis establishes three main results concerning the structure, computation,
-and probability of short cycle bases.
-
-First, we prove the exponential counting bound for weakly fundamental cycle
-bases that motivates the original counting problem.
-
-\begin{restatable*}{theorem}{shortwcbexponential}
-\label{thm:short-wcb-exponential}
-Fix constants $\Delta$ and $\alpha$. There are only exponentially many
-$n$-vertex graphs of maximum degree at most $\Delta$ admitting a \gls{wcb} of
-total weight at most $\alpha n$.
-\end{restatable*}
-
-Second, we show that even a restricted edge-addition problem already contains
-hard global optimization choices.
-
-\begin{restatable*}{theorem}{edgeadditionhardness}
-\label{thm:edge-addition-hardness}
-The \gls{tbc} problem is $\mathcal{APX}$-hard. Consequently,
-MCB-Minimizing Edge Addition is $\mathcal{NP}$-hard.
-\end{restatable*}
-
-Finally, we study the probability of a prescribed spanning tree under the
-\gls{mst} distribution of the complete graph. The following upper bound,
-together with the universal lower bound for every spanning tree of $K_n$,
-shows that the path is asymptotically least likely up to a subexponential
-factor.
-
-\begin{restatable*}{theorem}{pathmstprobability}
-\label{thm:path-mst-probability}
-Let $P=P_n$ be the path on $n$ vertices. Then
-\[
-p_{\operatorname{MST}(K_n)}\left(P\right)
-    \leq
-    \left(\frac{2}{en}\right)^n
-    \exp\left(O\left(\sqrt n \log n\right)\right).
-\]
-\end{restatable*}
-
-
 \section{Preliminaries}
 Throughout this thesis, we consider simple, undirected, biconnected graphs. 
 We denote by $V(G)$ and $E(G)$ the vertex and edge sets of a graph $G$, respectively. When the meaning is clear from the context, we write simply $V$ and $E$. 
@@ -116,7 +36,7 @@ The following hold:
 \begin{itemize}
 \item The dimension of the \gls{cs}, denoted by $\nu(G)$, is $\left|E\right|-\left|V\right|+\cc(G)$, where $\cc(G)$ is the number of \glspl{cc} of $G$.
 \item The cycles form a matroid with respect to linear independence.
-\item If $A$ is a set of independent cycles and $C=\sum_{C'\in A'} C'$ for some $A'\subseteq A$, then there exists $C'\in A'$ such that $A\cup {C}\setminus {C'}$ is independent.
+\item If $A$ is a set of independent cycles and $C=\sum_{C'\in A'} C'$ for some $A'\subseteq A$, then there exists $C'\in A'$ such that $A\cup \left\{C\right\}\setminus \left\{C'\right\}$ is independent.
 \end{itemize}
 \end{theorem}
 
@@ -164,10 +84,10 @@ A set $B$ is a \gls{mcb} if and only if, for every $S\in\Fb_2^N$, the set $B$ co
 The following gives a tight lower bound for the weight of a \gls{mcb} \cite{depina}.
 
 \begin{theorem}\label{boundcb}
-Let $R_1,\ldots,R_\nu$ be linearly independent vectors in $\Fb_2^N$, and let $A_1,\ldots,A_\nu$ be cycles such that $A_i$ is a shortest cycle satisfying $\left<R_i,A_i\right>=1$ under the standard $\Fb_2^N$ inner product. Then $\sum_{i=1}^\nu w(A_i)$ is a lower bound for the weight of any \gls{cb} of $G$. Moreover, there exists a choice of $R_1,\ldots,R_\nu$ for which this lower bound attains the weight of a \gls{mcb}.
+Let $R_1,\ldots,R_\nu$ be linearly independent vectors in $\Fb_2^N$, and let $A_1,\ldots,A_\nu$ be cycles such that $A_i$ is a shortest cycle satisfying $\left\langle R_i,A_i\right\rangle=1$ under the standard $\Fb_2^N$ inner product. Then $\sum_{i=1}^\nu w(A_i)$ is a lower bound for the weight of any \gls{cb} of $G$. Moreover, there exists a choice of $R_1,\ldots,R_\nu$ for which this lower bound attains the weight of a \gls{mcb}.
 \end{theorem}
 
-A simple yet powerful lower bound is obtained by taking the unit vectors of $\Fb_2^N$.
+A simple yet powerful lower bound is obtained by taking the unit vectors of $\Fb_2^N$ denoted by $E_{uv}$.
 
 \begin{proposition}
 For each $e\in N$, let $S_e$ be the vector that is $1$ on $e$ and $0$ on all other entries. Then
@@ -176,6 +96,3 @@ For each $e\in N$, let $S_e$ be the vector that is $1$ on $e$ and $0$ on all oth
 \]
 where $\scsc(e)$ is the length of the shortest cycle in $G$ containing $e$.
 \end{proposition}
-
-
-

@@ -13,7 +13,7 @@ There exists an infinite family of graphs $\left\{G_m\right\}_{m\ge 0}\subseteq 
 The proof uses graph lifts, which allow us to increase the girth while preserving bounded degree and keeping enough structure to later build a short embedding.
 
 \begin{definition}[Graph lift]
-Let $G$ be a graph, let $k\ge 1$, and for each edge $e={u,v}\in E\left(G
+Let $G$ be a graph, let $k\ge 1$, and for each edge $e=\{u,v\}\in E\left(G
 \right)$ choose a permutation $\pi_e\in S_k$. The corresponding $k$-lift $H$ is the graph with vertex set
 \[
 V\left(H
@@ -21,7 +21,7 @@ V\left(H
 \right): v\in V\left(G
 \right),\ i\in [k]},
 \]
-and, for every edge $e={u,v}\in E\left(G
+and, for every edge $e=\{u,v\}\in E\left(G
 \right)$ and every $i\in [k]$, an edge
 \[
 \left(u,i
@@ -359,7 +359,8 @@ Thus $H_m$ has a \gls{cb} of average length $4+o\left(1\right)$, and therefore i
 We have shown that $G_m\subseteq H_m$, that $\left|V\left(H_m\right)\right|\le 2\left|V\left(G_m\right)\right|$, that $\Delta\left(H_m\right)\le d+3$, and that $H_m$ has a short \gls{mcb}. Therefore $\left\{H_m\right\}$ is a short embedding of $\left\{G_m\right\}$, and so each $G_m$ admits a short embedding. This completes the proof.
 \end{proof}
 
-\section{A More General Layering Scheme}
+\section{Low Average Stretch}
+\subsection{A More General Layering Scheme}
 
 Most graphs in $\Gc_{n,d}$ are not $k$-lifts of smaller $d$-regular graphs.
 Indeed, a fixed base graph has only exponentially many lifts, whereas the
@@ -399,6 +400,23 @@ f\colon V\left(G\right)\to V\left(H\right):\\
 The \gls{mcb} construction in \thref{the:feasiblity} extends naturally to graph families in which the connections between consecutive layers have bounded average stretch, rather than arising from an exact cover. However, as we show below, most $d$-regular graphs do not admit a degree-bounded low-stretch mapping to any smaller graph.
 
 
+When the meaning is clear, we omit the $d$-bounded prefix.
+
+\subsection{A Necessary and Sufficient Condition}
+
+Low stretch to larger graphs appears to capture the condition needed when searching for host graphs. We establish an equivalence between the existence of a low-stretch mapping and a short \gls{mcb} embedding.
+
+\begin{theorem}\label{the:embedding-is-low-stretch}
+    A graph family $\Gc$ admits a short $\left(d,\alpha,\beta\right)$-embedding if and only if there exists a low-stretch mapping from any $G \in \Gc$ to a graph $H \in \Hc$, where $\Hc$ is a degree-bounded family of graphs with short cycles, characterized by constants $d'$ and $\alpha'$.
+\end{theorem}
+
+\begin{proof}
+    First, suppose $G \in \Gc$ admits a low-stretch mapping $f$ to a graph $H \in \Hc$. We construct a composite graph $G+H$ with the vertex set $V\left(G\right) \cup V\left(H\right)$ and the edge set $E\left(G\right) \cup E\left(H\right) \cup \left\{\left\{u, f\left(u\right)\right\} \;\big|\; u \in V\left(G\right) \right\}$. This construction yields a graph with a bounded maximum degree of $d + \overline{d} + d'$. The proof technique from \thref{the:feasiblity} can be adapted to this setting to obtain an \gls{mcb} for $G+H$, whose total weight is bounded by the length of the \gls{mcb} of $H$ plus an additional $O\left(\alpha n\right)$ from the mapping edges.
+    
+    Conversely, the reverse implication holds trivially by applying the identity mapping from $G$ into its short embedding $H$. Because $G$ is a subgraph of $H$, the distance satisfies $d_H\left(u,v\right) = 1$ for all $\left\{u,v\right\} \in E\left(G\right)$, which inherently satisfies the low-stretch condition.
+\end{proof}
+
+
 \section{Entropy Bounds for Low-Stretch Extensions}
 
 To count graphs that admit a low-stretch mapping to a fixed bounded-degree
@@ -407,9 +425,9 @@ For this purpose, we use an entropy-maximization counting scheme introduced
 by Barvinok \cite{BARVINOK2010252}.
 
 \begin{theorem}\label{the:ent_barnivok}
-Let $P \subseteq [0,1]^N$ be a polytope with a non-empty relative interior (i.e., it intersects with $\left(0,1\right)^N$, and let 
+Let $P \subseteq [0,1]^N$ be a polytope that intersects with $\left(0,1\right)^N$, and let 
 \[
-h\left(z\right) = \max_{x \in P} \sum_{i=1}^N h_2\left(x_i\right)
+z = \arg\max_{x \in P} \sum_{i=1}^N h\left(x_i\right)
 \]
 Then, the number of lattice points in $P$ satisfies:
 \[
@@ -420,7 +438,7 @@ Then, the number of lattice points in $P$ satisfies:
 \subsection{Fractional Relaxation}
 Let $H$ be a $d$-regular graph on $n$ vertices. We define the polytope $P_H$ as a fractional relaxation of the sparse graphs on $V\left(H\right)$ with bounded average stretch with respect to $H$:
 \[
-P_H = \left\{ x \in \mathbb{R}^{\binom{V}{2}} : \sum_{uv} x_{uv} = \beta n, \quad \sum_{uv} d_H\left(u,v\right) x_{uv} \leq \alpha n,\quad 0\leq x_{uv}\leq 1 \right\}
+P_H = \left\{ x \in \mathbb{R}^{\binom{V(H)}{2}} : \sum_{uv\in V(H)} x_{uv} = \beta n, \quad \sum_{uv\in V(H)} d_H\left(u,v\right) x_{uv} \leq \alpha n,\quad 0\leq x_{uv}\leq 1 \right\}
 \]
 
 Here the sums range over unordered pairs $uv \in \binom{V\left(H\right)}{2}$.
@@ -543,7 +561,7 @@ non-empty relative interior.
 
 Applying \thref{the:ent_barnivok} now gives
 \[
-\left|P_H\cap {0,1}^{\binom{n}{2}}\right|
+\left|P_H\cap \{0,1\}^{\binom{n}{2}}\right|
 \le
 \exp\left(O\left(\alpha n+\beta n+\left|S\right|\right)\right),
 \]
@@ -561,7 +579,7 @@ We now apply this corollary to the questions considered in this chapter.
 To apply the layering scheme, we would first need to find a $d$-regular graph $H$ on
 roughly half the number of vertices such that $G$ has low stretch with respect to $H$.
 Such a low-degree mapping naturally induces a bounded-degree graph on the same vertex
-set, which also has low stretch with respect to the base graph $H$. We will show that
+set, which also has low stretch with respect to the base graph $H$ under the identity mapping. We will show that
 this is a rare phenomenon: most bounded-degree graphs do not admit such a mapping with
 respect to any bounded-degree base graph.
 
@@ -594,6 +612,7 @@ $o\left(\left|\Gc_{n,d}\right|\right)$.
 \end{theorem}
 
 \begin{proof}
+Since graphs are counted only up to isomorphism, it suffices to consider graphs for which the identity mapping has low stretch. The entropy bound can then be readily adapted to this setting.
 By \thref{cor:counting-extensions}, for every fixed graph
 $H\in \Gc_{n,d'}$, the number of graphs in $\Gc_{n,d}$ admitting a low-stretch
 embedding into $H$ is at most $\exp\left(O\left(n\right)\right)$. Therefore, the total number of graphs in
@@ -856,7 +875,7 @@ node[midway,above,lab] {add fibers};
 node[midway,above,lab] {connect fibers};
 
 \end{tikzpicture}
-\caption{Unfolding from a quotient. Starting with $H=C_4$, a bounded number of fibers are assigned to the vertices, and adjacencies are chosen between fibers over adjacent vertices. This is the local counting step in Corollary~\ref{cor:layering-obstruction}.}
+\caption{Unfolding from a quotient. Starting with $H=C_4$, a bounded number of fibers are assigned to the vertices, and adjacencies are chosen between fibers over adjacent vertices. This is the local counting step in ~\thref{cor:layering-obstruction}.}
 \end{subfigure}
 
 
@@ -913,35 +932,15 @@ Therefore the fraction of graphs in $\Gc_{n,d}$ that can participate in the sche
     =
     n^{-\left(2d-d\right)n/4}\exp\left(O\left(n\right)\right).
 \]
-In particular, when $d'$ is fixed and $d'>0$ with $d'<2d$, this tends to zero. Thus
-almost every graph in $\Gc_{n,d}$ is excluded from the layering scheme.
+which tends to zero, showing that almost every graph in $\Gc_{n,d}$ is excluded from the layering scheme.
 \end{proof}
 
 
 
 
 
-\subsection{A Necessary and Sufficient Condition}
 
-We establish an equivalence between the existence of a low-stretch mapping and a short \gls{mcb} embedding.
 
-\begin{theorem}\label{the:embedding-is-low-stretch}
-    A graph family $\Gc$ admits a short $\left(d,\alpha,\beta\right)$-embedding if and only if there exists a low-stretch mapping from any $G \in \Gc$ to a graph $H \in \Hc$, where $\Hc$ is a degree-bounded family of graphs with short cycles, characterized by constants $d'$ and $\alpha'$.
-\end{theorem}
-
-\begin{proof}
-    First, suppose $G \in \Gc$ admits a low-stretch mapping $f$ to a graph $H \in \Hc$. We construct a composite graph $G+H$ with the vertex set $V\left(G\right) \cup V\left(H\right)$ and the edge set $E\left(G\right) \cup E\left(H\right) \cup \left\{\left\{u, f\left(u\right)\right\} \;\big|\; u \in V\left(G\right) \right\}$. This construction yields a graph with a bounded maximum degree of $d + \overline{d} + d'$. The proof technique from \thref{the:feasiblity} can be adapted to this setting to obtain an \gls{mcb} for $G+H$, whose total weight is bounded by the length of the \gls{mcb} of $H$ plus an additional $O\left(\alpha n\right)$ from the mapping edges.
-    
-    Conversely, the reverse implication holds trivially by applying the identity mapping from $G$ into its short embedding $H$. Because $G$ is a subgraph of $H$, the distance satisfies $d_H\left(u,v\right) = 1$ for all $\left\{u,v\right\} \in E\left(G\right)$, which inherently satisfies the low-stretch condition.
-\end{proof}
-
-\begin{corollary}
-    If there are exactly $e^{O\left(n\right)}$ $d$-regular graphs on $n$ vertices that possess a short \gls{mcb} for any given constant, then there are at most $e^{O\left(n\right)}$ $d$-regular graphs on $n$ vertices that admit a short \gls{mcb} embedding.
-\end{corollary} 
-
-\begin{proof}
-    By combining \thref{the:embedding-is-low-stretch} and \thref{cor:counting-extensions}, we establish that for any given degree-bounded graph, there are at most exponentially many sparse graphs that admit a low-stretch mapping to it. Under our assumption, the target family of graphs with short \glspl{mcb} is at most exponentially large. Therefore, the total number of graphs that can be associated via such embeddings is bounded by a product of exponentials, which strictly remains $e^{O\left(n\right)}$.
-\end{proof}
 
 
 \subsection{Exponential Bound on the Number of Graphs with a Short WCB}
@@ -958,7 +957,7 @@ exponential factor.
 
 It therefore remains to prove that, for every fixed certifying tree, there are only
 exponentially many bounded-degree graphs admitting a \gls{cb} of the required type.
-This is precisely the content of Corollary~\thref{cor:counting-extensions}. Combining
+This is precisely the content of \thref{cor:counting-extensions}. Combining
 the exponential number of possible certifying trees with the exponential number of
 extensions over each tree gives the desired exponential bound.
 
@@ -973,7 +972,7 @@ Let $G$ be an $n$-vertex bounded-degree graph admitting a short \gls{fcb}. Such 
 is certified by a \gls{sp} $T$ of $G$. Since $G$ has bounded degree, so does $T$.
 
 There are only exponentially many possible bounded-degree trees $T$ on $n$ vertices.
-For each fixed such tree, Corollary~\thref{cor:counting-extensions} implies that $T$
+For each fixed such tree, ~\thref{cor:counting-extensions} implies that $T$
 can certify only exponentially many bounded-degree graphs admitting a \gls{cb} of the
 required type. Therefore, the total number of bounded-degree graphs admitting a short
 \gls{fcb} is bounded by
@@ -1015,11 +1014,7 @@ $\left\{C_e:e\in N\right\}$ so that, for every $e\in S_i$ with $i\geq 1$,
 \end{lemma}
 
 \begin{proof}
-Let $B=\left\{C_1,\ldots,C_m\right\}$, where
-\[
-    m=\left|E\left(G\right)\right|-\left|V\left(G\right)\right|+1
-\]
-is the dimension of the \gls{cs} of $G$. Since $B$ is a \gls{wcb}, we may order its
+Let $B=\left\{C_1,\ldots,C_m\right\}$, where $m:=\nu (G)$. Since $B$ is a \gls{wcb}, we may order its
 cycles and choose edges $e_1,\ldots,e_m$ such that
 \[
     e_r\in C_r
@@ -1027,10 +1022,9 @@ cycles and choose edges $e_1,\ldots,e_m$ such that
     e_r\notin C_s \quad \text{for all } s<r .
 \]
 We call $e_r$ the pivot edge of $C_r$, and set
-\[
+$
     N=\left\{e_1,\ldots,e_m\right\}
-\]
-And $T=E\left(G\right)\setminus N$ is a \gls{sp} of $G$.
+$ and $T=E\left(G\right)\setminus N$, which is a \gls{sp} of $G$.
 
 
 
@@ -1092,7 +1086,7 @@ in the graph induced by the previous layers. This proves the lemma.
 
 We can now count the number of extensions of a fixed bounded-degree tree $T$ that admit
 a short \gls{wcb} certified by $T$. Let the decomposition of
-Lemma~\thref{lem:wcb_decomposition} be
+~\thref{lem:wcb_decomposition} be
 \[
     \left(T,\left\{S_0,S_1,\ldots,S_k\right\}\right),
 \]
@@ -1140,12 +1134,12 @@ been exposed, and write
     \left(V\left(T\right), S_0\cup S_1\cup\cdots\cup S_{i-1}\right).
 \]
 The next layer $S_i$ consists of $\beta_i$ new edges. By
-Lemma~\thref{lem:wcb_decomposition}, each edge $e\in S_i$ is certified by a cycle
+~\thref{lem:wcb_decomposition}, each edge $e\in S_i$ is certified by a cycle
 consisting of $e$ together with a shortest path between its endpoints in $G_{i-1}$.
 Moreover, this path must use an edge of $S_{i-1}$. Thus the total relevant
 $S_{i-1}$-distance of the edges added in layer $i$ is bounded by $\alpha_i$.
 
-Applying Corollary~\thref{cor:counting-extensions}, in its $S$-distance form, the number
+Applying ~\thref{cor:counting-extensions}, in its $S$-distance form, the number
 of possible choices for the layer $S_i$ is at most
 \[
     \exp\left(O\left(\alpha_i+\beta_i+\left|S_{i-1}\right|\right)\right)
@@ -1204,7 +1198,7 @@ Does there exist a bounded-degree graph sequence $\left\{G_n\right\}_{n\in\mathb
 \[
     \frac{\wcb\left(G_n\right)}{\mcb\left(G_n\right)}
     \xrightarrow[n\to\infty]{}
-    \omega\left(\right)?
+   \infty?
 \]
 \end{openproblem}
 
