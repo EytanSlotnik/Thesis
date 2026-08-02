@@ -14,14 +14,15 @@ Unless stated otherwise, graph counts are taken up to isomorphism.
     A cycle of $G$ is a subgraph of $G$ in which every vertex has even degree.
 \end{definition}
 
-This notion of a cycle is a bit more general than the usual definition of a cycle as a $\deg 2$ subgraph which has only one \gls{cc}
-(or one non-isolated vertex \gls{cc}). These will be called circuits, but the distinction will rarely need to be addressed.
+This notion is slightly more general than the usual definition of a cycle as a
+connected, $2$-regular subgraph. We call the latter a circuit, but the distinction
+will rarely matter.
 
 
 The symmetric difference of two cycles $C_1 \oplus C_2$, or equivalently the $\Fb_2$ addition of their incidence vectors, preserves the even-degree property. This gives rise to a vector space associated with each graph \cite{CBsurvey}.
 
 
-\begin{definition}[Cycle Space of a graph]
+\begin{definition}[Cycle Space of a Graph]
 The set $\Cc(G)$ of all cycles of $G$ is a vector space over $\Fb_2$ under symmetric difference, with the empty cycle serving as the zero vector.
 Equivalently, $\Cc(G)=\ker A_G$, where $A_G$ is the incidence matrix of $G$ over $\Fb_2$.
 
@@ -74,7 +75,7 @@ Every \gls{fcb} is a \gls{wcb}, and every \gls{wcb} is a \gls{cb}, but the conve
 
 \subsection{Minimum Cycle Basis}
 
-A graph equipped with edge weights $w:E\to \Rb_+$ induces a weight on its cycles, given by $w(C)=\sum_{e\in C}w(e)$, and thus also on its \glspl{cb}, given by $w(B)=\sum_{C\in B}w(C)$. A \gls{mcb} is a \gls{cb} of minimum weight.
+A graph equipped with edge weights $w:E\to \Rb_+$ induces a weight on its cycles, given by $w(C)=\sum_{e\in C}w(e)$. The weight of a \gls{cb} is $w(B)=\sum_{C\in B}w(C)$. A \gls{mcb} is a \gls{cb} of minimum weight.
 
 Over some restricted classes of \glspl{cb}, such as \glspl{fcb} and \glspl{wcb}, the problem of finding a minimum \gls{cb} is known to be $\mathcal{APX}$-hard. In contrast, for general \glspl{cb} it is solvable in polynomial time \cite{CBsurvey}. We will use the following equivalent formulation of the De Pina criterion for \glspl{mcb}, which is more convenient for our purposes \cite{depina}.
 

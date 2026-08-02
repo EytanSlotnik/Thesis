@@ -19,7 +19,7 @@ We begin with the formal definition of an optimization problem.
 \end{definition}
 
 
-We say that a problem is $\mathcal{APX}$-hard if there exists a constant $\delta>1$ such that the existence of a polynomial-time $\delta$-approximation algorithm for the problem implies $\mathcal{P}=\mathcal{NP}$.
+We say that an optimization problem $B$ is $\mathcal{APX}$-hard if every problem in $\mathcal{APX}$ admits an approximation-preserving reduction to $B$. An exact polynomial-time algorithm for $B$ would imply $\mathcal{P}=\mathcal{NP}$. In fact, $\mathcal{APX}$-hardness rules out more: unless $\mathcal{P}=\mathcal{NP}$, there exists a constant $\delta>1$ for which $B$ admits no polynomial-time $\delta$-approximation algorithm, and hence no polynomial-time approximation scheme.
 
 
 An $\mathcal{L}$-reduction transfers approximation hardness from one minimization problem to another.
@@ -51,10 +51,10 @@ An $\mathcal{L}$-reduction transfers approximation hardness from one minimizatio
     then the reduction is called \emph{strict}.
 \end{definition}
 
-The following standard consequence explains why this type of reduction is useful\cite{CBsurvey}.
+The following standard consequence explains why this type of reduction is useful \cite{CBsurvey}.
 
 \begin{theorem}
-    Let $A$ be an $\mathcal{APX}$-hard problem. If there is an $\Lc$-reduction from $A$ to $B$, denoted $A \leq_\Lc B$, then $B$ is also hard to approximate.
+    Let $A$ be an $\mathcal{APX}$-hard problem. If there is an $\Lc$-reduction from $A$ to $B$, denoted $A \leq_\Lc B$, then $B$ is also $\mathcal{APX}$-hard.
 \end{theorem}
 
 
@@ -174,8 +174,8 @@ The problem takes as input a graph $G$ and a
 non-negative integer $k$, and asks for a set $K \subseteq E^c$ of cardinality
 $k$ such that the weight of a \gls{mcb} of $G+K$ is minimized.
 \begin{enumerate}[(a)]
-    \item \textbf{Instance space.} Pairs $\left(G,k\right)$, where $G$ is a graph and a budget
-    $k\leq\left|E^c\right|$.
+    \item \textbf{Instance space.} Pairs $\left(G,k\right)$, where $G$ is a graph and
+    $k\leq\left|E^c\right|$ is the edge budget.
 
     \item \textbf{Solution space.}
     $
@@ -227,14 +227,14 @@ Assume that there exists a polynomial-time exact algorithm $A$ for MMEA. We
 construct a polynomial-time exact algorithm for \gls{tbc}.
 
 Let $G$ be an instance of \gls{tbc}. For each $k=0,\dots,\left|E^c\right|$, run $A$ on $\left(G,k\right)$
-to obtain an optimal set $K_k \subseteq E^c$ with $\left|K_k\right|=k$. Compute a \gls{mcb} of $G+K_k$ and check whether it is a \gls{tb}$;$ if so, return $K_k$.
+to obtain an optimal set $K_k \subseteq E^c$ with $\left|K_k\right|=k$. Compute a \gls{mcb} of $G+K_k$ and check whether it is a \gls{tb}; if so, return $K_k$.
 
 Since the values of $k$ are considered in increasing order, the first set
 returned is one of minimum cardinality among all sets whose addition makes $G$
-admit a \gls{tb}. Hence it is an optimal solution to \gls{tbc}. The running time is
+admit a \gls{tb}. It is an optimal solution to \gls{tbc}. The running time is
 polynomial, since there are $O\left(\left|E^c\right|\right)=O\left(n^2\right)$ iterations, and each iteration
 consists of one call to $A$ and one polynomial-time minimum-cycle-basis
-computation.
+computation\cite{CBsurvey}.
 \end{proof}
 
 The next proposition will be useful for proving that a graph does not have a \gls{tb}. It is a direct implication of \thref{the:mcb_opt_cri}.
@@ -248,7 +248,7 @@ A graph $G$ has a \gls{tb} if and only if every nonzero $S\in \Fb_2^N$ is non-or
 \section{The Reduction}
 \subsection{Mapping instances}
 
-\thref{prop:tb_certificate} says that every nonzero vector must be non-orthogonal to some triangle. We construct a graph $f\left(G\right)$ in which every edge $uv\in E\left(G\right)$ corresponds to a 4-cycle $C_{uv}\subseteq f\left(G\right)$, which is the shortest cycle non-orthogonal to $E_{uv}$, and to several related vectors. Thus, any solution must add edges that complete triangles non-orthogonal to these vectors. The construction of $C_{uv}$ yields a natural solution, later shown to be optimal, from a \gls{vc} of $G$.
+\thref{prop:tb_certificate} says that every nonzero vector must be non-orthogonal to some triangle. We construct a graph $f\left(G\right)$ in which every edge $uv\in E\left(G\right)$ corresponds to a 4-cycle $C_{uv}\subseteq f\left(G\right)$, which is the shortest cycle non-orthogonal to $E_{uv}$, and to several related vectors. This forces any solution to add edges that complete triangles non-orthogonal to these vectors. The construction of $C_{uv}$ yields a natural solution, later shown to be optimal, from a \gls{vc} of $G$.
 
 \begin{algorithm}[h]
     \caption{$f$: mapping \gls{mvc} instances to \gls{tbc} instances}
@@ -256,7 +256,7 @@ A graph $G$ has a \gls{tb} if and only if every nonzero $S\in \Fb_2^N$ is non-or
         \Statex \textbf{Input:} a graph $G=\left(V,E\right)$
         \State Initialize $f\left(G\right)$ with vertex set $V \cup \left\{v' : v \in V\right\}$
         \State Add $\left\{u'v',u'v,uv'\right\}$ for every edge $uv \in E$
-        \State Compute a \gls{fcb} $B$ of the current graph
+        \State Compute a \gls{cb} $B$ of $f(G)$ where every cycle has at most 1 vertex of $V(G)$
         \For{$C \in B$}
             \State Add a vertex $r_C$
             \State Add the edge $r_Cx$ for every vertex $x \in C$
@@ -266,7 +266,10 @@ A graph $G$ has a \gls{tb} if and only if every nonzero $S\in \Fb_2^N$ is non-or
     \end{algorithmic}
 \end{algorithm}
 
-Since a \gls{fcb} can be constructed in polynomial time, the mapping $f$ is
+The only nontrivial part of the mapping procedure is constructuing B. This can be done by finding a \gls{sp} of $f(G)$ restricted to $V'$, adding arbitarly edges from the $V'$ layeer to the $V$ laywer, making all of $V(G)$ leaves in the tree. A \gls{fcb} based on this tree has at most one $V(G
+)$ vertex since all non tree edges in that stage have at least one endpoint in $V'$, so the path in the tree trverses the $V'$ layer using the inital tree until it reches the unique neibor of the $V(G)$ vertex in the tree. 
+
+Since the \gls{fcb} can be constructed in polynomial time, the mapping $f$ is
 computable in polynomial time. We now record a basic structural property of the
 construction.
 
@@ -278,8 +281,8 @@ triangle-free, then $H$ is triangle-free.
 \begin{proof}
 Define a projection $\pi:V\left(H\right)\to V\left(G\right)$ by $\pi\left(v\right)=v$ and $\pi\left(v'\right)=v$. By
 construction, whenever $xy \in E\left(H\right)$, the edge $\pi\left(x\right)\pi\left(y\right)$ belongs to
-$E\left(G\right)$. Hence any triangle in $H$ would project to a triangle in $G$.
-Since $G$ is triangle-free, no such triangle exists, and therefore $H$ is
+$E\left(G\right)$. Any triangle in $H$ would project to a triangle in $G$.
+Since $G$ is triangle-free, no such triangle exists. The graph $H$ is also
 triangle-free.
 \end{proof}
 
@@ -368,7 +371,7 @@ The set of all $C_{uv}$ can be extended using triangles to an \gls{mcb} of $f\le
 Let $f_0\left(G\right)$ be the graph obtained before adding the wheels, let $f_1\left(G\right)$ be the graph obtained after adding the wheels over the cycles of the \gls{fcb} $B$, and let $f_2\left(G\right)=f\left(G\right)$ be the graph obtained after adding the original edges of $G$.
 
 
-We first show that $f_1\left(G\right)$ has a triangular basis. Since $B$ is an \gls{fcb} of $f_0\left(G\right)$, it is also a \gls{wcb}. Hence we may order its cycles as $C_1,\ldots,C_{\left|B\right|}$ so that each $C_i$ contains an edge $e_i$ that does not appear in $C_1,\ldots,C_{i-1}$.
+We first show that $f_1\left(G\right)$ has a triangular basis. Since $B$ is an \gls{fcb} of $f_0\left(G\right)$, it is also a \gls{wcb}. We may order its cycles as $C_1,\ldots,C_{\left|B\right|}$ so that each $C_i$ contains an edge $e_i$ that does not appear in $C_1,\ldots,C_{i-1}$.
 
 Write $C_i=\left(v_1,\ldots,v_{\left|C_i\right|}\right)$ with $e_i=v_1v_{\left|C_i\right|}$. In the wheel over $C_i$, consider the triangles
 \[
@@ -376,7 +379,7 @@ Write $C_i=\left(v_1,\ldots,v_{\left|C_i\right|}\right)$ with $e_i=v_1v_{\left|C
     v_{\left|C_i\right|-1}v_{\left|C_i\right|}r_{C_i},
     v_1v_{\left|C_i\right|}r_{C_i}.
 \]
-The first $\left|C_i\right|-1$ triangles introduce new spokes incident to $r_{C_i}$, while the last triangle introduces the edge $e_i$, which is absent from all earlier cycles and their associated triangles. Thus, over all $C_i\in B$, these triangles are linearly independent.
+The first $\left|C_i\right|-1$ triangles introduce new spokes incident to $r_{C_i}$, while the last triangle introduces the edge $e_i$, which is absent from all earlier cycles and their associated triangles. Taken over all $C_i\in B$, these triangles are linearly independent.
 
 Their number is
 \[
@@ -389,18 +392,19 @@ Their number is
     &= \nu\left(f_1\left(G\right)\right).
 \end{aligned}
 \]
-Hence they form a \gls{tb} of $f_1\left(G\right)$, and therefore an \gls{mcb} of $f_1\left(G\right)$.
+They form a \gls{tb} of $f_1\left(G\right)$, which is also an \gls{mcb} of $f_1\left(G\right)$.
 
-Now pass from $f_1\left(G\right)$ to $f_2\left(G\right)$. For every $uv\in E\left(G\right)$, the cycle $C_{uv}$ contains the newly added edge $uv$, and no other such cycle contains it. Therefore the triangular basis of $f_1\left(G\right)$ together with the cycles $\left\{C_{uv}:uv\in E\left(G\right)\right\}$ forms a \gls{cb} of $f\left(G\right)$.
+Now pass from $f_1\left(G\right)$ to $f_2\left(G\right)$. For every $uv\in E\left(G\right)$, the cycle $C_{uv}$ contains the newly added edge $uv$, and no other such cycle contains it. The triangular basis of $f_1\left(G\right)$ together with the cycles $\left\{C_{uv}:uv\in E\left(G\right)\right\}$ forms a \gls{cb} of $f\left(G\right)$.
 
-It remains to verify minimality. By \thref{boundcb}, using the vectors ${E_{uv}:uv\in E\left(G\right)}$ together with any extension to a full independent family gives the lower bound
+It remains to verify minimality. By \thref{boundcb}, using the vectors
+$\left\{E_{uv}:uv\in E\left(G\right)\right\}$ together with any extension to a full independent family gives the lower bound
 \[
 4\left|E\left(G\right)\right|+3\nu\left(f_1\left(G\right)\right).
 \]
 
-For each $uv\in E\left(G\right)$, the cycle $C_{uv}$ is non-orthogonal to $E_{uv}$ and has length $4$. We claim that no triangle is non-orthogonal to $E_{uv}$. Such a triangle would have to contain the edge $uv$. Since the only new edge incident to $u$ or $v$ when passing from $f_1\left(G\right)$ to $f\left(G\right)$ is the edge $uv$ itself, the third vertex of such a triangle would have to be a common neighbor of $u$ and $v$ already in $f_0\left(G\right)$. By the construction of $f_0\left(G\right)$, every common neighbor of $u$ and $v$ projects to a common neighbor of $u$ and $v$ in $G$. Thus a triangle containing $uv$ in $f\left(G\right)$ would imply a triangle in $G$, contradicting the assumptions on the input graph. Hence $C_{uv}$ is a shortest cycle non-orthogonal to $E_{uv}$.
+For each $uv\in E\left(G\right)$, the cycle $C_{uv}$ is non-orthogonal to $E_{uv}$ and has length $4$. We claim that no triangle is non-orthogonal to $E_{uv}$. Such a triangle would have to contain the edge $uv$. Since the only new edge incident to $u$ or $v$ when passing from $f_1\left(G\right)$ to $f\left(G\right)$ is the edge $uv$ itself, the third vertex of such a triangle would have to be a common neighbor of $u$ and $v$ already in $f_0\left(G\right)$. By the construction of $f_0\left(G\right)$, every common neighbor of $u$ and $v$ projects to a common neighbor of $u$ and $v$ in $G$. A triangle containing $uv$ in $f\left(G\right)$ would then imply a triangle in $G$, contradicting the assumptions on the input graph. This proves that $C_{uv}$ is a shortest cycle non-orthogonal to $E_{uv}$.
 
-All remaining vectors in the independent family have shortest non-orthogonal cycles of length at least $3$. Therefore the above lower bound holds. The \gls{cb} constructed above attains it, since it consists of $\left|E\left(G\right)\right|$ cycles of length $4$ and $\nu\left(f_1\left(G\right)\right)$ triangles. Hence it is an \gls{mcb} of $f\left(G\right)$.
+All remaining vectors in the independent family have shortest non-orthogonal cycles of length at least $3$, so the above lower bound holds. The \gls{cb} constructed above attains it, since it consists of $\left|E\left(G\right)\right|$ cycles of length $4$ and $\nu\left(f_1\left(G\right)\right)$ triangles. It is an \gls{mcb} of $f\left(G\right)$.
 \end{proof}
 
 
@@ -440,17 +444,17 @@ $C$ one of the triangles of $\mathcal T$ containing $uu'$ removes the edge
 $uu'$ and does not introduce any new edge of $K$. Repeating this operation for
 all edges of $C\cap K$, we obtain a cycle $C'$ contained in $f\left(G\right)$. Since $B$
 spans the \gls{cs} of $f\left(G\right)$ and every cycle of $B$ is spanned by
-$\mathcal T$, it follows that $C'$ is spanned by $\mathcal T$, and hence so is
+$\mathcal T$, it follows that $C'$ is spanned by $\mathcal T$, as is
 $C$.
 
-Thus $\mathcal T$ is a spanning set of triangles in the \gls{cs} of
-$f\left(G\right)+K$. Therefore, some subset of $\mathcal T$ forms a \gls{cb} of
-$f\left(G\right)+K$, and this basis consists entirely of triangles. Hence $f\left(G\right)+K$ admits
+This makes $\mathcal T$ a spanning set of triangles in the \gls{cs} of
+$f\left(G\right)+K$. Some subset of $\mathcal T$ forms a \gls{cb} of
+$f\left(G\right)+K$, and this basis consists entirely of triangles, so $f\left(G\right)+K$ admits
 a \gls{tb}, so $K$ is a feasible solution.
 \end{proof}
 
 \begin{corollary}
-    $\opt\left(f\left(G\right)\right)\leq \opt\left(G\right)$ allowing us to set $\alpha=1$.
+    $\opt\left(f\left(G\right)\right)\leq \opt\left(G\right)$, allowing us to set $\alpha=1$.
 \end{corollary}
 
 
@@ -470,9 +474,9 @@ some triangle. Such a triangle must contain the edge $uv$. Since no edge of
 $K$ is incident to $u$ or $v$, the other two edges of this triangle are already
 edges of $f\left(G\right)$.
 
-Thus $u$ and $v$ have a common neighbor using only non-$K$ edges. By the
+The vertices $u$ and $v$ have a common neighbor using only non-$K$ edges. By the
 construction of $f\left(G\right)$, any such triangle containing the original edge $uv$
-would imply a triangle in $G$. Therefore every edge of $G$ is covered by $C_K$, so
+would imply a triangle in $G$. This contradiction shows that every edge of $G$ is covered by $C_K$, so
 $C_K$ is a \gls{vc}.
 \end{proof}
 
@@ -496,9 +500,9 @@ uvw \qquad\text{and}\qquad uvw'.
 \]
 Set
 \[
-H=f\left(G\right)+K-{uv},
+H=f\left(G\right)+K-\left\{uv\right\},
 \qquad
-K'=\left(K\setminus{uv}\right)\cup{ww'}.
+K'=\left(K\setminus\left\{uv\right\}\right)\cup\left\{ww'\right\}.
 \]
 
 Let $B$ be a \gls{tb} of $f\left(G\right)+K$. If $B$ contains exactly one of the two
@@ -508,25 +512,25 @@ $f\left(G\right)+K'$.
 
 If $B$ contains both triangles, let
 \[
-B_0=B\setminus{uvw,uvw'}.
+B_0=B\setminus\left\{uvw,uvw'\right\}.
 \]
 Then
 \[
 uvw\oplus uvw'=\left(u,w,v,w'\right)=C,
 \]
-so $B_0\cup{C}$ is a \gls{cb} of $H$. In $H+ww'$, the cycle $C$ is the sum
-of the two triangles $uww'$ and $vww'$. Hence
+so $B_0\cup\left\{C\right\}$ is a \gls{cb} of $H$. In $H+ww'$, the cycle $C$ is the sum
+of the two triangles $uww'$ and $vww'$, so
 \[
-B_0\cup{uww',vww'}
+B_0\cup\left\{uww',vww'\right\}
 \]
 is a \gls{tb} of $f\left(G\right)+K'$.
 
-Thus $K'$ is feasible and satisfies $\left|K'\right|=\left|K\right|$.
+The set $K'$ is feasible and satisfies $\left|K'\right|=\left|K\right|$.
 \end{proof}
 
 
 
-The previous lemmas show that leaves in $K$-\glspl{cc} are locally redundant and therefore appear to be good candidates for removal. However, we cannot simply remove all such candidates without care: if both endpoints of a $G$-edge are leaves in tree components of $K$ contained in the $G$-layer of $f\left(G\right)$, then that $G$-edge could become uncovered. The next three lemmas prepare for the removal step by analyzing how such leaves interact with their $G$-neighborhoods and how to identify a set of leaves that can be removed simultaneously without uncovering any edge of $G$.
+The previous lemmas show that leaves in $K$-\glspl{cc} are locally redundant and appear to be good candidates for removal. However, we cannot simply remove all such candidates without care: if both endpoints of a $G$-edge are leaves in tree components of $K$ contained in the $G$-layer of $f\left(G\right)$, then that $G$-edge could become uncovered. The next three lemmas prepare for the removal step by analyzing how such leaves interact with their $G$-neighborhoods and how to identify a set of leaves that can be removed simultaneously without uncovering any edge of $G$.
 
 
 
@@ -598,7 +602,7 @@ $E_{vw}$
 }
 {
 Any triangle containing $vw$ must also contain $uv$, since $uv$ is the only edge of
-$K$ incident to $v$ or $w$. Hence the only possible triangle is $uvw$, and therefore
+$K$ incident to $v$ or $w$. The only possible triangle is $uvw$, forcing
 $uw\in E\left(G\right)$.
 }
 
@@ -644,10 +648,10 @@ be of the form $uwz$, where $z\neq v$, $wz\in E\left(G\right)$, and $uz\in K$.
 $E_{vw}+E_{uw}+E_{wz}$
 }
 {
-This vector is orthogonal to both triangles $uvw$ and $uwz$. Hence any
+This vector is orthogonal to both triangles $uvw$ and $uwz$. Any
 triangle containing $w$ that is non-orthogonal to the vector must use a
 further edge $wx\in f\left(G\right)$, together with a $K$-edge incident to either
-$u$ or $z$, namely $ux$ or $zx$. Consequently, either $w$ has an
+$u$ or $z$, namely $ux$ or $zx$. At least one of the following holds: $w$ has an
 additional neighbor in $G$ (as illustrated in the figure), or one of
 $u$ and $z$ has a neighbor in $K$ outside the $G$-layer.
 }
@@ -655,7 +659,7 @@ $u$ and $z$ has a neighbor in $K$ outside the $G$-layer.
 \end{xltabular}
 
 
-We have reached a contradiction. Therefore no such vertex $w$ exists, and hence
+We have reached a contradiction. No such vertex $w$ exists, so
 \[
 N_G\left(v\right)\subseteq g\left(K\right).
 \]
@@ -746,9 +750,9 @@ $u$ and $w$ are the two $G$-neighbors of $v$. Each is a leaf of a \gls{cc} of $K
 $E_{vw}$
 }
 {
-$\bar{v}=\bar{w}$ would imply that $v,w$ are in the same $K$ \gls{cc}, so any triangle using $vw$ must use exactly one $K$-edge, specifically $v\bar{v}$ or $w\bar{w}$. 
+$\bar{v}\neq\bar{w}$ because equality would place $v$ and $w$ in the same $K$-\gls{cc}. Any triangle using $vw$ must use exactly one $K$-edge, specifically $v\bar{v}$ or $w\bar{w}$.
 
-The existence of $vw\bar{w}$ would mean $v\bar{w}\in E\left(G\right)$ and $u=\bar{w}$. This means $u,w$ are both leaves and neighbors in $A$, meaning $A=\left\{uw\right\}$ and is a \gls{cc} consisting of one edge contained in the $G$ layer, which is a contradiction.
+The existence of $vw\bar{w}$ would mean $v\bar{w}\in E\left(G\right)$ and $u=\bar{w}$. Since $u$ and $w$ are both leaves, this would make $\left\{uw\right\}$ a single-edge $K$-\gls{cc} contained in the $G$-layer, which is a contradiction.
 This leaves us with $wv\bar{v}$ and the implication that $w\bar{v}\in E\left(G\right)$.
 }
 
@@ -771,7 +775,7 @@ This leaves us with $wv\bar{v}$ and the implication that $w\bar{v}\in E\left(G\r
   \draw[red] (u) to ["new" font=\scriptsize, sloped, above] (v^);
 }
 {
-$E_{vw}$
+$E_{uv}$
 }
 {
 The same constraints from the $wv$ case imply that $u\bar{v}\in E\left(G\right)$, creating the cycle $\left(v,u,\bar{v},w\right)$ and contradicting the assumption that $G$ contains no $4$-cycles.
@@ -871,9 +875,9 @@ neighbors of $u$ and $w$ in $K$, respectively.
 $E_{uv},E_{wv}$
 }
 {
-The triangle $uvw$ is impossible, since it would imply that $\left\{uw\right\}$ is a single-edge \gls{cc} contained in the $G$-layer. Thus we need two distinct triangles to satisfy the constraints associated with the two vectors. Each such triangle must use exactly one $K$-edge; otherwise, $v$ would lie in the same $K$-\gls{cc} as $u$ or $w$.
+The triangle $uvw$ is impossible, since it would imply that $\left\{uw\right\}$ is a single-edge \gls{cc} contained in the $G$-layer. The constraints associated with the two vectors must be witnessed by two distinct triangles. Each such triangle must use exactly one $K$-edge; otherwise, $v$ would lie in the same $K$-\gls{cc} as $u$ or $w$.
 
-The vertex $\bar v$ cannot be a $G$-neighbor of both $u$ and $w$, since that would create a $4$-cycle in $G$. If $\bar u = \bar w = z$, then the proof is complete. Therefore, without loss of generality, we may assume that $\bar u = z$ and that $w\bar v\in E\left(G\right)$.
+The vertex $\bar v$ cannot be a $G$-neighbor of both $u$ and $w$, since that would create a $4$-cycle in $G$. If $\bar u = \bar w = z$, then the proof is complete. Without loss of generality, assume that $\bar u = z$ and that $w\bar v\in E\left(G\right)$.
 }
 
 \ImplicationRow
@@ -900,7 +904,7 @@ The vertex $\bar v$ cannot be a $G$-neighbor of both $u$ and $w$, since that wou
 $E_{uv}+E_{zv}$
 }
 {
-The triangle must contain $v\bar v$, since $uvz$ is orthogonal to $E_{uv}+E_{zv}$. Because $G$ is $C_4$-free, we have $u\bar v\notin E\left(G\right)$; otherwise, the cycle $\left(u,v,w,\bar v\right)$ would be a $4$-cycle. Hence any triangle using $zv$ must use one of $v$'s neighbors in $K$ or in $G$. Since $z$ lies in $u$'s $K$-\gls{cc}, which is contained in the $G$-layer, we are left with either $vz\bar v$, which would connect $u$ and $v$ in $K$ and contradict the setup, or $vzw$, which connects $u,v,w$ as claimed in the theorem.
+The triangle must contain $v\bar v$, since $uvz$ is orthogonal to $E_{uv}+E_{zv}$. Because $G$ is $C_4$-free, we have $u\bar v\notin E\left(G\right)$; otherwise, the cycle $\left(u,v,w,\bar v\right)$ would be a $4$-cycle. Any triangle using $zv$ must use one of $v$'s neighbors in $K$ or in $G$. Since $z$ lies in $u$'s $K$-\gls{cc}, which is contained in the $G$-layer, we are left with either $vz\bar v$, which would connect $u$ and $v$ in $K$ and contradict the setup, or $vzw$, which connects $u,v,w$ as claimed in the theorem.
 }
 
 
@@ -959,26 +963,26 @@ Now we are ready to present the mapping procedure $g$:
 \begin{proof}
     Following the stages of the algorithm, we prove both the feasibility of each step and the correctness of the resulting set $g\left(K\right)$.
     \begin{itemize}
-        \item Replacing the size 2 $K$-\glspl{cc} can be repeatedly justified by \thref{lemma:removeSize2CC} to maintain $K$ as a valid solution for $f\left(G\right)$.
+        \item Replacing the two-vertex $K$-\glspl{cc} can be repeatedly justified by \thref{lemma:removeSize2CC} to maintain $K$ as a valid solution for $f\left(G\right)$.
         \item \thref{lemma:g(K)IsVC} establishes that the initial $g\left(K\right)$ is a \gls{vc} of $G$.
-        \item In every iteration of the first loop, the chosen vertex $v$ has degree $2$ in $G$: by \thref{lem:deg2-leaf-neighbors}, a degree-$2$ vertex cannot have more than one $G$-neighbor in $L$ lying in a different $K$-\gls{cc}. Since $u$ and $w$ are leaves, \thref{lem:leaf-neighborhood-in-gK} allows us to remove them from $g\left(K\right)$ while preserving the vertex-cover property, provided that we do not also remove their remaining neighbors. Moreover, \thref{lem:deg2-leaf-neighbors} and \thref{lem:deg3-leaf-neighbors} ensure that the unique $G$-neighbor of $u$ or $w$ other than $v$ is either not in $L$ or lies in the same $K$-\gls{cc}; removing the relevant components from $\Ac$ therefore also removes the corresponding candidates.
+        \item In every iteration of the first loop, the chosen vertex $v$ has degree $2$ in $G$: by \thref{lem:deg2-leaf-neighbors}, a degree-$2$ vertex cannot have more than one $G$-neighbor in $L$ lying in a different $K$-\gls{cc}. Since $u$ and $w$ are leaves, \thref{lem:leaf-neighborhood-in-gK} allows us to remove them from $g\left(K\right)$ while preserving the vertex-cover property, provided that we do not also remove their remaining neighbors. Moreover, \thref{lem:deg2-leaf-neighbors} and \thref{lem:deg3-leaf-neighbors} ensure that the unique $G$-neighbor of $u$ or $w$ other than $v$ is either not in $L$ or lies in the same $K$-\gls{cc}; removing the relevant components from $\Ac$ also removes the corresponding candidates.
         \item In every iteration of the second loop, there is always at least one candidate of $A$ to remove, since every tree has at least two leaves and at most one of them can be affected by a removal in a previous iteration. Again, \thref{lem:leaf-neighborhood-in-gK} ensures that removing the selected leaf preserves the vertex-cover property.
     \end{itemize}
     We already established in \thref{lemma:g(K)IsVC} that the initial set 
     \[g\left(K\right)=\bigcup_{uv\in K}\left\{u,v\right\}\cap V\left(G\right)\]
     is a \gls{vc} of $G$.
-    Let $\ell$ be the number of $K$-\gls{cc}s that are trees contained in the $G$-layer. The initial cardinality $\left|g\left(K\right)\right|$ is at most $\left|K\right|+\ell$, since every $K$-\gls{cc} that is not a tree contained in the $G$-layer either has at least as many edges as vertices or involves a vertex outside the $G$-layer. Every tree $K$-\gls{cc} contained in the $G$-layer contributes exactly one excess vertex to $g\left(K\right)$. Since the algorithm removes one vertex for each \gls{cc} in $\Ac$, the output has cardinality at most $\left|K\right|+\ell-\ell=\left|K\right|$.
+    Let $\ell$ be the number of $K$-\glspl{cc} that are trees contained in the $G$-layer. The initial cardinality $\left|g\left(K\right)\right|$ is at most $\left|K\right|+\ell$, since every $K$-\gls{cc} that is not a tree contained in the $G$-layer either has at least as many edges as vertices or involves a vertex outside the $G$-layer. Every tree $K$-\gls{cc} contained in the $G$-layer contributes exactly one excess vertex to $g\left(K\right)$. Since the algorithm removes one vertex for each \gls{cc} in $\Ac$, the output has cardinality at most $\left|K\right|+\ell-\ell=\left|K\right|$.
 % Comment: This final counting argument is important, but currently a bit compressed. Consider splitting it into a separate claim or giving one illustrative example.
 \end{proof}
 
 The running time of $g$ is clearly polynomial, and since $\left|g\left(K\right)\right|\leq \left|K\right|$ and $\opt\left(G\right)\geq \opt\left(f\left(G\right)\right)$, we obtain
 
 \[
-c\left(g\left(K\right)\right)-\opt\left(G\right)\leq c\left(K\right)-\opt\left(f\left(G\right)\right)
+c\left(g\left(K\right)\right)-\opt\left(G\right)\leq c\left(K\right)-\opt\left(f\left(G\right)\right).
 \]
 This allows us to set $\beta=1$ and completes the reduction.
 
 \edgeadditionhardness
 
-\section{Some Notes About The Reduction}
+\section{Some Notes About the Reduction}
 Although the domain of the \gls{vc} problem has bounded degree, the image of $f$ does not. Finding a bounded-degree extension of $f_0\left(G\right)$ hinges exactly on the problem explored in this thesis.

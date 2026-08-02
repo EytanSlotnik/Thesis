@@ -3,42 +3,41 @@
 
 \section{Overview and Motivation}
 
-Cycles record the redundant connectivity of a graph. A \gls{cb} compresses
-this cyclic structure into a linear family, while the weight of the basis
-measures how locally that structure can be represented. In bounded-degree
-graphs, this becomes a restrictive structural condition: typical graphs have
-cycles on logarithmic scales, so a basis of bounded average length can occur
-only in graphs with substantial global organization.
+The starting point of this thesis is an open counting problem. For fixed
+constants $d$ and $\alpha$, are there only exponentially many $d$-regular
+$n$-vertex graphs whose \gls{mcb} has average length at most $\alpha$? A
+possible route to a negative answer is to place many bounded-degree graphs
+inside comparable-size, bounded-degree host graphs with short cycle bases. We
+study both the construction of such hosts and the restrictions that any such
+construction must satisfy.
 
-This thesis studies that organization from three complementary perspectives.
-The first is structural and enumerative. We ask how many bounded-degree graphs
-admit a short \gls{mcb}, and whether allowing a bounded-degree extension with a
-short basis changes the picture. Tree-based bases, particularly \glspl{fcb} and
-\glspl{wcb}, relate cycle length to distances in an underlying spanning tree.
-This leads naturally to average stretch and to entropy bounds for counting
-low-stretch extensions.
+Two obstructions arise. The first is algorithmic: when the host is formed
+only by adding edges, finding an optimal extension is hard. We prove this by an
+$\Lc$-reduction from a restricted Vertex Cover problem, showing that \gls{tbc}
+is $\mathcal{APX}$-hard and that MCB-Minimizing Edge Addition is
+$\mathcal{NP}$-hard. The second obstruction comes from average stretch. A
+layered host can create short cycles only when consecutive layers are related
+by low-average-stretch maps. An entropy bound shows that a fixed
+bounded-degree graph has only exponentially many bounded-degree low-stretch
+extensions. In particular, almost every regular graph is excluded from this
+layering approach.
 
-The second perspective is algorithmic. If short cyclic structure is absent,
-one may try to create it by adding edges. Although each added edge is local,
-its effect on the \gls{mcb} depends on the full cycle space. The corresponding
-completion problems therefore encode global combinatorial choices and lead to
-hardness results.
+We obtain partial results on both the embedding and counting questions.
+Repeated $2$-lifts give an infinite family of bounded-degree graphs with girth
+tending to infinity that nevertheless admit comparable-size, bounded-degree
+hosts with short \glspl{mcb}. For the counting problem, we replace general
+\glspl{mcb} by the more structured classes of \glspl{fcb} and \glspl{wcb}.
+Their spanning-tree certificates allow the entropy bound to be applied, and we
+prove that only exponentially many bounded-degree graphs admit a short
+\gls{wcb}. The corresponding question for general \glspl{mcb} remains open.
 
-The third perspective is probabilistic. A spanning tree can also be evaluated
-by its likelihood of appearing as the \gls{mst} under random edge weights.
-Trees that fit the ambient graph poorly tend to create long fundamental cycles
-and large stretch, suggesting an inverse relation between stretch and
-\gls{mst} probability. We investigate this relation in the complete graph and
-the grid, where paths and the double spiral provide extremal examples.
-
-Across these directions, the same principle recurs: short descriptions of the
-cycle space require compatibility between a graph and a simpler underlying
-structure. The main results below make this principle precise in counting,
-optimization, and random spanning-tree models.
+Spanning-tree certificates also lead naturally to the \gls{mst} distribution,
+whose fundamental cuts and cycles are closely tied to stretch. We prove that
+computing the probability of a given tree is $\#\Pc$-hard, determine the
+probability of the path in $K_n$ up to a subexponential factor, and prove the
+corresponding estimate for the double spiral in the grid.
 
 \input{introduction/main_results.tex}
 
 \input{introduction/perliminaries}
-
-
 

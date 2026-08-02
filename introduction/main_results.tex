@@ -3,7 +3,7 @@
 
 \subsubsection{Open Problems}
 
-Having a short \gls{cb} is a highly restrictive property for bounded-degree graphs. Indeed, a typical bounded-degree graph on $n$ vertices has \gls{mcb} average length $\Omega(\log n)$, since its typical cycle lengths are of order $\Theta(\log n)$\cite{Bollobas1980RegularGraphs}.
+Having a short \gls{cb} is a highly restrictive property for bounded-degree graphs. Indeed, a typical bounded-degree graph on $n$ vertices has \gls{mcb} average length $\Omega(\log n)$, since its typical cycle lengths are of order $\Theta(\log n)$ \cite{Bollobas1980RegularGraphs}.
 
 This motivates the following counting question.
 
@@ -35,11 +35,11 @@ Does $\Gc_d$ admit a short $\left(d',\alpha,\beta
 \subsubsection{Hardness}
 The ability to determine whether an extension is optimal would be highly useful for our objective. However, even the restricted edge-addition variant, in which the host graph is required to have the same vertex set as the input graph, cannot be solved in polynomial time unless $\Pc=\Nc\Pc$.
 
-We prove this using a reduction from a variant of Vertex Cover to the \gls{tbc} problem. In \gls{tbc}, the objective is to add the minimum number of edges so that the resulting graph admits a cycle basis consisting entirely of triangles. An optimal solution to MCB-Minimizing Edge Addition can therefore be used to solve the \gls{tbc} problem.
+We prove this using a reduction from a variant of Vertex Cover to the \gls{tbc} problem. In \gls{tbc}, the objective is to add the minimum number of edges so that the resulting graph admits a cycle basis consisting entirely of triangles. An optimal solution to MCB-Minimizing Edge Addition also solves the \gls{tbc} problem.
 
 \begin{restatable*}{theorem}{edgeadditionhardness}
 \label{thm:edge-addition-hardness}
-The \gls{tbc} problem is $\mathcal{APX}$-hard. Consequently,
+The \gls{tbc} problem is $\mathcal{APX}$-hard. As a consequence,
 MCB-Minimizing Edge Addition is $\mathcal{NP}$-hard.
 \end{restatable*}
 
@@ -85,22 +85,32 @@ We then prove sharp bounds for the probabilities of specific trees, showing that
 \label{thm:path-mst-probability}
 Let $P=P_n$ be the path on $n$ vertices in the complete graph $K_n$. Then
 \[
-\left(\frac{2-o(1)}{en}\right)^n\leq
-p_{\operatorname{MST}(K_n)}\left(P\right)
-    \leq
-    \left(\frac{2+o(1)}{en}\right)^n
-    .
+p_{\mst\left(K_n\right)}\left(P\right)
+\leq
+\left(\frac{2}{en}\right)^n
+\exp\left(O\left(\sqrt n\log n\right)\right).
+\]
+Together with the universal lower bound, this gives
+\[
+p_{\mst\left(K_n\right)}\left(P\right)
+=
+\left(\frac{2}{en}\right)^n\exp\left(o\left(n\right)\right).
 \]
 \end{restatable*}
 
 
 \begin{restatable*}{theorem}{doublespiralprob}
-    Let $D=D_n$ be the double spiral in the $N\times N$ grid graph $G_n$, where $N^2=n$. Then
+Let $D=D_n$ be the double spiral in the $N\times N$ grid graph $G_n$, where
+$N^2=n$. Then
 \[
-\left(\frac{1-o(1)}{4}\right)^n\leq
-p_{\operatorname{MST}(G_n)}\left(D\right)
-    \leq
-    \left(\frac{1+o(1)}{4}\right)^n
-    .
+p_{\mst\left(G_n\right)}\left(D\right)
+\leq
+4^{-n}\exp\left(O\left(\sqrt n\log n\right)\right).
+\]
+Together with the universal lower bound, this gives
+\[
+p_{\mst\left(G_n\right)}\left(D\right)
+=
+4^{-n}\exp\left(o\left(n\right)\right).
 \]
 \end{restatable*}
