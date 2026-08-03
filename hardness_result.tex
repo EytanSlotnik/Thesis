@@ -266,12 +266,11 @@ A graph $G$ has a \gls{tb} if and only if every nonzero $S\in \Fb_2^N$ is non-or
     \end{algorithmic}
 \end{algorithm}
 
-The only nontrivial part of the mapping procedure is constructuing B. This can be done by finding a \gls{sp} of $f(G)$ restricted to $V'$, adding arbitarly edges from the $V'$ layeer to the $V$ laywer, making all of $V(G)$ leaves in the tree. A \gls{fcb} based on this tree has at most one $V(G
-)$ vertex since all non tree edges in that stage have at least one endpoint in $V'$, so the path in the tree trverses the $V'$ layer using the inital tree until it reches the unique neibor of the $V(G)$ vertex in the tree. 
+The only nontrivial step in the mapping $f$ is the construction of $B$. Let $T'$ be a \gls{sp} of the subgraph induced by $V'$. Extend $T'$ to a \gls{sp} $T$ of the graph constructed so far by choosing, for each $v\in V$, one incident edge joining $v$ to $V'$. Every vertex of $V$ is then a leaf of $T$.
 
-Since the \gls{fcb} can be constructed in polynomial time, the mapping $f$ is
-computable in polynomial time. We now record a basic structural property of the
-construction.
+Let $B$ be the \gls{fcb} associated with $T$. Every non-tree edge either has both endpoints in $V'$ or joins a vertex of $V$ to a vertex of $V'$. In the first case, its fundamental cycle is contained entirely in $V'$. In the second, the tree path between its endpoints contains no other vertex of $V$, since the endpoint in $V$ is a leaf of $T$. It follows that every cycle in $B$ contains at most one vertex of $V$.
+
+A \gls{sp} and its associated \gls{fcb} can both be constructed in polynomial time, so the mapping $f$ is computable in polynomial time. We next record a basic structural property of the construction.
 
 \begin{lemma}
 Let $H$ be the subgraph of $f\left(G\right)$ induced by $V \cup V'$. If $G$ is
@@ -288,7 +287,7 @@ triangle-free.
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[scale=1.7, every node/.style={circle, draw, minimum size=6mm}]
+\begin{tikzpicture}[scale=1.5, every node/.style={circle, draw, minimum size=4mm}]
     % Original P4
     \begin{scope}[xshift=-7cm, yshift=2cm]
         \node (0) at (0,0) {0};
@@ -296,7 +295,8 @@ triangle-free.
         \node (2) at (2,0) {2};
         \node (3) at (3,0) {3};
         \draw (0) -- (1) -- (2) -- (3);
-        \node[below of=1,draw=none] {Original graph};
+        \node[draw=none] (1_2) at (1.5, 0) {};
+        \node[draw=none, below of=1_2]{Original graph};
     \end{scope}
 
     % Step 1
@@ -311,7 +311,8 @@ triangle-free.
         \node (3') at (3,0) {3};
         \draw (0) -- (1) -- (2) -- (3);
         \draw[blue] (0) -- (1') (1) -- (0') (1) -- (2') (2) -- (1') (2) -- (3') (3) -- (2');
-        \node[below of=1', draw=none]{$f_0\left(G\right)$: add $V'$ and cross edges};
+        \node[draw=none] (1_2) at (1.5, 0) {};
+        \node[draw=none, below of=1_2]{$f_0\left(G\right)$: add $V'$ and cross edges};
     \end{scope}
 
     % Step 2
@@ -331,7 +332,8 @@ triangle-free.
         \node[green!50!black] (r2) at (2,1) {$r_2$};
         \draw[green!50!black] (r1) -- (0) (r1) -- (1') (r1) -- (2) (r1) -- (1);
         \draw[green!50!black] (r2) -- (1) (r2) -- (2') (r2) -- (3) (r2) -- (2);
-        \node[below of=1', draw=none] {$f_1\left(G\right)$: add wheels using the \gls{fcb}};
+        \node[draw=none] (1_2) at (1.5, 0) {};
+        \node[draw=none, below of=1_2]{$f_1\left(G\right)$: add wheels using the \gls{fcb}};
     \end{scope}
 
     % Step 3
@@ -352,7 +354,8 @@ triangle-free.
         \node[green!50!black] (r2) at (2,1) {$r_2$};
         \draw[green!50!black] (r1) -- (0) (r1) -- (1') (r1) -- (2) (r1) -- (1);
         \draw[green!50!black] (r2) -- (1) (r2) -- (2') (r2) -- (3) (r2) -- (2);
-        \node[below of=1', draw=none] {$f_2\left(G\right)$: add the edges of $G$};
+        \node[draw=none] (1_2) at (1.5, 0) {};
+        \node[draw=none, below of=1_2] {$f_2\left(G\right)$: add the edges of $G$};
     \end{scope}
 \end{tikzpicture}
 \vspace*{-2.5cm}
@@ -402,7 +405,8 @@ $\left\{E_{uv}:uv\in E\left(G\right)\right\}$ together with any extension to a f
 4\left|E\left(G\right)\right|+3\nu\left(f_1\left(G\right)\right).
 \]
 
-For each $uv\in E\left(G\right)$, the cycle $C_{uv}$ is non-orthogonal to $E_{uv}$ and has length $4$. We claim that no triangle is non-orthogonal to $E_{uv}$. Such a triangle would have to contain the edge $uv$. Since the only new edge incident to $u$ or $v$ when passing from $f_1\left(G\right)$ to $f\left(G\right)$ is the edge $uv$ itself, the third vertex of such a triangle would have to be a common neighbor of $u$ and $v$ already in $f_0\left(G\right)$. By the construction of $f_0\left(G\right)$, every common neighbor of $u$ and $v$ projects to a common neighbor of $u$ and $v$ in $G$. A triangle containing $uv$ in $f\left(G\right)$ would then imply a triangle in $G$, contradicting the assumptions on the input graph. This proves that $C_{uv}$ is a shortest cycle non-orthogonal to $E_{uv}$.
+For each $uv\in E\left(G\right)$, the cycle $C_{uv}$ is non-orthogonal to $E_{uv}$ and has length $4$. We claim that no triangle is non-orthogonal to $E_{uv}$. Such a triangle would have to contain the edge $uv$.
+Our choice of $B$ ensures that no $uvr_C$ type triangles exist, the third vertex of such a triangle would have to be a common neighbor of $u$ and $v$ already in $f_0\left(G\right)$. By the construction of $f_0\left(G\right)$, every common neighbor of $u$ and $v$ projects to a common neighbor of $u$ and $v$ in $G$. A triangle containing $uv$ in $f\left(G\right)$ would then imply a triangle in $G$, contradicting the assumptions on the input graph. This proves that $C_{uv}$ is a shortest cycle non-orthogonal to $E_{uv}$.
 
 All remaining vectors in the independent family have shortest non-orthogonal cycles of length at least $3$, so the above lower bound holds. The \gls{cb} constructed above attains it, since it consists of $\left|E\left(G\right)\right|$ cycles of length $4$ and $\nu\left(f_1\left(G\right)\right)$ triangles. It is an \gls{mcb} of $f\left(G\right)$.
 \end{proof}
@@ -460,9 +464,11 @@ a \gls{tb}, so $K$ is a feasible solution.
 
 
 \subsection{Mapping Solutions}
+
+\subsubsection{Structural Lemmas}
 We begin with a key observation about the structure of the solution space $\mathcal{S}_{f\left(G\right)}$. The proof of the following lemma contains an argument that will be used repeatedly throughout the reduction.
 \begin{lemma}\label{lemma:g(K)IsVC}
-For every solution $K \in \mathcal{S}_{f\left(G\right)}$, the set $C_K = V \cap \bigcup_{uv \in K}\left\{u,v\right\}$ is a vertex cover of $G$.
+For every solution $K \in \mathcal{S}_{f\left(G\right)}$, the set \[C_K = V \cap \bigcup_{uv \in K}\left\{u,v\right\}\] is a vertex cover of $G$.
 \end{lemma}
 \begin{proof}
 Assume, for contradiction, that $C_K$ is not a \gls{vc}. Then there is an edge
@@ -485,47 +491,79 @@ Ideally, we want to extract a \gls{vc} from $K$ while keeping $\left|g\left(K\ri
 \begin{lemma}\label{lemma:removeSize2CC}
 Let $K \in \mathcal{S}_{f\left(G\right)}$, and let $A$ be a \gls{cc} of
 $G_K=\left(V\left(f\left(G\right)\right),K\right)$. If $A$ consists of a single edge $uv$ with
-$u,v\in V\left(G\right)$, then $uv$ can be replaced by an edge of the form $ww'$
+$u,v\in V\left(G\right)$, then $uv$ can either be removed or  be replaced by an edge of the form $ww'$
 without destroying feasibility.
 \end{lemma}
 
 
 \begin{proof}
-Let $uv$ be the unique edge of $A$. Since $uv\notin E\left(G\right)$ and $G$ is
-$C_4$-free, the vertices $u$ and $v$ have at most one common neighbor in
-$G$; denote it by $w$. By the construction of $f\left(G\right)$, the only triangles
-containing $uv$ in $f\left(G\right)+K$ are
+Let $uv$ be the unique edge of $A$.
+
+First, suppose that $u$ and $v$ have no common neighbor in $G$. We claim
+that $uv$ can be removed from $K$. Otherwise, there is a vector $S$ in
+$f(G)+K-uv$ with no triangle non-orthogonal to it. Since $K$ is feasible,
+the edge $uv$ must certify $S$ through a triangle $uvw$, where
+$uw,vw\in f(G)$. By the construction of $f(G)$, the vertex $w$ cannot be
+one of the vertices $r_C$. Hence $w\in V(G)\cup V'$, which implies that
+$u$ and $v$ have a common neighbor in $G$, a contradiction.
+
+Now suppose that $u$ and $v$ have a common neighbor in $G$. Since
+$uv\notin E(G)$ and $G$ is $C_4$-free, this neighbor is unique; denote it
+by $w$. By the construction of $f(G)$, the only triangles containing $uv$
+in $f(G)+K$ are
 \[
 uvw \qquad\text{and}\qquad uvw'.
 \]
 Set
 \[
-H=f\left(G\right)+K-\left\{uv\right\},
-\qquad
-K'=\left(K\setminus\left\{uv\right\}\right)\cup\left\{ww'\right\}.
+H=f(G)+K-\{uv\}.
 \]
 
-Let $B$ be a \gls{tb} of $f\left(G\right)+K$. If $B$ contains exactly one of the two
-triangles containing $uv$, say $uvw$, then removing this triangle gives a
-\gls{cb} of $H$, and adding the triangle $uww'$ gives a \gls{tb} of
-$f\left(G\right)+K'$.
+Let $B$ be a \gls{tb} of $f(G)+K$. Since $B$ spans a cycle containing
+$uv$, it contains at least one of $uvw$ and $uvw'$.
 
-If $B$ contains both triangles, let
+If $B$ contains exactly one of these triangles, say $uvw$, then
+$B\setminus\{uvw\}$ is a \gls{tb} of $H$. If $ww'\in K$, this already
+shows that $uv$ can be removed. Otherwise, adding the triangle $uww'$ gives a
+\gls{tb} of
 \[
-B_0=B\setminus\left\{uvw,uvw'\right\}.
+H+ww'=f(G)+\left(K\setminus\{uv\}\right)\cup\{ww'\}.
+\]
+
+It remains to consider the case where $B$ contains both triangles. Let
+\[
+B_0=B\setminus\{uvw,uvw'\}.
 \]
 Then
 \[
-uvw\oplus uvw'=\left(u,w,v,w'\right)=C,
+uvw\oplus uvw'=(u,w,v,w')=:C,
 \]
-so $B_0\cup\left\{C\right\}$ is a \gls{cb} of $H$. In $H+ww'$, the cycle $C$ is the sum
-of the two triangles $uww'$ and $vww'$, so
-\[
-B_0\cup\left\{uww',vww'\right\}
-\]
-is a \gls{tb} of $f\left(G\right)+K'$.
+so $B_0\cup\{C\}$ is a \gls{cb} of $H$.
 
-The set $K'$ is feasible and satisfies $\left|K'\right|=\left|K\right|$.
+If $ww'\in K$, then both $uww'$ and $vww'$ are triangles of $H$, and
+\[
+C=uww'\oplus vww'.
+\]
+Since $C\notin\operatorname{span}(B_0)$, at least one of $uww'$ and
+$vww'$ is not in \(\operatorname{span}(B_0)\). Replacing $C$ by such a
+triangle gives a \gls{tb} of $H$, so $uv$ can be removed.
+
+Otherwise, let
+\[
+K'=\left(K\setminus\{uv\}\right)\cup\{ww'\}.
+\]
+In $f(G)+K'$, the cycles $uww'$ and $vww'$ are triangles and satisfy
+\[
+uww'\oplus vww'=C.
+\]
+Therefore,
+\[
+B_0\cup\{uww',vww'\}
+\]
+is a \gls{tb} of $f(G)+K'$. Hence $K'$ is feasible and
+\[
+|K'|=|K|.
+\]
 \end{proof}
 
 
@@ -670,7 +708,7 @@ N_G\left(v\right)\subseteq g\left(K\right).
 
 \begin{lemma}\label{lem:deg2-leaf-neighbors}
 If $\deg_G\left(v\right)=2$, then at most one $G$-neighbor of $v$ is a leaf of a 
-$K$-\gls{cc} distinct from $A$.
+$K$-\gls{cc} contained in the $G$ layer distinct from $A$.
 \end{lemma}
 
 \begin{proof}
@@ -793,7 +831,7 @@ This contradiction proves that at most one neighbor of $v$ can be a leaf of a
 
 \begin{lemma}\label{lem:deg3-leaf-neighbors}
 Suppose that $\deg_G\left(v\right)=3$ and that two neighbors of $v$ are leaves of \glspl{cc}
-of $K$ distinct from $A$. Then the three vertices in $N_G\left(v\right)$ lie in a single connected
+of $K$ contained in the $G$ layer and distinct from $A$. Then the three vertices in $N_G\left(v\right)$ lie in a single connected
 component of $K$.
 \end{lemma}
 \begin{proof}
@@ -904,7 +942,7 @@ The vertex $\bar v$ cannot be a $G$-neighbor of both $u$ and $w$, since that wou
 $E_{uv}+E_{zv}$
 }
 {
-The triangle must contain $v\bar v$, since $uvz$ is orthogonal to $E_{uv}+E_{zv}$. Because $G$ is $C_4$-free, we have $u\bar v\notin E\left(G\right)$; otherwise, the cycle $\left(u,v,w,\bar v\right)$ would be a $4$-cycle. Any triangle using $zv$ must use one of $v$'s neighbors in $K$ or in $G$. Since $z$ lies in $u$'s $K$-\gls{cc}, which is contained in the $G$-layer, we are left with either $vz\bar v$, which would connect $u$ and $v$ in $K$ and contradict the setup, or $vzw$, which connects $u,v,w$ as claimed in the theorem.
+The triangle must contain $v\bar v$, since $uvz$ is orthogonal to $E_{uv}+E_{zv}$. Because $G$ is $C_4$-free, we have $u\bar v\notin E\left(G\right)$; otherwise, the cycle $\left(u,v,w,\bar v\right)$ would be a $4$-cycle in $G$. Any triangle using $zv$ must use one of $v$'s neighbors in $K$ or in $G$. Since $z$ lies in $u$'s $K$-\gls{cc}, which is contained in the $G$-layer, we are left with either $vz\bar v$, which would connect $u$ and $v$ in $K$ and contradict the setup, or $vzw$, which connects $u,v,w$ as claimed in the theorem.
 }
 
 
@@ -917,65 +955,373 @@ The triangle must contain $v\bar v$, since $uvz$ is orthogonal to $E_{uv}+E_{zv}
 We conclude that if $v$ has two $G$-neighbors that are leaves in different $K$-\glspl{cc} contained in the $G$-layer, then $N_G\left(v\right)$ is contained in a single $K$-\gls{cc}.
 \end{proof}
 
-The last three lemmas provide the basis for two vertex-removal subroutines that preserve the \gls{vc} property.
-Removing a candidate, that is, a leaf of a tree $K$-\gls{cc} contained in the $G$-layer, can affect the candidacy of its neighbors.
-% Comment: Before the algorithm, consider adding a short informal paragraph explaining the two removal phases in words. It would make the pseudocode much easier to follow.
+\subsubsection{Procedure}
 
-Now we are ready to present the mapping procedure $g$:
+% Now we are ready to present the mapping procedure $g$:
+% \begin{algorithm}
+%     \caption{$g$: Mapping Solutions of $f\left(G\right)$ to Vertex Covers of $G$}
+%     \begin{algorithmic}[1]
+%         \Statex \textbf{Input:} $K\in \Sc_{f\left(G\right)}$
+
+%         \State Handle every $K$-\gls{cc} consisting of a single edge in the $G$-layer using the proof of \thref{lemma:removeSize2CC}, resulting in $K$ having no \glspl{cc} of that sort.
+
+%         \State \textbf{Initialize} $g\left(K\right)= V \cap \bigcup_{uv \in K}\left\{u,v\right\}$
+
+%         \State \textbf{Initialize} $\Ac$ as the set of $K$-\glspl{cc} that are trees contained in the $G$-layer.
+
+%         \State \textbf{Initialize} $L$ as the set of leaves in the components of $\Ac$.
+
+%         \While{there exists $v\in L$ with two $G$-neighbors that also belong to $L$ and lie in a different $K$-\gls{cc}}
+%             \State Let $u,w\in A_0$ be those neighbors, and let $v\in A_1$.
+%             \State Remove $u,w$ from $g\left(K\right)$, remove $A_0,A_1$ from $\Ac$, and recompute $L$.
+%         \EndWhile
+%         \If {$\Ac$ is not empty}
+%             \State Choose an arbitrary $A\in \Ac$.
+%         \EndIf
+%         \While{$\Ac$ is not empty}
+%             \State Choose an arbitrary $v\in L\cap A$.
+%             \State Remove $v$ from $g\left(K\right)$, remove $A$ from $\Ac$, and recompute $L$.
+%             \If {$v$ has a neighbor in $L$}
+%                 \State Remove that neighbor from $L$ and let $A$ be its \gls{cc}.
+%             \Else
+%                 \State Choose an arbitrary $A\in \Ac$.
+%             \EndIf
+%         \EndWhile
+%         \State \Return $g\left(K\right)$
+%     \end{algorithmic}
+% \end{algorithm}
+
+
+
+% \begin{theorem}
+%     The mapping procedure $g$ returns a \gls{vc} of $G$ of size at most $\left|K\right|$ for every solution $K\in \Sc_{f\left(G\right)}$.
+% \end{theorem}
+% \begin{proof}
+%     Following the stages of the algorithm, we prove both the feasibility of each step and the correctness of the resulting set $g\left(K\right)$.
+%     \begin{itemize}
+%         \item Replacing the two-vertex $K$-\glspl{cc} can be repeatedly justified by \thref{lemma:removeSize2CC} to maintain $K$ as a valid solution for $f\left(G\right)$.
+%         \item \thref{lemma:g(K)IsVC} establishes that the initial $g\left(K\right)$ is a \gls{vc} of $G$.
+%         \item In every iteration of the first loop, the chosen vertex $v$ has degree $2$ in $G$: by \thref{lem:deg2-leaf-neighbors}, a degree-$2$ vertex cannot have more than one $G$-neighbor in $L$ lying in a different $K$-\gls{cc}. Since $u$ and $w$ are leaves, \thref{lem:leaf-neighborhood-in-gK} allows us to remove them from $g\left(K\right)$ while preserving the vertex-cover property, provided that we do not also remove their remaining neighbors. Moreover, \thref{lem:deg2-leaf-neighbors} and \thref{lem:deg3-leaf-neighbors} ensure that the unique $G$-neighbor of $u$ or $w$ other than $v$ is either not in $L$ or lies in the same $K$-\gls{cc}; removing the relevant components from $\Ac$ also removes the corresponding candidates.
+%         \item In every iteration of the second loop, there is always at least one candidate of $A$ to remove, since every tree has at least two leaves and at most one of them can be affected by a removal in a previous iteration. Again, \thref{lem:leaf-neighborhood-in-gK} ensures that removing the selected leaf preserves the vertex-cover property.
+%     \end{itemize}
+%     We already established in \thref{lemma:g(K)IsVC} that the initial set 
+%     \[g\left(K\right)=\bigcup_{uv\in K}\left\{u,v\right\}\cap V\left(G\right)\]
+%     is a \gls{vc} of $G$.
+%     Let $\ell$ be the number of $K$-\glspl{cc} that are trees contained in the $G$-layer. The initial cardinality $\left|g\left(K\right)\right|$ is at most $\left|K\right|+\ell$, since every $K$-\gls{cc} that is not a tree contained in the $G$-layer either has at least as many edges as vertices or involves a vertex outside the $G$-layer. Every tree $K$-\gls{cc} contained in the $G$-layer contributes exactly one excess vertex to $g\left(K\right)$. Since the algorithm removes one vertex for each \gls{cc} in $\Ac$, the output has cardinality at most $\left|K\right|+\ell-\ell=\left|K\right|$.
+% % Comment: This final counting argument is important, but currently a bit compressed. Consider splitting it into a separate claim or giving one illustrative example.
+% \end{proof}
+
+
+The mapping uses three subroutines. The first removes all two-vertex
+$K$-\glspl{cc} contained in the $G$-layer. After this normalization, every
+nontrivial tree component contained in the $G$-layer has at least two edges
+and therefore at least two leaves.
+
+We then initialize the cover with all $G$-layer endpoints of edges in $K$.
+Every tree component contained in the $G$-layer contributes one more vertex
+to this set than it contributes edges to $K$. We therefore need to remove one
+vertex for each such component.
+
+The second subroutine handles configurations in which a leaf has two
+candidate neighbors in another component. It removes both neighbors and
+marks both components as processed. The third subroutine handles the
+remaining components one at a time. When a removed leaf has a candidate
+neighbor in another component, that neighbor is protected and its component
+is processed next using a different leaf.
+
+For a family $\Ac$ of tree $K$-\glspl{cc}, let
+\[
+L(\Ac)=
+\bigcup_{A\in\Ac}
+\left\{v\in V(A):\deg_A(v)=1\right\}.
+\]
+We call the vertices of $L(\Ac)$ the \emph{candidates}. Removing a component
+from $\Ac$ only marks it as processed; it does not modify $K$.
+
+
 \begin{algorithm}
-    \caption{$g$: Mapping Solutions of $f\left(G\right)$ to Vertex Covers of $G$}
+    \caption{Removing two-vertex components}
+    \label{alg:remove-two-vertex-components}
     \begin{algorithmic}[1]
-        \Statex \textbf{Input:} $K\in \Sc_{f\left(G\right)}$
-
-        \State Replace every $K$-\gls{cc} consisting of a single edge in the $G$-layer with an edge $ww'$, where $w$ is the unique common $G$-neighbor of the endpoints of that edge.
-
-        \State \textbf{Initialize} $g\left(K\right)= V \cap \bigcup_{uv \in K}\left\{u,v\right\}$
-
-        \State \textbf{Initialize} $\Ac$ as the set of $K$-\glspl{cc} that are trees contained in the $G$-layer.
-
-        \State \textbf{Initialize} $L$ as the set of leaves in the components of $\Ac$.
-
-        \While{there exists $v\in L$ with two $G$-neighbors that also belong to $L$ and lie in a different $K$-\gls{cc}}
-            \State Let $u,w\in A_0$ be those neighbors, and let $v\in A_1$.
-            \State Remove $u,w$ from $g\left(K\right)$, remove $A_0,A_1$ from $\Ac$, and recompute $L$.
-        \EndWhile
-        \If {$\Ac$ is not empty}
-            \State Choose an arbitrary $A\in \Ac$.
-        \EndIf
-        \While{$\Ac$ is not empty}
-            \State Choose an arbitrary $v\in L\cap A$.
-            \State Remove $v$ from $g\left(K\right)$, remove $A$ from $\Ac$, and recompute $L$.
-            \If {$v$ has a neighbor in $L$}
-                \State Remove that neighbor from $L$ and let $A$ be its \gls{cc}.
-            \Else
-                \State Choose an arbitrary $A\in \Ac$.
-            \EndIf
-        \EndWhile
-        \State \Return $g\left(K\right)$
+        \Procedure{RemoveTwoVertexComponents}{$K$}
+            \While{there is a $K$-\gls{cc} whose unique edge is $uv$,
+                   where $u,v\in V$}
+                \If{$u$ and $v$ have a common neighbor $w$ in $G$
+                    and $ww'\notin K$}
+                    \State
+                    $K\gets\left(K\setminus\{uv\}\right)\cup\{ww'\}$
+                \Else
+                    \State $K\gets K\setminus\{uv\}$
+                \EndIf
+            \EndWhile
+            \State \Return $K$
+        \EndProcedure
     \end{algorithmic}
 \end{algorithm}
 
 
+\begin{lemma}\label{lem:remove-two-vertex-components-correct}
+For every $K\in\Sc_{f(G)}$, the subroutine
+\textsc{RemoveTwoVertexComponents} returns a solution $K_0\in\Sc_{f(G)}$
+such that
+\[
+|K_0|\leq |K|,
+\]
+and no $K_0$-\gls{cc} consists of a single edge contained in the $G$-layer.
+\end{lemma}
 
-\begin{theorem}
-    The mapping procedure $g$ returns a \gls{vc} of $G$ of size at most $\left|K\right|$ for every solution $K\in \Sc_{f\left(G\right)}$.
-\end{theorem}
 \begin{proof}
-    Following the stages of the algorithm, we prove both the feasibility of each step and the correctness of the resulting set $g\left(K\right)$.
-    \begin{itemize}
-        \item Replacing the two-vertex $K$-\glspl{cc} can be repeatedly justified by \thref{lemma:removeSize2CC} to maintain $K$ as a valid solution for $f\left(G\right)$.
-        \item \thref{lemma:g(K)IsVC} establishes that the initial $g\left(K\right)$ is a \gls{vc} of $G$.
-        \item In every iteration of the first loop, the chosen vertex $v$ has degree $2$ in $G$: by \thref{lem:deg2-leaf-neighbors}, a degree-$2$ vertex cannot have more than one $G$-neighbor in $L$ lying in a different $K$-\gls{cc}. Since $u$ and $w$ are leaves, \thref{lem:leaf-neighborhood-in-gK} allows us to remove them from $g\left(K\right)$ while preserving the vertex-cover property, provided that we do not also remove their remaining neighbors. Moreover, \thref{lem:deg2-leaf-neighbors} and \thref{lem:deg3-leaf-neighbors} ensure that the unique $G$-neighbor of $u$ or $w$ other than $v$ is either not in $L$ or lies in the same $K$-\gls{cc}; removing the relevant components from $\Ac$ also removes the corresponding candidates.
-        \item In every iteration of the second loop, there is always at least one candidate of $A$ to remove, since every tree has at least two leaves and at most one of them can be affected by a removal in a previous iteration. Again, \thref{lem:leaf-neighborhood-in-gK} ensures that removing the selected leaf preserves the vertex-cover property.
-    \end{itemize}
-    We already established in \thref{lemma:g(K)IsVC} that the initial set 
-    \[g\left(K\right)=\bigcup_{uv\in K}\left\{u,v\right\}\cap V\left(G\right)\]
-    is a \gls{vc} of $G$.
-    Let $\ell$ be the number of $K$-\glspl{cc} that are trees contained in the $G$-layer. The initial cardinality $\left|g\left(K\right)\right|$ is at most $\left|K\right|+\ell$, since every $K$-\gls{cc} that is not a tree contained in the $G$-layer either has at least as many edges as vertices or involves a vertex outside the $G$-layer. Every tree $K$-\gls{cc} contained in the $G$-layer contributes exactly one excess vertex to $g\left(K\right)$. Since the algorithm removes one vertex for each \gls{cc} in $\Ac$, the output has cardinality at most $\left|K\right|+\ell-\ell=\left|K\right|$.
-% Comment: This final counting argument is important, but currently a bit compressed. Consider splitting it into a separate claim or giving one illustrative example.
+Each iteration is justified by
+\thref{lemma:removeSize2CC}. If the endpoints have no common neighbor in
+$G$, or if the edge $ww'$ already belongs to $K$, the edge $uv$ can be
+removed. Otherwise, it can be replaced by $ww'$. In every case feasibility
+is preserved and the size of $K$ does not increase.
+
+The processed component disappears after the iteration. Moreover, any newly
+added edge has the form $ww'$ and is therefore not contained in the
+$G$-layer. Consequently, the subroutine does not create a new component of
+the type it removes, and it terminates after polynomially many iterations.
 \end{proof}
 
-The running time of $g$ is clearly polynomial, and since $\left|g\left(K\right)\right|\leq \left|K\right|$ and $\opt\left(G\right)\geq \opt\left(f\left(G\right)\right)$, we obtain
+
+\begin{algorithm}
+    \caption{Paired removal phase}
+    \label{alg:paired-removal}
+    \begin{algorithmic}[1]
+        \Procedure{PairedRemoval}{$C,\Ac$}
+            \State $L\gets L(\Ac)$
+            \While{there exist distinct $A_0,A_1\in\Ac$,
+                   $v\in L\cap V(A_1)$, and distinct
+                   $u,w\in L\cap V(A_0)$ such that
+                   $uv,vw\in E(G)$}
+                \State $C\gets C\setminus\{u,w\}$
+                \State $\Ac\gets\Ac\setminus\{A_0,A_1\}$
+                \State $L\gets L(\Ac)$
+            \EndWhile
+            \State \Return $(C,\Ac)$
+        \EndProcedure
+    \end{algorithmic}
+\end{algorithm}
+
+
+\begin{lemma}\label{lem:paired-removal-correct}
+Let $K_0$ be the output of
+\textsc{RemoveTwoVertexComponents}, let
+\[
+C_0=V\cap\bigcup_{xy\in K_0}\{x,y\},
+\]
+and let $\Ac_0$ be the family of nontrivial tree
+$K_0$-\glspl{cc} contained in the $G$-layer. If
+\[
+(C_1,\Ac_1)
+=
+\Call{PairedRemoval}{C_0,\Ac_0},
+\]
+then the following properties hold:
+\begin{enumerate}[(a)]
+    \item $C_1$ is a \gls{vc} of $G$;
+    \item
+    \[
+    |C_0\setminus C_1|=|\Ac_0\setminus\Ac_1|;
+    \]
+    \item no leaf of a component in $\Ac_1$ is adjacent in $G$ to a
+    vertex of $C_0\setminus C_1$;
+    \item every vertex of $L(\Ac_1)$ has at most one $G$-neighbor in
+    $L(\Ac_1)$ belonging to a different component.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By \thref{lemma:g(K)IsVC}, the initial set $C_0$ is a \gls{vc}. We maintain
+the invariant that the current set $C$ is a \gls{vc} and that no candidate
+in an active component is adjacent to a previously removed vertex.
+
+Consider an iteration involving $A_0,A_1,u,v,w$. By
+\thref{lem:leaf-neighborhood-in-gK},
+\[
+N_G(u)\cup N_G(w)\subseteq C_0.
+\]
+The invariant shows that neither $u$ nor $w$ is adjacent to a vertex removed
+in an earlier iteration. Moreover, $u$ and $w$ are not adjacent, since both
+are adjacent to $v$ and $G$ is triangle-free. It follows that every edge
+incident to $u$ or $w$ remains covered after removing them from $C$.
+
+We next show that no candidate left in an active component is adjacent to
+$u$ or $w$. Consider $x\in\{u,w\}$. The vertex $v$ is a candidate in
+$A_1$ adjacent to $x$, while $x$ belongs to $A_0$. If
+$\deg_G(x)=2$, then \thref{lem:deg2-leaf-neighbors} shows that $x$ has no
+other candidate neighbor in a component distinct from $A_0$. If
+$\deg_G(x)=3$ and $x$ had a candidate neighbor in a component outside
+$A_0\cup A_1$, then \thref{lem:deg3-leaf-neighbors}, applied to this
+neighbor and $v$, would place both in the same $K_0$-\gls{cc}, a
+contradiction. Hence every candidate neighbor of $u$ or $w$ belongs to
+$A_0$ or $A_1$. Both components are removed from $\Ac$, so the invariant
+is preserved.
+
+Each iteration removes two vertices from $C$ and two components from $\Ac$,
+which proves~(b). The invariant gives~(a) and~(c).
+
+Finally, suppose that after termination some $v\in L(\Ac_1)$ had two
+candidate neighbors belonging to components distinct from its own.
+The vertex $v$ cannot have degree $2$ by
+\thref{lem:deg2-leaf-neighbors}. Since every vertex of $G$ has degree
+$2$ or $3$, it has degree $3$. By
+\thref{lem:deg3-leaf-neighbors}, its candidate neighbors belong to a
+single $K_0$-\gls{cc}. They would therefore form a configuration handled
+by the loop, contradicting its termination. This proves~(d).
+\end{proof}
+
+
+\begin{algorithm}
+    \caption{Removal of the remaining components}
+    \label{alg:remaining-removal}
+    \begin{algorithmic}[1]
+        \Procedure{RemoveRemainingComponents}{$C,\Ac$}
+            \State $L\gets L(\Ac)$
+            \If{$\Ac\neq\emptyset$}
+                \State Choose an arbitrary $A\in\Ac$
+            \EndIf
+            \While{$\Ac\neq\emptyset$}
+                \State Choose an arbitrary $v\in L\cap V(A)$
+                \State $C\gets C\setminus\{v\}$
+                \State $\Ac\gets\Ac\setminus\{A\}$
+                \State $L\gets L\setminus V(A)$
+                \If{$N_G(v)\cap L\neq\emptyset$}
+                    \State Let $u$ be the unique vertex in $N_G(v)\cap L$
+                    \State $L\gets L\setminus\{u\}$
+                    \State Let $A$ be the component of $\Ac$ containing $u$
+                \ElsIf{$\Ac\neq\emptyset$}
+                    \State Choose an arbitrary $A\in\Ac$
+                \EndIf
+            \EndWhile
+            \State \Return $C$
+        \EndProcedure
+    \end{algorithmic}
+\end{algorithm}
+
+
+\begin{lemma}\label{lem:remaining-removal-correct}
+Let $(C_1,\Ac_1)$ be the output of
+\textsc{PairedRemoval}. The subroutine
+\textsc{RemoveRemainingComponents} returns a \gls{vc} $C_2$ satisfying
+\[
+|C_1\setminus C_2|=|\Ac_1|.
+\]
+\end{lemma}
+
+\begin{proof}
+At the beginning of each iteration, $L$ contains every leaf of every active
+component, with the possible exception of one leaf of the selected component
+$A$. Any omitted leaf is protected because it is adjacent to the vertex
+removed in the preceding iteration. No vertex in $L$ is adjacent to a
+previously removed vertex.
+
+Every component in $\Ac_1$ has at least two edges, since the two-vertex
+components were removed by the first subroutine. In particular, every such
+component has at least two leaves. Since at most one leaf of the selected
+component is omitted from $L$, the set $L\cap V(A)$ is nonempty, and the
+choice of $v$ is always possible.
+
+By \thref{lem:leaf-neighborhood-in-gK}, every $G$-neighbor of $v$ belongs
+to the initial cover $C_0$. Since $v\in L$, none of these neighbors has
+previously been removed. Removing $v$ therefore preserves the vertex-cover
+property.
+
+After the paired removal phase, every candidate has at most one candidate
+neighbor in another active component. Hence $N_G(v)\cap L$ contains at most
+one vertex. If such a vertex $u$ exists, the subroutine removes $u$ from
+$L$ and processes its component next. The vertex $u$ is therefore protected
+from removal, while the same component still has another leaf available.
+If no such $u$ exists, an arbitrary remaining component may be processed
+next. This preserves the invariant.
+
+Each iteration removes one vertex from $C$ and one component from $\Ac$.
+The subroutine therefore removes exactly $|\Ac_1|$ vertices and returns a
+\gls{vc}.
+\end{proof}
+
+
+We can now define the mapping $g$ by composing the three subroutines.
+
+\begin{algorithm}
+    \caption{$g$: Mapping solutions of $f(G)$ to vertex covers of $G$}
+    \label{alg:mapping-g}
+    \begin{algorithmic}[1]
+        \Statex \textbf{Input:} $K\in\Sc_{f(G)}$
+        \State $K_0\gets\Call{RemoveTwoVertexComponents}{K}$
+        \State
+        $C_0\gets V\cap\displaystyle\bigcup_{xy\in K_0}\{x,y\}$
+        \State Initialize $\Ac_0$ as the family of nontrivial tree
+        $K_0$-\glspl{cc} contained in the $G$-layer
+        \State
+        $(C_1,\Ac_1)\gets\Call{PairedRemoval}{C_0,\Ac_0}$
+        \State
+        $C_2\gets\Call{RemoveRemainingComponents}{C_1,\Ac_1}$
+        \State \Return $C_2$
+    \end{algorithmic}
+\end{algorithm}
+
+
+\begin{theorem}
+For every solution $K\in\Sc_{f(G)}$, the mapping procedure $g$ returns a
+\gls{vc} of $G$ of size at most $|K|$.
+\end{theorem}
+
+\begin{proof}
+By \thref{lem:remove-two-vertex-components-correct}, the set $K_0$ is a
+feasible solution satisfying $|K_0|\leq |K|$. Hence
+\thref{lemma:g(K)IsVC} shows that $C_0$ is a \gls{vc} of $G$.
+The correctness of the two removal phases,
+\thref{lem:paired-removal-correct} and
+\thref{lem:remaining-removal-correct}, then shows that the returned set
+$C_2$ remains a \gls{vc}.
+
+It remains to bound its size. Let
+\[
+\ell=|\Ac_0|.
+\]
+Consider a non-isolated $K_0$-\gls{cc} $A$. If $A\in\Ac_0$, then
+\[
+|V(A)|=|E(A)|+1,
+\]
+and all its vertices contribute to $C_0$. If $A$ is not a tree and is
+contained in the $G$-layer, then
+\[
+|V(A)|\leq |E(A)|.
+\]
+If $A$ contains a vertex outside the $G$-layer, connectedness gives
+\[
+|V(A)\cap V|\leq |V(A)|-1\leq |E(A)|.
+\]
+Summing over the non-isolated components of $G_{K_0}$ gives
+\[
+|C_0|\leq |K_0|+\ell.
+\]
+
+The paired removal phase deletes one vertex for every component it removes
+from $\Ac_0$, and the final phase deletes one vertex for each remaining
+component. Together, the two phases delete exactly $\ell$ vertices.
+Consequently,
+\[
+|g(K)|
+=
+|C_2|
+\leq |C_0|-\ell
+\leq |K_0|
+\leq |K|.
+\]
+
+Each iteration of the three subroutines removes at least one edge or one
+active component, and all required component and neighborhood checks can be
+performed in polynomial time. The mapping $g$ is therefore computable in
+polynomial time.
+\end{proof}
+
+
+
+
+
+Since $\left|g\left(K\right)\right|\leq \left|K\right|$ and $\opt\left(G\right)\geq \opt\left(f\left(G\right)\right)$, we obtain
 
 \[
 c\left(g\left(K\right)\right)-\opt\left(G\right)\leq c\left(K\right)-\opt\left(f\left(G\right)\right).

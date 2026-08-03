@@ -21,7 +21,7 @@ Computing the probability of a fixed \gls{sp} under the \gls{mst} distribution i
 \begin{proof}
     Fix a graph $G$ and a \gls{sp} $T$ of $G$. A uniform random permutation of $E\left(G\right)$ yields the tree $T$ as the \gls{mst} if and only if, for every edge $e \in E\left(T\right)$, the edge $e$ appears before every other edge in its fundamental cut $\cut_T\left(e\right)$. These precedence constraints define a partially ordered set, denoted by $P_T$.
 
-    Therefore, the probability of sampling $T$ is the ratio between the number of linear extensions of $P_T$ and the total number of permutations of $E\left(G\right)$:
+    The probability of sampling $T$ is the ratio between the number of linear extensions of $P_T$ and the total number of permutations of $E\left(G\right)$:
     \[
         p_{\mst\left(G\right)}\left(T\right)
         =
@@ -29,21 +29,37 @@ Computing the probability of a fixed \gls{sp} under the \gls{mst} distribution i
     \]
     where $\#\LE\left(P_T\right)$ denotes the number of linear extensions of $P_T$. Counting linear extensions is $\#\Pc$-hard, even for incidence posets of graphs \cite{dittmer2018countinglinearextensionsrestricted}.
 
-    We reduce this restricted linear-extension counting problem to the computation of an \gls{mst} probability. Given a graph $G$, construct a graph $\tilde{G}$ by adding a new center vertex $c$, keeping all original edges of $G$, and adding an edge $uc$ for every $u \in V\left(G\right)$. Let $T$ be the star centered at $c$.
+    \begin{definition}[Incidence poset]
+        An incidence poset $P_G$ of a graph $G=(V,E)$ consists of the base set $V\cup E$ and precedence relations $u\leq uv$ for all edges and the vertices they contain.
+    \end{definition}
 
-    If $T$ is the \gls{mst} of $\tilde{G}$, then for every original edge $uv \in E\left(G\right)$, both star edges $uc$ and $vc$ must appear before $uv$ in the edge ordering, since $uv$ belongs to the fundamental cuts of both $uc$ and $vc$. Thus the precedence constraints for $T$ are exactly the incidence constraints of $G$, after identifying the star edge $uc$ with the vertex $u$. Hence
+    We reduce this restricted linear-extension counting problem to the computation of an \gls{mst} probability. Given a graph $G$, construct a graph $\tilde{G}$ by adding a new center vertex $c$, keeping all original edges of $G$, and adding an edge $uc$ for every $u \in V\left(G\right)$. 
+    
+    Let $T$ be the star centered at $c$ then for every original edge $uv \in E\left(G\right)$, both star edges $uc$ and $vc$ must appear before $uv$ in the edge ordering, since $uv$ belongs to the fundamental cuts of both $uc$ and $vc$. The precedence constraints for $T$ are exactly the incidence constraints of $G$, after identifying the star edge $uc$ with the vertex $u$. 
+    
+    In particular,
     \[
-        \#\LE\left(P_T\right) = \#\LE\left(P_G\right).
+        \#\LE\left(P_T\right) = \#\LE\left(P_G\right)=\left|E\left(G\right)\right|!p_{\mst\left(\tilde{G}\right)}\left(T\right)
     \]
-    Therefore, exact computation of $p_{\mst\left(\tilde{G}\right)}\left(T\right)$ is $\#\Pc$-hard.
+    Hence exact computation of $p_{\mst\left(\tilde{G}\right)}\left(T\right)$ is $\#\Pc$-hard.
 \end{proof}
 
-This reduction establishes hardness for a restricted class of star-shaped trees, providing limited insight into the general problem. The computational complexity of determining $p_{\mst\left(K_n\right)}\left(T\right)$ for arbitrary \glspl{sp} in the complete graph remains a significant open question, as $K_n$ exhibits far richer structural properties than this restricted class.
-\begin{openproblem}
-    Is there an efficient algorithm to compute $p_{\mst\left(K_n\right)}\left(T\right)$ for a given \gls{sp} $T$?
-\end{openproblem}
+
 
 \section{In the Complete Graph}
+The reduction above applies only to a restricted family of star-shaped trees and
+provides little insight into arbitrary spanning trees of the complete graph. The
+problem already admits a Fully Polynomial Randomized Approximation Scheme
+(FPRAS), as a special case of counting linear extensions of general posets
+\cite{BubleyDyer1999LinearExtensions}. However, this general algorithm does not
+use the tree-path structure imposed by $K_n$, which may allow for a simpler or
+more efficient approximation scheme.
+
+\begin{openproblem}
+    Is there a simple, structure-exploiting approximation scheme for
+    $p_{\mst\left(K_n\right)}\left(T\right)$ that uses the tree-path structure of
+    the associated poset?
+\end{openproblem}
 \subsection{Universal Bounds}
 Although the general case is hard, we can derive explicit bounds for the complete graph $K_n$. While the \gls{mst} distribution is non-uniform over the $n^{n-2}$ \glspl{sp}, the probabilities differ by at most an exponential factor. 
 
@@ -136,86 +152,61 @@ Combining this lower bound with the star-graph probability gives, for every \gls
 
 \subsection{Path Probability}
 
-In this section we show that the path essentially attains the worst possible
-probability among \glspl{sp} of $K_n$. More precisely, if $P=P_n$ is the
-path on $n$ vertices, then
-\[
-p_{\operatorname{MST}}\left(P\right)
-    =
-    \left(\frac{2+o\left(1\right)}{en}\right)^n .
-\]
-We prove the upper bound needed for this estimate.
+The universal lower bound is asymptotically sharp for the path. We prove this
+by matching it, up to a subexponential factor, with an upper bound obtained
+from the Lyons--Peres formula.
 
 \pathmstprobability
 
 \begin{proof}
-In $K_n$, the cut size is determined only by the connected-component sizes of $P \setminus \sigma_{\leq i}$:
+Let $\sigma$ be a uniformly random ordering of the $n-1$ edges of $P$. In
+$K_n$, the cut after the first $i$ tree edges have been removed depends only
+on the sizes of the remaining path components:
 \[
     \left|\cut_P\left(\sigma_{\leq i}\right)\right|
     =
     \binom{n}{2}
     -
     \sum_{C \in \mathcal{C}\left(P \setminus \sigma_{\leq i}\right)}
-    \binom{\left|C\right|}{2}.
+    \binom{\left|V\left(C\right)\right|}{2}.
 \]
-Substituting in the Lyons--Peres formula gives us
-\[
-p_{\operatorname{MST}}\left(P\right)
-=
-\left(n-1\right)!
-\mathbb E
-\left[
-\prod_{i=1}^{n-1}
-\frac{1}{
-\binom n2
--
-\sum_{C\in \mathcal C\left(P\setminus \sigma_{\leq i}\right)}
-\binom{\left|C\right|}{2}
-}
-\right]
-\]
-As the object we want to bound.
-
-
-For each $i$, define
+For each $i$, let
 \[
 R_i
 =
 \max_{C\in \mathcal C\left(P\setminus \sigma_{\leq i}\right)}
-\left(\left|C\right|-1\right).
-\]
-Then, for every component $C$,
-\[
-\binom{\left|C\right|}{2}
+\left|E\left(C\right)\right|
 =
-\frac{\left|C\right|\left(\left|C\right|-1\right)}{2}
-\leq
-\frac{R_i \left|C\right|}{2}.
+\max_{C\in \mathcal C\left(P\setminus \sigma_{\leq i}\right)}
+\left(\left|V\left(C\right)\right|-1\right).
 \]
-Therefore,
+This is the largest number of consecutive path edges that remain in one
+component. For every component $C$,
+\[
+\binom{\left|V\left(C\right)\right|}{2}
+=
+\frac{\left|V\left(C\right)\right|
+\left(\left|V\left(C\right)\right|-1\right)}{2}
+\leq
+\frac{R_i\left|V\left(C\right)\right|}{2}.
+\]
+Summing over the components gives
 \[
 \sum_{C\in \mathcal C\left(P\setminus \sigma_{\leq i}\right)}
-\binom{\left|C\right|}{2}
-\leq
-\frac{R_i}{2}
-\sum_{C\in \mathcal C\left(P\setminus \sigma_{\leq i}\right)}
-\left|C\right|
+\binom{\left|V\left(C\right)\right|}{2}
 \leq
 \frac{R_i n}{2}.
 \]
-Hence
+We can now bound the cut by
 \[
-\binom n2
--
-\sum_{C\in \mathcal C\left(P\setminus \sigma_{\leq i}\right)}
-\binom{\left|C\right|}{2}
+\left|\cut_P\left(\sigma_{\leq i}\right)\right|
 \geq
 \binom n2
 \left(1-\frac{R_i}{n-1}\right).
 \]
-It follows that
+The Lyons--Peres formula now yields
 \[
-p_{\operatorname{MST}}\left(P\right)
+p_{\mst\left(K_n\right)}\left(P\right)
 \leq
 \frac{\left(n-1\right)!}{\binom n2^{\,n-1}}
 \mathbb E
@@ -224,35 +215,24 @@ p_{\operatorname{MST}}\left(P\right)
 \frac{1}{1-\frac{R_i}{n-1}}
 \right].
 \]
-By Stirling's approximation,
+The deterministic factor satisfies
 \[
 \frac{\left(n-1\right)!}{\binom n2^{\,n-1}}
 =
 \left(\frac{2}{en}\right)^n
 \exp\left(O\left(\log n\right)\right).
 \]
-Thus it remains to prove that
-\[
-\mathbb E
-\left[
-\prod_{i=1}^{n-1}
-\frac{1}{1-\frac{R_i}{n-1}}
-\right]
-\leq
-\exp\left(O\left(\sqrt n\log n\right)\right).
-\]
-
-Set
+It remains to control the random correction factor. Set
 \[
 X_i
 =
 -\log\left(1-\frac{R_i}{n-1}\right).
 \]
-Since removing more vertices from a path cannot increase the size of the
-largest remaining component, the sequence $\left(R_i\right)_{i=1}^{n-1}$ is non-increasing.
-Consequently, $\left(X_i\right)_{i=1}^{n-1}$ is also non-increasing.
+Removing more tree edges cannot increase the largest surviving edge interval,
+so both $\left(R_i\right)$ and $\left(X_i\right)$ are non-increasing. We also
+have $0\leq X_i\leq\log n$.
 
-Fix a parameter $\delta=\delta\left(n\right)>0$, to be chosen later, and set
+Fix $\delta>0$ and set
 \[
 J=\left\lceil \frac{\log n}{\delta}\right\rceil .
 \]
@@ -262,7 +242,7 @@ N_j
 =
 \#\left\{i: X_i\geq \delta j\right\}.
 \]
-Since $0\leq X_i\leq \log n$, we have
+Discretizing the possible values of $X_i$ gives
 \[
 X_i
 \leq
@@ -272,16 +252,7 @@ X_i
 \sum_{j=1}^{J}
 \mathbf 1_{\left\{X_i\geq \delta j\right\}}.
 \]
-Therefore,
-\[
-\sum_{i=1}^{n-1}X_i
-\leq
-\delta n
-+
-\delta
-\sum_{j=1}^{J}N_j,
-\]
-and hence
+After summing over $i$ and exponentiating,
 \[
 \mathbb E
 \left[
@@ -296,14 +267,15 @@ e^{\delta n}
 e^{\delta\sum_{j=1}^{J}N_j}.
 \]
 
-We now bound the joint tails of the random variables $N_j$. Let
+We next bound the joint tails of $N_1,\ldots,N_J$. Let
 \[
 t_1\geq t_2\geq \cdots \geq t_J
 \]
-be non-negative integers. Since $\left(X_i\right)$ is non-increasing,
+be non-negative integers. Trailing zero entries can be omitted, so we may
+assume below that every $t_j$ is positive. We may also assume $t_1\leq n-1$,
+since otherwise the event is empty. Since $\left(X_i\right)$ is
+non-increasing, the event $N_j\geq t_j$ implies
 \[
-N_j\geq t_j
-\quad\Longleftrightarrow\quad
 X_{t_j}\geq \delta j.
 \]
 Equivalently,
@@ -312,179 +284,53 @@ R_{t_j}
 \geq
 \left(n-1\right)\left(1-e^{-\delta j}\right).
 \]
-Thus, if $N_j\geq t_j$, then at time $t_j$ there is an interval of the path of
-length at least
+Define
 \[
 a_j
 =
 \left\lceil \left(n-1\right)\left(1-e^{-\delta j}\right)\right\rceil
-\]
-whose vertices have not yet been chosen.
+\].
+The event $N_j\geq t_j$ is certified by a block $I_j$ of $a_j$
+consecutive tree edges, none of which appears among the first $t_j$ edges of
+$\sigma$. There are at most $n$ possible choices for $I_j$.
 
-A certificate for the event
+Fix a sequence $\mathcal I=\left(I_1,\ldots,I_J\right)$ of such blocks and
+write
 \[
-\left\{N_1\geq t_1,\ldots,N_J\geq t_J\right\}
+U_j=I_1\cup\cdots\cup I_j,
+\qquad
+t_{J+1}=0.
 \]
-is a sequence of intervals
+Expose $\sigma$ in the blocks
+$\left(t_{j+1},t_j\right]$, starting with $j=J$ and working backwards. For
+the certificate to succeed, every draw in the $j$-th block must avoid $U_j$.
+If this is still possible after $r$ edges have been exposed, its conditional
+probability is determined by the definitions above and is at most
 \[
-\mathcal I=\left(I_1,\ldots,I_J\right)
-\]
-such that $\left|I_j\right|=a_j$ and $I_j$ is still unchosen at time $t_j$. For each $j$,
-there are at most $n$ possible intervals of length $a_j$ in the path, so the
-number of possible certificates is at most $n^J$.
-
-Fix such a certificate
-\[
-\mathcal I=\left(I_1,\ldots,I_J\right).
-\]
-For each $j$, define
-\[
-U_j:=I_1\cup I_2\cup \cdots \cup I_j .
-\]
-Thus $U_j$ is the set of elements that must remain unchosen up to time $t_j$.
-Indeed, since
-\[
-t_1\geq t_2\geq \cdots \geq t_J,
-\]
-at time $t_j$ the requirements corresponding to $I_1,\ldots,I_j$ are all still
-active. Hence, a successful certification implies that no element of $U_j$ is
-chosen before time $t_j$.
-
-Set $t_{J+1}=0$. For $1\leq j\leq J$, let $F_j$ be the event that during the
-time interval
-\[
-\left\{t_{j+1}+1,\ldots,t_j\right\}
-\]
-none of the elements of $U_j$ is chosen. Then the event that the fixed
-certificate $\mathcal I$ succeeds is contained in
-\[
-F_J\cap F_{J-1}\cap \cdots \cap F_1.
-\]
-Therefore, by the chain rule for probabilities,
-\[
-\begin{aligned}
-\mathbb P\left(\mathcal I\text{ succeeds}\right)
-&\leq
-\mathbb P\left(F_J\cap F_{J-1}\cap \cdots \cap F_1\right) \\
-&=
-\mathbb P\left(F_J\right)
-\mathbb P\left(F_{J-1}\mid F_J\right)
-\mathbb P\left(F_{J-2}\mid F_J\cap F_{J-1}\right)
-\cdots
-\mathbb P\left(F_1\mid F_J\cap \cdots \cap F_2\right) \\
-&=
-\prod_{j=J}^{1}
-\mathbb P
-\left(
-F_j
-\;\middle|\;
-F_J\cap F_{J-1}\cap \cdots \cap F_{j+1}
-\right).
-\end{aligned}
-\]
-Here and below, the product $\prod_{j=J}^{1}$ is understood as the product over
-$j=J,J-1,\ldots,1$.
-
-We now bound each factor. Suppose that
-\[
-F_J\cap F_{J-1}\cap \cdots \cap F_{j+1}
-\]
-has occurred. Then, in particular, no element of $U_j$ has been chosen before
-time $t_{j+1}$, since
-\[
-U_j\subseteq U_{j+1}\subseteq \cdots \subseteq U_J.
-\]
-Thus, during the next block of draws, from time $t_{j+1}+1$ up to time $t_j$,
-all elements of $U_j$ are still forbidden.
-
-At a time $r+1$, after $r$ elements have already been chosen, there are
-\[
-n-1-r
-\]
-unchosen elements remaining. Conditional on the previous choices avoiding
-$U_j$, all elements of $U_j$ are still among these remaining elements. Therefore
-the probability that the next choice avoids $U_j$ is
-\[
-1-\frac{\left|U_j\right|}{n-1-r}.
-\]
-Since $\left|U_j\right|\geq \left|I_j\right|=a_j$, this is at most
-\[
-1-\frac{a_j}{n-1-r}.
-\]
-Multiplying these conditional probabilities over the whole block gives
-\[
-\begin{aligned}
-\mathbb P
-\left(
-F_j
-\;\middle|\;
-F_J\cap \cdots \cap F_{j+1}
-\right)
-&\leq
-\prod_{r=t_{j+1}}^{t_j-1}
-\left(
 1-\frac{a_j}{n-1-r}
-\right) \\
-&\leq
-\prod_{r=t_{j+1}}^{t_j-1}
-\left(
+\leq
 1-\frac{a_j}{n-1}
-\right) \\
-&=
-\left(
-1-\frac{a_j}{n-1}
-\right)^{t_j-t_{j+1}}.
-\end{aligned}
+\leq e^{-\delta j}.
 \]
-Substituting this bound into the chain-rule decomposition, we obtain
+The probability of a fixed certificate is bounded by
 \[
 \mathbb P\left(\mathcal I\text{ succeeds}\right)
 \leq
-\prod_{j=1}^{J}
-\left(
-1-\frac{a_j}{n-1}
-\right)^{t_j-t_{j+1}}.
-\]
-where we set $t_{J+1}=0$. Since
-\[
-a_j\geq \left(n-1\right)\left(1-e^{-\delta j}\right),
-\]
-we get
-\[
-1-\frac{a_j}{n-1}
-\leq
-e^{-\delta j}.
-\]
-Therefore,
-\[
-\prod_{j=1}^{J}
-\left(
-1-\frac{a_j}{n-1}
-\right)^{t_j-t_{j+1}}
-\leq
 \exp\left(
--\delta
-\sum_{j=1}^{J}
-j\left(t_j-t_{j+1}\right)
+-\delta\sum_{j=1}^{J}j\left(t_j-t_{j+1}\right)
 \right).
 \]
-By summation by parts,
+The sum in the exponent equals $\sum_{j=1}^J t_j$. A union bound over the
+at most $n^J$ certificate sequences gives
 \[
-\sum_{j=1}^{J} j\left(t_j-t_{j+1}\right)
-=
-\sum_{j=1}^{J} t_j.
-\]
-Thus
-\[
-\mathbb P[N_1\geq t_1,\ldots,N_J\geq t_J]
+\mathbb P\left(N_1\geq t_1,\ldots,N_J\geq t_J\right)
 \leq
-n^J
-\exp\left(
--\delta\sum_{j=1}^{J}t_j
-\right).
+n^J\exp\left(-\delta\sum_{j=1}^J t_j\right).
 \]
 
-We can now estimate the expectation:
+The vector $\left(N_1,\ldots,N_J\right)$ is non-increasing and has entries in
+$\{0,\ldots,n-1\}$. There are at most $n^J$ such vectors, and the joint-tail
+bound gives
 \[
 \begin{aligned}
 \mathbb E
@@ -499,53 +345,17 @@ e^{\delta\sum_{j=1}^{J}t_j}
 \mathbb P[N_1\geq t_1,\ldots,N_J\geq t_J] \\
 &\leq
 \sum_{\mathbf t}
-e^{\delta\sum_{j=1}^{J}t_j}
-n^J
-\exp\left(
--\delta\sum_{j=1}^{J}t_j
-\right).
+e^{\delta\sum_{j=1}^{J}t_j}e^{-\delta\sum_{j=1}^{J}t_j}
+\\
+&=
+ n^{2J}.
 \end{aligned}
 \]
-There are at most $n^J$ non-increasing sequences
-\[
-t_1\geq t_2\geq \cdots \geq t_J
-\]
-with entries in $\left\{0,\ldots,n-1\right\}$. Hence
-\[
-\mathbb E
-e^{\delta\sum_{j=1}^{J}N_j}
-\leq
-n^{2J}
-\]
-Combining this with the previous estimate gives
-\[
-\mathbb E
-\left[
-\prod_{i=1}^{n-1}
-\frac{1}{1-\frac{R_i}{n-1}}
-\right]
-\leq
-\exp\left(\delta n\right)\, n^{2J}
-\]
-
-Finally, choose
+Choose
 \[
 \delta=\frac{\log n}{\sqrt n}.
 \]
-Then
-\[
-J=
-\left\lceil \frac{\log n}{\delta}\right\rceil
-=
-O\left(\sqrt n\right),
-\]
-and therefore
-\[
-\delta n+2J\log n
-=
-O\left(\sqrt n\log n\right).
-\]
-Thus
+Then $J=O\left(\sqrt n\right)$, and the correction factor satisfies
 \[
 \mathbb E
 \left[
@@ -553,11 +363,14 @@ Thus
 \frac{1}{1-\frac{R_i}{n-1}}
 \right]
 \leq
+e^{\delta n}
+n^{2J}
+\leq
 \exp\left(O\left(\sqrt n\log n\right)\right).
 \]
-Substituting this into the earlier bound for $p_{\operatorname{MST}}\left(P\right)$ gives
+Substitution into the Lyons--Peres bound gives
 \[
-p_{\operatorname{MST}}\left(P\right)
+p_{\mst\left(K_n\right)}\left(P\right)
 \leq
 \left(\frac{2}{en}\right)^n
 \exp\left(O\left(\sqrt n\log n\right)\right),
@@ -571,15 +384,15 @@ as required.
 
 \section{In the Grid}
 
-The motivation for looking at the grid comes from \thref{op:wcb_mcb_gap}. Although the grid itself does not demonstrate a \gls{wcb} vs. \gls{mcb} gap, it does demonstrate a different gap, namely an $\Theta\left(\log n\right)$ gap between minimum \glspl{fcb} and minimum \glspl{wcb} \cite{TAPP2026104325}. As we will see, the path-probability result from $K_n$ transfers to the double spiral in $G_n$.
+The motivation for looking at the grid comes from \thref{op:wcb_mcb_gap}. Although the grid itself does not demonstrate a \gls{wcb} versus \gls{mcb} gap, it does demonstrate a different gap: the minimum \gls{fcb} and minimum \gls{wcb} differ by a factor of $\Theta\left(\log n\right)$ \cite{TAPP2026104325}. The path-probability argument from $K_n$ has an analogue for the double spiral in the grid.
 
 \subsection{Double Spiral}
 
-Let $G_n := G$ be the $N \times N$ grid graph, with vertex set $[1,N]^2$ and edges between vertices that differ by $\pm 1$ in exactly one coordinate, whenever both vertices remain in $[1,N]^2$.
+Let $G_n$ be the $N\times N$ grid graph, where $n=N^2$. Its vertex set is $[N]^2$, and two vertices are adjacent when they differ by $1$ in exactly one coordinate.
 
 The double spiral depicted in Figure~\ref{fig:16-by-16-double-spiral} is a Hamiltonian path of the grid obtained by recursively extending the two interlaced blue and red paths from the center.
 
-This tree is a natural candidate for minimizing the \gls{mst} probability in the grid. Its average stretch is $\Theta\left(n\right)$, which is worst possible up to a constant factor. We will show that its \gls{mst} probability is also worst possible up to a subexponential factor, analogous to the path in $K_n$. This answers Question~11.1 of \cite{TAPP2026104325}.
+This tree is a natural candidate for minimizing the \gls{mst} probability in the grid. Its average stretch is $\Theta\left(n\right)$, which is largest possible up to a constant factor. We show that its \gls{mst} probability also matches the universal lower bound up to a subexponential factor. This answers Question~11.1 of \cite{TAPP2026104325}.
 
 \begin{figure}[ht]
     \centering
@@ -621,7 +434,7 @@ This tree is a natural candidate for minimizing the \gls{mst} probability in the
             -- (14,14) -- (14,1) -- (0,1);
 
         % Central connecting edge between the two spiral arms
-        \draw[centraledge, green] (6,8) -- (8,8);
+        \draw[centraledge, green] (6,8) -- (7,8);
 
         % Vertices
         \foreach \i in {0,...,15} {
@@ -632,274 +445,308 @@ This tree is a natural candidate for minimizing the \gls{mst} probability in the
 
         \end{tikzpicture}%
     }
-    \caption{A grid spanning tree with the pivot edges highlighted in green. Removing these edges separates the tree into the red and blue components.
-}
+    \caption{The double spiral in the $16\times16$ grid. The central pivot edge is highlighted in green; deleting it separates the red and blue spiral arms.}
     \label{fig:16-by-16-double-spiral}
 \end{figure}
 
 
-\subsection{Universal lower bound} Reapplying \thref{the:lower_bound_on_mst_probability} yields a universal lower bound on the probability that a given spanning path is realized as the \gls{mst}. \begin{proposition} For any \gls{sp} $T$ in the grid, \[ p_{\mst}\left(T\right) \geq \frac{\left(N^2-1\right)!\left(\left(N-1\right)^2\right)!}{\left(2N\left(N-1\right)\right)!} = \left(\frac{1}{4}\right)^n \exp\left(O\left(\log n\right)\right). \] \end{proposition}
+\subsection{Universal Lower Bound}
 
+The ordering argument used for \thref{the:lower_bound_on_mst_probability}
+applies to every ambient graph.
 
-\subsection{Upper bound}
-
-We now prove that the double spiral has MST probability equal to the
-universal lower bound up to a subexponential factor. The proof follows the
-same structure as the proof for the path in \(K_n\): the Lyons--Peres formula
-gives a deterministic factorial term and a correction factor, and the
-correction factor is controlled by a layer-cake argument.
-
-Let \(D\) be the double-spiral Hamiltonian path in the \(N\times N\) grid
-\(G\). We write
+\begin{proposition}\label{prop:grid-universal-lower}
+Every \gls{sp} $T$ of $G_n$ satisfies
 \[
-    n=N^2,\qquad M=|E(G)|=2N(N-1),
+p_{\mst\left(G_n\right)}\left(T\right)
+\geq
+\frac{\left(n-1\right)!\left(\left(N-1\right)^2\right)!}
+{\left(2N\left(N-1\right)\right)!}
+=
+4^{-n}\exp\left(O\left(\sqrt n\right)\right).
 \]
-and
-\[
-    m=M-(n-1)=(N-1)^2.
-\]
-Let \(e^\star\) be the central pivot edge of the double spiral. For
-\(S\subseteq E(D)\), let \(C^\star(S)\) be the CC of \(D\setminus S\)
-containing \(e^\star\), if \(e^\star\notin S\), and set
-\(C^\star(S)=\emptyset\) otherwise. Define
-\[
-    U(S)=|V(C^\star(S))|.
-\]
-For a uniformly random ordering \(\sigma\) of \(E(D)\), write
-\[
-    U_i = U(\sigma_{\le i}).
-\]
-The sequence \(U_i\) is non-increasing.
+\end{proposition}
 
-We first record the structural property of the double spiral that replaces
-the interval structure of the path in \(K_n\).
+\begin{proof}
+The graph $G_n$ has $n-1$ tree edges and
+$m=\left(N-1\right)^2$ non-tree edges. Every ordering in which all tree edges
+precede all non-tree edges produces $T$ under Kruskal's algorithm. There are
+$\left(n-1\right)!m!$ such orderings among the
+$\left(2N\left(N-1\right)\right)!$ orderings of $E\left(G_n\right)$. The
+stated estimate follows from Stirling's approximation.
+\end{proof}
 
-\begin{lemma}
-For every \(S\subseteq E(D)\), every non-tree edge of \(G\) whose endpoints
-belong to the same CC of \(D\setminus S\) has both endpoints in
-\(C^\star(S)\). Moreover, the number of such non-tree edges is at most
-\(U(S)+O(1)\).
+
+\subsection{Upper Bound}
+
+Let $D=D_n$ be the double-spiral Hamiltonian path in $G_n$. Write
+\[
+M=\left|E\left(G_n\right)\right|=2N\left(N-1\right),
+\qquad
+m=M-\left(n-1\right)=\left(N-1\right)^2.
+\]
+Let $e^\star$ be the central pivot edge. For $S\subseteq E\left(D\right)$,
+let $C^\star\left(S\right)$ be the component of $D\setminus S$ containing
+$e^\star$ when $e^\star\notin S$, and let
+$C^\star\left(S\right)=\emptyset$ when $e^\star\in S$. Define
+\[
+U\left(S\right)=\left|E\left(C^\star\left(S\right)\right)\right|.
+\]
+In particular, $U\left(S\right)$ counts surviving tree edges, not vertices.
+For a uniformly random ordering $\sigma$ of $E\left(D\right)$, write
+\[
+U_i=U\left(\sigma_{\leq i}\right).
+\]
+The sequence $\left(U_i\right)$ is non-increasing, and
+$U_i\leq n-1-i$.
+
+The following lemma separates the fixed additive loss from the random
+quantity $U_i$.
+
+\begin{lemma}\label{lem:double-spiral-internal-edges}
+There is an absolute constant $C_0$ such that, for every
+$S\subseteq E\left(D\right)$, at most $U\left(S\right)+C_0$ non-tree edges
+of $G_n$ have both endpoints in one component of $D\setminus S$.
 \end{lemma}
 
 \begin{proof}
-Every non-tree edge of the grid has a fundamental cycle with respect to
-the double spiral. By the construction of the double spiral, each such
-fundamental cycle contains the pivot edge \(e^\star\). Hence, if the
-endpoints of a non-tree edge remain in the same CC of \(D\setminus S\),
-then the path between them in \(D\) avoids \(S\). In particular, this path
-contains \(e^\star\), and so both endpoints lie in the CC containing
-\(e^\star\).
+Deleting $e^\star$ separates $D$ into its two spiral arms. Apart from a fixed
+number $q$ of non-tree edges in the central turn of the construction, every
+grid edge outside $D$ joins the two arms. Equivalently, all but these $q$
+exceptional edges have a fundamental cycle containing $e^\star$. The constant
+$q$ does not depend on $N$.
 
-It remains only to count how many non-tree edges can be internal to this
-central CC. The CC \(C^\star(S)\) is an interval of the double spiral around
-the pivot. In the double-spiral ordering, each vertex of such an interval is
-incident to at most one internal non-tree edge, except for \(O(1)\) vertices
-near the pivot and the two endpoints of the interval. Therefore the number
-    of non-tree grid edges internal to \(C^\star(S)\) is at most \(U(S)+O(1)\).
-    \end{proof}
-The lemma shows that, for the double spiral, the only non-tree edges that can fail to cross the cut are controlled by the central component. This is the analogue of controlling the largest remaining interval in the path proof, and it allows us to run the same layer-cake argument.
+If a non-exceptional edge has both endpoints in one component of
+$D\setminus S$, its path in $D$ avoids $S$ and contains $e^\star$. Both
+endpoints belong to $C^\star\left(S\right)$.
+
+Suppose that $C^\star\left(S\right)$ contains $U=U\left(S\right)$ tree
+edges. It is a path with $U+1$ vertices. Each of its $U-1$ internal vertices
+is incident to two edges of this path and to at most two other grid edges.
+Each endpoint is incident to at most three other grid edges. Counting
+incidences and dividing by two bounds the number of internal non-tree edges
+by
+\[
+\frac{2\left(U-1\right)+6}{2}=U+2.
+\]
+The $q$ exceptional central edges contribute at most $q$ more. Taking
+$C_0=q+2$ proves the claim. When $C^\star\left(S\right)$ is empty, only the
+exceptional edges can remain internal, and the same bound applies.
+\end{proof}
+
 \doublespiralprob
-% \begin{theorem}
-% Let \(D:=D_n\) be the double-spiral Hamiltonian path in the \(N\times N\)
-% grid \(G_n\), where \(n=N^2\). Then
-% \[
-%     p_{\mst(G_n)}(D)
-%     =
-%     4^{-n}\exp(o(n)).
-% \]
-% More precisely,
-% \[
-%     p_{\mst(G_n)}(D)
-%     \le
-%     4^{-n}\exp(O(\sqrt n\log n)).
-% \]
-% \end{theorem}
 
 \begin{proof}
-It follows from the structural lemma that
+For each $i$, the cut contains the $i$ removed tree edges. Among the $m$
+non-tree edges, \thref{lem:double-spiral-internal-edges} shows that at most
+$U_i+C_0$ remain inside components. We have the two lower bounds
 \[
-    |\cut_D(\sigma_{\le i})|
-    \ge i+m-U_i-O(1).
+\left|\cut_D\left(\sigma_{\leq i}\right)\right|\geq i,
+\qquad
+\left|\cut_D\left(\sigma_{\leq i}\right)\right|
+\geq m+i-U_i-C_0.
 \]
-Indeed, the cut contains the \(i\) deleted tree edges, and among the \(m\)
-non-tree edges all but at most \(U_i+O(1)\) are cut.
-
-
-By the Lyons--Peres formula,
+The second bound need not be positive for small $i$, so we use the first one
+until
 \[
-    p_{\mst(G)}(D)
-    =
-    (n-1)!\,
-    \mathbb E\left[
-        \prod_{i=1}^{n-1}
-        \frac{1}{|\cut_D(\sigma_{\le i})|}
-    \right].
+i_0=2N.
 \]
-Using the previous estimate and factoring out the deterministic product,
-we obtain
+For all sufficiently large $N$, the Lyons--Peres formula and the two cut
+bounds give
 \[
 \begin{aligned}
-    p_{\mst(G)}(D)
-    &\le
-    (n-1)!
-    \mathbb E\left[
-        \prod_{i=1}^{n-1}
-        \frac{1}{i+m-U_i-O(1)}
-    \right]  \\
-    &=
-    \frac{(n-1)!m!}{M!}\,
-    \mathbb E\left[
-        \prod_{i=1}^{n-1}
-        \frac{m+i}{m+i-U_i-O(1)}
-    \right].
+p_{\mst\left(G_n\right)}\left(D\right)
+&\leq
+\frac{\left(n-1\right)!m!}{M!}
+\left(\prod_{i=1}^{i_0-1}\frac{m+i}{i}\right)
+\mathbb E\left[
+\prod_{i=i_0}^{n-1}
+\frac{m+i}{m+i-U_i-C_0}
+\right].
 \end{aligned}
 \]
-The factorial term satisfies, by Stirling's approximation,
-\[
-    \frac{(n-1)!m!}{M!}
-    =
-    4^{-n}\exp(O(\sqrt n)).
-\]
-Thus it remains to prove that the expectation is subexponential.
+Here we used $M=m+n-1$ to factor out
+$\prod_{i=1}^{n-1}\left(m+i\right)^{-1}=m!/M!$.
 
-The first \(2N\) factors are harmless. Each factor is at most \(O(n)\), so
-their total contribution is at most
+The first product is bounded by
 \[
-    n^{2N}=\exp(O(\sqrt n\log n)).
+\prod_{i=1}^{i_0-1}\frac{m+i}{i}
+\leq \left(2n\right)^{2N}
+=\exp\left(O\left(\sqrt n\log n\right)\right).
 \]
-For \(i\ge 2N\), we have \(U_i\le n-i\), and therefore
+We now account explicitly for the additive constant in the late factors. Put
 \[
-    m+i-U_i \ge 2i-2N+1.
+A_i=m+i-U_i.
 \]
-Hence the \(O(1)\) term in the denominator affects the remaining product
-only by another subexponential factor. It is therefore enough to show that
+Since $U_i\leq n-1-i$ and $m=n-2N+1$, for every $i\geq i_0$,
 \[
-    \mathbb E\left[
-        \prod_{i=2N}^{n-1}
-        \frac{1}{1-\frac{U_i}{m+i}}
-    \right]
-    \le
-    \exp(O(\sqrt n\log n)).
+A_i\geq m+2i-n+1=2\left(i-N+1\right).
+\]
+For sufficiently large $N$, $A_i\geq2C_0$, and
+\[
+\frac{A_i}{A_i-C_0}
+\leq
+\exp\left(\frac{2C_0}{A_i}\right).
+\]
+The harmonic-sum estimate
+\[
+\sum_{i=i_0}^{n-1}\frac{1}{A_i}
+\leq
+\frac12\sum_{i=2N}^{n-1}\frac{1}{i-N+1}
+=O\left(\log n\right)
+\]
+shows that the fixed subtraction of $C_0$ changes the product by only
+$\exp\left(O\left(\log n\right)\right)$. More explicitly,
+\[
+\prod_{i=i_0}^{n-1}\frac{m+i}{m+i-U_i-C_0}
+\leq
+\exp\left(O\left(\log n\right)\right)
+\prod_{i=i_0}^{n-1}\frac{1}{1-\frac{U_i}{m+i}}.
+\]
+We have reduced the proof to
+\[
+\mathbb E\left[
+\prod_{i=i_0}^{n-1}
+\frac{1}{1-\frac{U_i}{m+i}}
+\right]
+\leq
+\exp\left(O\left(\sqrt n\log n\right)\right).
 \]
 
 Set
 \[
-    X_i=-\log\left(1-\frac{U_i}{m+i}\right),
-    \qquad 2N\le i\le n-1.
+X_i=-\log\left(1-\frac{U_i}{m+i}\right),
+\qquad i_0\leq i\leq n-1.
 \]
-Since \(U_i\) is non-increasing and \(m+i\) is increasing, the sequence
-\((X_i)\) is non-increasing. Let
+Since $U_i$ is non-increasing and $m+i$ is increasing, the sequence
+$\left(X_i\right)$ is non-increasing. The inequality $A_i\geq1$ and the bound
+$m+i\leq M\leq2n$ give $0\leq X_i\leq\log\left(2n\right)$.
+
+Let
 \[
-    \delta=\frac{\log n}{\sqrt n},
-    \qquad
-    J=\left\lceil \frac{\log(2n)}{\delta}\right\rceil .
+\delta=\frac{\log n}{\sqrt n},
+\qquad
+J=\left\lceil\frac{\log\left(2n\right)}{\delta}\right\rceil.
 \]
 For \(1\le j\le J\), define
 \[
-    N_j=\#\{i\in\{2N,\ldots,n-1\}: X_i\ge \delta j\}.
+N_j=\#\left\{i\in\left\{i_0,\ldots,n-1\right\}:X_i\geq\delta j\right\}.
 \]
-Then
+The same layer-cake discretization used for the path gives
 \[
-    \sum_{i=2N}^{n-1}X_i
-    \le
-    \delta n+\delta\sum_{j=1}^J N_j,
-\]
-and so it remains to bound
-\[
-    \mathbb E\exp\left(\delta\sum_{j=1}^J N_j\right).
+\sum_{i=i_0}^{n-1}X_i
+\leq
+\delta n+\delta\sum_{j=1}^J N_j.
 \]
 
-We claim that for every non-increasing sequence
+We claim that every non-increasing sequence of non-negative integers
 \[
-    s_1\ge s_2\ge \cdots \ge s_J\ge 0,
+s_1\geq s_2\geq\cdots\geq s_J
 \]
-one has
+satisfies
 \[
-    \Pr[N_1\ge s_1,\ldots,N_J\ge s_J]
-    \le
-    n^J
-    \exp\left(-\delta\sum_{j=1}^J s_j\right).
+\mathbb P\left(N_1\geq s_1,\ldots,N_J\geq s_J\right)
+\leq
+n^J\exp\left(-\delta\sum_{j=1}^J s_j\right).
 \]
-To see this, set
+The claim is immediate if $s_1>n-i_0$. Trailing zero entries do not change
+the event, so we omit them, relabel the positive prefix, and assume that all
+$s_j$ are positive. Set
 \[
-    t_j=2N+s_j.
+t_j=i_0+s_j-1,
+\qquad
+t_{J+1}=i_0-1.
 \]
-The event \(N_j\ge s_j\) implies \(X_{t_j}\ge \delta j\), and hence
+The event $N_j\geq s_j$ implies $X_{t_j}\geq\delta j$, which is equivalent
+to
 \[
-    U_{t_j}\ge (1-e^{-\delta j})(m+t_j).
+U_{t_j}\geq
+\left(1-e^{-\delta j}\right)\left(m+t_j\right).
 \]
-At this point we repeat the certificate argument from the proof for the
-path in \(K_n\). The dictionary is as follows: the largest surviving interval
-in the path proof is replaced by the central CC of the double spiral, and
-the interval certificate is required to contain the pivot edge.
+Let
+\[
+a_j=\left\lceil
+\left(1-e^{-\delta j}\right)\left(m+t_j\right)
+\right\rceil.
+\]
+The central component at time $t_j$ must contain a block $I_j$ of $a_j$
+consecutive unexposed tree edges containing $e^\star$. There are at most $n$
+choices for each such block and at most $n^J$ certificate sequences.
 
-Set
+Fix one certificate sequence and let
 \[
-    a_j=\left\lfloor (1-e^{-\delta j})(m+t_j)\right\rfloor .
+W_j=I_1\cup\cdots\cup I_j.
 \]
-The inequality
+We may ignore the first $i_0-1$ positions, since the probability that they
+satisfy the certificate is at most $1$. Expose the remaining positions in the
+blocks $\left(t_{j+1},t_j\right]$, starting with $j=J$. Every draw in the
+$j$-th block must avoid $W_j$. After $r$ tree edges have been exposed, the
+number still available is $n-1-r$. For
+$r\geq i_0-1$,
 \[
-    U_{t_j}\ge (1-e^{-\delta j})(m+t_j)
+n-1-r\leq n-i_0<m+t_j.
 \]
-is certified by a surviving central interval of size at least \(a_j-O(1)\).
-As before, there are at most \(n\) choices for each certificate, and hence
-at most \(n^J\) choices for the whole sequence of certificates.
-
-Fix such a sequence. Applying the same conditional-probability estimate
-as in the path proof, with \(t_{J+1}=2N\), gives
+If the fixed certificate is still feasible, the conditional probability of
+the next successful draw is at most
 \[
-\Pr(I\text{ succeeds})
-\le
+1-\frac{a_j}{n-1-r}
+\leq
+1-\frac{a_j}{m+t_j}
+\leq e^{-\delta j}.
+\]
+The probability of the fixed certificate is at most
+\[
 \exp\left(
-    -\delta\sum_{j=1}^J j(t_j-t_{j+1})
+-\delta\sum_{j=1}^J j\left(t_j-t_{j+1}\right)
 \right).
 \]
-The only change from the path proof is that the denominator
-\(n-1-r\) is compared with \(m+t_j\). This is why we removed the first
-\(2N\) terms: for \(r\ge 2N\),
+With this choice of $t_{J+1}$, summation by parts gives
 \[
-    n-1-r \le m+t_j,
+\sum_{j=1}^J j\left(t_j-t_{j+1}\right)
+=
+\sum_{j=1}^J\left(t_j-\left(i_0-1\right)\right)
+=
+\sum_{j=1}^J s_j.
 \]
-so the same estimate applies, up to the harmless \(\exp(O(\sqrt{n}\log n))\) factor.
+The union bound over certificate sequences proves the claimed joint-tail
+estimate.
 
-By summation by parts,
-\[
-    \sum_{j=1}^J j(t_j-t_{j+1})
-    =
-    \sum_{j=1}^J (t_j-2N).
-\]
-Writing \(s_j=t_j-2N\), and taking the union bound over the certificates,
-we obtain
-\[
-\Pr[N_1\ge s_1,\ldots,N_J\ge s_J]
-\le
-n^J
-\exp\left(
-    -\delta\sum_{j=1}^J s_j
-\right).
-\]
-This is exactly the tail estimate used in the path proof.
-
-Therefore, exactly as before,
+The vector $\left(N_1,\ldots,N_J\right)$ has at most $n^J$ possible values.
+Summing over these values and applying the tail estimate gives
 \[
 \begin{aligned}
 \mathbb E\exp\left(\delta\sum_{j=1}^J N_j\right)
-&\le
-\sum_s
+&\leq
+\sum_{\mathbf s}
 \exp\left(\delta\sum_{j=1}^J s_j\right)
-\Pr[N_1\ge s_1,\ldots,N_J\ge s_J] \\
-\le
-n^{2J}
+\mathbb P\left(N_1\geq s_1,\ldots,N_J\geq s_J\right) \\
+&\leq n^{2J}.
 \end{aligned}
 \]
-Setting again $\delta=\frac{\log n}{\sqrt n}$ gives us
+Since $J=O\left(\sqrt n\right)$,
 \[
-p_{
-\mst
-}(D)\leq \left(\frac{1}{4}\right)^n\exp(O(\sqrt{n}\log n))e^{\delta n}n^{2J}=\left(\frac{1}{4}\right)^n\exp(O(\sqrt{n}\log n))
+\mathbb E\left[
+\prod_{i=i_0}^{n-1}
+\frac{1}{1-\frac{U_i}{m+i}}
+\right]
+\leq
+e^{\delta n}n^{2J}
+=
+\exp\left(O\left(\sqrt n\log n\right)\right).
 \]
-
-
-This establishes that the double spiral decays as fast as the universal
-lower bound allows, up to a subexponential factor.
+Finally, Stirling's approximation gives
+\[
+\frac{\left(n-1\right)!m!}{M!}
+=
+4^{-n}\exp\left(O\left(\sqrt n\right)\right).
+\]
+Combining the factorial estimate, the early factors, the fixed additive loss,
+and the random correction yields
+\[
+p_{\mst\left(G_n\right)}\left(D\right)
+\leq
+4^{-n}\exp\left(O\left(\sqrt n\log n\right)\right).
+\]
+Together with \thref{prop:grid-universal-lower}, this proves that the double
+spiral attains the universal lower bound at exponential scale.
 \end{proof}
